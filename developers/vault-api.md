@@ -201,6 +201,26 @@ Errors share one shape:
 | 429 | `rate_limited` | Over the limit; wait `Retry-After` seconds |
 | 502 | `chain_unavailable`, `check_unavailable` | A chain read failed; try again shortly |
 
+## Try it
+
+Send a live request to any endpoint from this page.
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/baskets" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/baskets/{id}" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/wallets/{address}/positions" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/tokens/{chainId}/{address}/check" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
 ## Versions
 
 Everything here lives under `/v1`. Within a version, fields are only ever added. A field is never renamed or removed without a new version.
