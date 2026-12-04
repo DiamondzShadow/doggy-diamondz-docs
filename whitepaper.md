@@ -156,7 +156,28 @@ Doggy Diamondz Dex is where tokens and baskets meet.
 - **Baskets** sit beside tokens in the markets list, with their keeper status.
 - **Scam Mercenary.** Every 15 minutes it scans Robinhood Chain, Arbitrum and Base for copycat tokens that borrow a real token's name, fake trading volume, and tokens that can be bought but not sold. Flags appear on the token before you trade.
 
-## 8. Fees
+## 8. Open to builders
+
+Doggy Diamondz is built to be built on. The same live data that runs the Vault and the Dex is open through one API, read straight from the chain when it's asked for.
+
+### What anyone can read, with no key
+
+- **Baskets:** value, share price, change since launch, and every holding with its live and target weight, read from the baskets' own Chainlink-priced oracles.
+- **Wallets:** any address's shares in every basket, valued at the live share price, with what it paid and what it has earned where that is known.
+- **Token safety:** the Scam Mercenary's verdict on a token plus a live sell-back check, so an app can warn its users before they trade.
+- **The Dex:** its 22 chains, its token lists with logos, and live swap prices with the Dex fee included.
+
+Reads are open to everyone at 60 requests a minute; a key raises the limit.
+
+### SDKs
+
+The API comes with SDKs for TypeScript (`npm install @doggydiamondzvaultz/sdk`) and Python (`pip install doggy-diamondz`). Both are typed, depend on nothing else, and are published with their source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk). The full reference, with a live Try it for every call, is in [the API docs](developers/vault-api.md), and the machine-readable spec is at [`https://launchpad-api.diamondz.one/v1/openapi.json`](https://launchpad-api.diamondz.one/v1/openapi.json).
+
+### Partners
+
+A partner key turns the API into a deposit button. It returns a single transaction for the user to sign that takes the partner's fee, buys every token in the basket at live prices, mints the shares and refunds anything left over; withdrawals work the same way in reverse. Partners set their own fee, capped at 1% on-chain and paid to their wallet in the same transaction, and they also earn a share of the 2% mint fee on the deposits they bring in, paid monthly. Every partner transaction carries an on-chain tag, so the flow each partner brings is a matter of record. Robinhood Chain baskets open to a partner once it confirms it serves no US persons.
+
+## 9. Fees
 
 | What | Fee | Where set |
 |---|---|---|
@@ -169,11 +190,11 @@ Doggy Diamondz Dex is where tokens and baskets meet.
 
 Basket fees are paid as newly minted shares to a fee contract on each chain, and fees from every chain are collected on Arbitrum.
 
-## 9. Bonds
+## 10. Bonds
 
 Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 180 or 365 days) issued as NFTs over a yield source, such as Sky's sUSDS savings on Arbitrum and Hyperliquid's HLP vault on HyperEVM. The minimum is $100.
 
-## 10. Safety and governance
+## 11. Safety and governance
 
 - **Two exits, nothing else.** A basket can send tokens out only through an in-kind redeem or a fair-price auction fill. There is no sweep, rescue or arbitrary-call function.
 - **Redeem can't be stopped.** Pausing a basket stops deposits and auctions, never withdrawals.
@@ -182,7 +203,7 @@ Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 18
 - **Prices from Chainlink**, with staleness limits per chain and a sequencer-uptime check on Base.
 - **Inflation guard.** Every basket burns 1,000 shares at creation, so the first depositor can't be manipulated by a donation attack.
 
-## 11. Risks
+## 12. Risks
 
 - **Market risk.** Baskets hold volatile assets. They can lose value, including the stable sleeve if a stablecoin or lending vault fails.
 - **Smart-contract risk.** The contracts are tested, including on forks of every chain they run on, but they have not had an external audit.

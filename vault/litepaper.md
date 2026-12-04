@@ -82,6 +82,14 @@ Basket and bond fees from every chain are collected on Arbitrum, where the fee c
 - **Safes hold the keys.** Every chain's contracts are administered by a Safe multisig.
 - **Prices come from Chainlink.** Auctions and cash-outs are checked against live Chainlink feeds.
 
+## Built to plug into
+
+The Vault is open to other apps. Its API reports every basket and every wallet's positions live from the chain, with no key needed to read, and ships with SDKs for TypeScript and Python. Wallets, dashboards and trading tools can show the baskets beside everything else their users hold, and partners can offer one-signature deposits that pay them a fee on-chain.
+
+{% content-ref url="../developers/vault-api.md" %}
+[vault-api.md](../developers/vault-api.md)
+{% endcontent-ref %}
+
 ## Read on
 
 {% content-ref url="whitepaper.md" %}

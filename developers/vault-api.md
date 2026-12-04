@@ -1,11 +1,11 @@
 ---
-description: Live basket data, wallet positions, token safety checks and partner deposits, over plain HTTPS.
+description: Live vault baskets, wallet positions, token safety checks, DEX prices and partner deposits, with SDKs for TypeScript and Python.
 icon: code
 ---
 
-# Vault API
+# Doggy Diamondz API
 
-The Doggy Diamondz Vault API gives you the same live data the vault site runs on: what every basket holds and what it is worth, what a wallet owns across the baskets, and whether a token is safe to touch. Every figure is read from chain when you ask for it, priced by the baskets' Chainlink oracles, and cached for at most 30 seconds.
+The Doggy Diamondz API gives you the same live data the Vault and the Dex run on: what every basket holds and what it is worth, what a wallet owns across the baskets, whether a token is safe to touch, and what the Dex pays for a swap on any of its 22 chains. Every figure is read from chain when you ask for it, priced by the baskets' Chainlink oracles, and cached for at most 30 seconds.
 
 Most of the API is read-only. Partner keys can also build deposits and withdrawals: the API returns a transaction for your user's wallet to sign, and never holds a key or moves funds itself.
 
@@ -16,6 +16,42 @@ https://launchpad-api.diamondz.one/v1
 ```
 
 Every response is JSON. The machine-readable description of the whole API is at [`/v1/openapi.json`](https://launchpad-api.diamondz.one/v1/openapi.json) (OpenAPI 3.1), ready for code generators and API clients.
+
+## SDKs
+
+Official SDKs wrap every call below with types, errors and rate-limit tracking. Both have no dependencies.
+
+{% tabs %}
+{% tab title="TypeScript" %}
+```bash
+npm install @doggydiamondzvaultz/sdk
+```
+
+```ts
+import { DoggyDiamondz } from "@doggydiamondzvaultz/sdk";
+
+const dd = new DoggyDiamondz();
+const { baskets } = await dd.baskets();
+const price = await dd.dex.quote({ chainId: 8453, tokenIn: USDC, tokenOut: WETH, amountIn: 1_000_000_000n });
+```
+{% endtab %}
+
+{% tab title="Python" %}
+```bash
+pip install doggy-diamondz
+```
+
+```python
+from doggy_diamondz import DoggyDiamondz
+
+dd = DoggyDiamondz()
+baskets = dd.baskets()["baskets"]
+price = dd.dex.quote(8453, USDC, WETH, 1_000_000_000)
+```
+{% endtab %}
+{% endtabs %}
+
+Source, examples and the full method list are on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk).
 
 ## Keys and limits
 
@@ -185,6 +221,50 @@ Two checks in one answer. The first is the verdict of our scam scan, which runs 
 The sell-back check reads quotes. Quotes don't run the token's own transfer code, so a tax or a blacklist that only fires on a real transfer can still pass it.
 {% endhint %}
 
+## Dex
+
+The Doggy Diamondz Dex routes swaps across 22 chains. These calls need no key.
+
+### List the chains
+
+```
+GET /v1/dex/chains
+```
+
+Returns `{ "chains": [{ "chainId": 8453, "name": "Base" }, …] }`.
+
+### List tokens
+
+```
+GET /v1/dex/tokens?chainId=8453&q=USDC
+```
+
+The Dex's token list for a chain, with logos. Search with `q` by name or symbol, or paste an address. Each token reports `verified`; a token shown only because its exact address was searched comes back with `unverified: true`. Credit the sources in `logoCredits` wherever you show the logos.
+
+### Get a swap price
+
+```
+GET /v1/dex/quote?chainId=8453&tokenIn=0x8335…2913&tokenOut=0x4200…0006&amountIn=1000000000
+```
+
+```json
+{
+  "chainId": 8453,
+  "tokenIn": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "tokenOut": "0x4200000000000000000000000000000000000006",
+  "amountIn": "1000000000",
+  "amountOut": "641495329762798796",
+  "minimumOut": "638287853113984802",
+  "priceImpactPct": -0.031,
+  "gasFeeUsd": 0.0118,
+  "expiresAt": 1796408212,
+  "dexFeeBps": 100,
+  "swapUrl": "https://dex.diamondz.one/swap"
+}
+```
+
+`amountOut` is what the Dex gives right now, in the output token's smallest unit, with the Dex fee (`dexFeeBps`) already taken. Add `slippageBps` (1 to 2000, default 50) to set `minimumOut`. A pair with no route answers `404` with the code `no_route`. The quote is a price: to swap, send your users to `swapUrl`.
+
 ## Partners
 
 A partner key lets your app put users into baskets and take them out again, each in one transaction. You can charge your own fee on it, paid to your wallet in that same transaction.
@@ -251,13 +331,13 @@ Errors share one shape:
 
 | Status | `code` | When |
 |---|---|---|
-| 400 | `bad_address`, `bad_chain`, `bad_amount`, `bad_fee`, `bad_ref` | An input is malformed or out of range |
+| 400 | `bad_address`, `bad_chain`, `bad_amount`, `bad_fee`, `bad_ref`, `bad_pair`, `bad_slippage` | An input is malformed or out of range |
 | 401 | `invalid_key` | The `X-API-Key` is not a valid key |
 | 403 | `partner_key_required`, `region_locked` | A deposit or withdrawal without a partner key, or on a chain locked for the key |
-| 404 | `not_found` | No such basket or endpoint |
+| 404 | `not_found`, `no_route` | No such basket or endpoint, or no Dex route for that pair and amount |
 | 429 | `rate_limited` | Over the limit; wait `Retry-After` seconds |
 | 409 | `cannot_build` | The transaction can't be built as asked, for example a basket with nothing to sell right now |
-| 502 | `chain_unavailable`, `check_unavailable`, `build_failed` | A chain read or a quote failed; try again shortly |
+| 502 | `chain_unavailable`, `check_unavailable`, `build_failed`, `dex_unavailable` | A chain read or a quote failed; try again shortly |
 | 503 | `unavailable` | Partner fees aren't enabled on that chain yet, or a price couldn't be read |
 
 ## Try it
@@ -277,6 +357,18 @@ Send a live request to any endpoint from this page.
 {% endopenapi-operation %}
 
 {% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/tokens/{chainId}/{address}/check" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/dex/chains" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/dex/tokens" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/dex/quote" method="get" %}
 [OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
 {% endopenapi-operation %}
 

@@ -78,6 +78,17 @@ Majors and Cycle follow a rule called a **ratchet**. The basket remembers its be
 - Every basket is administered by a Safe multisig. The keepers can rebalance, but they can't withdraw.
 - Prices come from Chainlink, with an uptime check on Base.
 
+## Build with Doggy Diamondz
+
+Everything above is open to builders. The Doggy Diamondz API serves the same live data the apps run on: every basket's value, share price and holdings, any wallet's positions, a safety check on any token, and live prices across all 22 chains of the Dex. Reading it takes no account and no key.
+
+- **SDKs** for TypeScript (`npm install @doggydiamondzvaultz/sdk`) and Python (`pip install doggy-diamondz`), with the source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk).
+- **Partners** can put their users into baskets with one signature and earn on every deposit they bring in: their own fee, paid on-chain, plus a share of the mint fee.
+
+{% content-ref url="developers/vault-api.md" %}
+[vault-api.md](developers/vault-api.md)
+{% endcontent-ref %}
+
 ## Where to go next
 
 {% content-ref url="whitepaper.md" %}
