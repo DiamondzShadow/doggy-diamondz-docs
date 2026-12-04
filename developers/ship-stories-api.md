@@ -113,6 +113,39 @@ The writer states only what those sources say and the facts you send. It writes 
 
 The API writes from public repos. For private repos, use Ship Stories in the [client portal](https://diamondzshadow.info/portal), where the repo owner connects GitHub and gives consent per repo.
 
+## Campaigns
+
+One release has more than one story in it. A campaign tells several of them: each post takes a different **angle** and is set in three acts (setup, conflict, resolution), with a **dial** for how hard the story is told.
+
+| Dial | What you get |
+|---|---|
+| `1` Subtle | One image. The whole arc in one sentence, quiet type, no labels. |
+| `2` Balanced | One image in two beats: what it used to be, and what it is now. |
+| `3` Full | A carousel: Act I setup, Act II conflict, Act III resolution, and a closing title card, with a light or thread that runs across every frame edge so the swipe reads as one piece. |
+
+Angles: `user_problem` (what hurt before, what's different now), `safety` (what can no longer go wrong), `how_built` (a choice the team made, and why), `numbers` (counts that appear in the release), `who_for` (one kind of user, one moment in their day), `behind_scenes` (the hard part of building it). Every post in a campaign takes a different one. Facts come only from the release and your brand facts, whatever the dial.
+
+Styles: `movie` (title-sequence type and moving light) and `noir` (case files, an evidence string and stamps).
+
+### `POST /v1/campaigns`
+
+Takes the same `repo`, `mode`, `tag`, `brand` and `platforms` as a story, plus:
+
+| Field | What it is |
+|---|---|
+| `posts` | 1 to 6 (default 3). |
+| `dial` | `"auto"` (default: Full, Balanced, Subtle in turn, so neighboring posts differ), or `1`, `2`, `3` for every post. |
+| `style` | `"mix"` (default: alternates), `"movie"` or `"noir"`. |
+| `size` | A square, portrait or tall size: `portrait` (default), `square`, `story`, or `{ "w", "h" }`. |
+| `format` | `jpg` (default) or `png`. |
+| `avoidAngles` | Angles you used recently; the writer picks others when the release allows. |
+
+A campaign of n posts uses n stories and n ad packs. If it fails, none are counted.
+
+### `GET /v1/campaigns/{id}`
+
+When finished, each post has its `angle`, `dial`, `style`, the `story` (titles and lines for every act and dial setting), platform `copy` (LinkedIn, X, Instagram) and `images` (one, or four for a Full carousel), plus a receipt that signs every field, every caption and every image. Approve a campaign the same way as a story, at `POST /v1/campaigns/{id}/approve`.
+
 ## Ads
 
 ### `POST /v1/ads`
@@ -211,10 +244,10 @@ Errors are JSON: `{ "error": { "code", "message" } }`.
 
 | Status | Code | Meaning |
 |---|---|---|
-| 400 | `bad_repo`, `bad_brand`, `bad_template`, `bad_size`, `bad_copy`, `too_many_sizes`, `bad_approver`, `bad_request` | The request needs fixing; the message says how. |
+| 400 | `bad_repo`, `bad_brand`, `bad_template`, `bad_size`, `bad_copy`, `too_many_sizes`, `bad_approver`, `bad_posts`, `bad_style`, `bad_dial`, `bad_request` | The request needs fixing; the message says how. |
 | 401 | `unauthorized` | Missing or unknown key. |
 | 402 | `limit_reached` | This month's stories or ad packs are used up. |
-| 404 | `not_found` | No such story on this key, or no such endpoint. |
+| 404 | `not_found` | No such story or campaign on this key, or no such endpoint. |
 | 413 | `bad_request` | The request body is over 4 MB. |
 | 409 | `not_ready`, `too_many` | The story isn't finished yet, or already has 20 approvals. |
 | 429 | `rate_limited` | Too many requests this minute; see `Retry-After`. |
