@@ -199,7 +199,7 @@ Your fee and your reference are recorded on-chain with each transaction, so ever
 
 ### Fees
 
-Set `feeBps` on each request, from 0 up to your key's limit. No fee can exceed 1% (100 basis points), and the fee contract enforces that cap on-chain. On a deposit the fee comes out of the amount deposited; on a withdrawal it comes out of the guaranteed minimum payout, and `minimumOut` already accounts for it.
+Set `feeBps` on each request, from 0 up to your key's limit. No fee can exceed 1% (100 basis points), and the fee contract enforces that cap on-chain. On a deposit the fee comes out of the amount deposited; on a withdrawal it comes out of the payout, at exactly your rate on what the sale brought in, and `minimumOut` already accounts for it.
 
 Partners also earn a share of the vault's 2% mint fee on the deposits they bring in, at the rate agreed for their key, paid monthly.
 
