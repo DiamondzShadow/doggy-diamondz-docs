@@ -1,0 +1,153 @@
+---
+description: How Doggy Diamondz baskets are built, kept and cashed out, and why.
+---
+
+# Whitepaper
+
+## 1. The problem with a crypto portfolio
+
+A typical crypto portfolio holds a dozen tokens that rise and fall together. Diversification across tokens that share one driver is decoration. When the market turns, the portfolio turns with it, and the investor sells at the bottom or watches most of the gains disappear.
+
+Two other problems make it worse on-chain:
+
+- **Rebalancing is manual and expensive.** Keeping a mix means many swaps, each with its own slippage, approvals and gas.
+- **Exits fail at the worst time.** A product that must swap to let you leave can trap you when liquidity dries up or a price feed stalls.
+
+Doggy Diamondz Vault answers all three with a basket token that is built by risk, kept by rules, and redeemable in kind at any time.
+
+## 2. Baskets by risk, not popularity
+
+Each basket is designed around a **risk budget**. It pairs a growth engine with hedges that earn their place by what they do in bad months, and it is weighted so that no single asset dominates the basket's risk.
+
+The design came from three years of daily data (750 trading days, November 2023 to November 2026), sorted into regimes:
+
+| When this happened | What went up |
+|---|---|
+| Tech sell-off (Nasdaq-100 −6.4% in a month) | Oil, gold, the euro and Treasury bills |
+| Tech and the dollar fell together | Gold +5.3%, silver, the euro |
+| The dollar spiked | Oil +5.3% |
+| Crypto crashed (Bitcoin −19.8%) | Micron, Apple, gold |
+
+Gold and oil together hedge the dollar in both directions, and oil's correlation to Bitcoin, the Nasdaq and gold was close to zero. That is why the Robinhood Chain baskets, which can hold tokenized stocks and commodities, carry gold and oil-linked exposure beside tech.
+
+On Base and Arbitrum, where stock tokens aren't available, the hedge is a **stable sleeve**: dollars held as shares of an established lending vault, so the safe part of the basket earns interest instead of sitting idle.
+
+### The lineup
+
+| Basket | Chain | Role | Mix (live, December 2026) |
+|---|---|---|---|
+| Global Shield | Arbitrum | Preserve | Steakhouse USDG vault 82%, Ether 10%, Bitcoin 9% |
+| Global Growth | Arbitrum | Grow | Bitcoin 43%, Ether 41%, Arbitrum 9%, Chainlink 8% |
+| Base Growth | Base | Grow | Ether 40%, Bitcoin 40%, USDC 20% |
+| Majors | Base | Grow with a floor | Gauntlet USDC vault 40%, Bitcoin 18%, XRP 15%, Ether 14%, Solana 13% |
+| Cycle | Base | Grow with a floor | Steakhouse USDC vault 39%, Bitcoin 18%, Hyperliquid 15%, Chainlink 14%, Dogecoin 13% |
+| Shield | Robinhood Chain | Preserve | USDG 40%, USDe 30%, gold 20%, S&P 500 10% |
+| Balanced | Robinhood Chain | Balance | S&P 500 30%, Nasdaq-100 21%, gold 20%, USDG 15%, Bitcoin 13% |
+| AI Growth | Robinhood Chain | Grow | Bitcoin 22%, Nasdaq-100 16%, Ether 15%, Micron 13%, Nvidia 12%, Alphabet 12%, Meta 11% |
+| Hard Money | Robinhood Chain | Hard assets | Gold 43%, Bitcoin 37%, USDG 20% |
+
+Mixes move between rebalances. The Vault shows each basket's live mix next to its target.
+
+Robinhood Chain baskets hold Robinhood stock tokens and are offered only to people outside the United States.
+
+## 3. Kept by rules, run by agents
+
+A basket's mix drifts as prices move. Each basket has a **band**, a drift it tolerates before acting: 5% for the most cautious baskets and for Majors and Cycle, 7% for Balanced, and 8% for the growth and hard-asset baskets. Inside the band, nothing happens and nothing is spent. Outside it, the keeper moves the basket back toward target.
+
+The keepers are rule-based. They read the basket, compare the live mix with the target, and act only inside limits the Safe sets on-chain: which tokens are allowed, how far a weight may move, and how deep a discount an auction may offer.
+
+- **Global Shield, Global Growth and Base Growth** are kept by workflows on the Chainlink Runtime Environment. Their instructions reach the basket through an on-chain receiver that rejects anything outside the Safe's bounds.
+- **The Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets** are kept by our own keepers, scheduled hourly on Temporal.
+- **An auction filler** watches for open auctions and fills those priced fairly, so rebalances complete even when outside traders are quiet.
+
+Every action is recorded on-chain and shown on the Agents pages of the Vault and the Dex.
+
+### How a rebalance trades
+
+A basket never hands its tokens to a router. To change its mix, it opens a **Dutch auction**: "sell this much of A for B, starting at this price, falling to this price over this time." Anyone may fill it: professional solvers, market makers or our filler. The price can never fall below the Chainlink fair price minus the basket's allowed discount, and that floor is checked again at every fill against the live price. A rebalance is never forced at a bad price; if nobody fills it fairly, it expires.
+
+## 4. The ratchet: a floor that rises
+
+Majors and Cycle follow a **re-armed ratchet**, a rule designed to stop a big reversal from taking most of the basket.
+
+1. The basket remembers its best share price, its *high-water mark*.
+2. The floor is 80% of that mark. The keeper invests three times the gap between the current price and the floor in the growth tokens and keeps the rest in the stable sleeve. As the price falls toward the floor, the basket moves into dollars earning interest.
+3. When the market closes back above its 200-day average, the high-water mark resets to today and the basket steps back in. That is the *re-arm*: it keeps the rule from sitting in dollars through a whole recovery.
+
+Why this rule: we back-tested several approaches on Bitcoin, Ether, XRP and Solana since 2013, with weekly decisions, 0.3% trading costs, 3.5% interest on parked dollars and textbook settings rather than tuned ones.
+
+| Approach | Growth a year | Worst drop |
+|---|---|---|
+| Hold an equal BTC/ETH/XRP/SOL basket (Oct 2020 – Dec 2026) | 57% | 83% |
+| Same basket with the re-armed ratchet | 50% | 26% |
+| A plain ratchet floor on single assets | 18–46% | 21–32% |
+
+The re-armed ratchet kept most of the growth while cutting the worst drop by more than two thirds. Two honest caveats: the basket test covers one six-year window, and the re-arm step was designed after seeing the data. The rule works at the basket level; on a single volatile asset it is weaker.
+
+## 5. In and out
+
+### Buying
+
+A deposit is one transaction in the chain's dollar (USDC on Base and Arbitrum, USDG on Robinhood Chain). The **zapper** buys every component in the right amount at the best route found, mints basket shares to you, and returns any leftovers in the same transaction. Baskets with a yield-vault leg can also be bought step by step, or in one confirmation with wallets that bundle transactions.
+
+The minimum deposit is $5.
+
+### Selling
+
+You choose how to receive your money:
+
+- **Basket tokens.** Your share of every token goes to your wallet. This path is the basket's hard floor: it can't be paused and doesn't depend on any price, keeper or auction.
+- **A stablecoin.** One transaction redeems your shares and sells each token for USDC (USDG on Robinhood Chain). The zapper checks the total against a minimum shown to you before you sign; if prices move below it, the whole transaction is canceled and nothing changes. A token without a sale route at that moment comes back to you as itself, and the panel says so before you confirm.
+
+## 6. Make your own basket
+
+Anyone can create a basket on Base from a vetted list of tokens. The list is built from the top 20 assets by market value that have a Chainlink price and real on-chain depth. You pick tokens and weights; the Vault buys them, creates the basket at $1.00 a share and gives you every share. The minimum is $5.
+
+- **Your mix, held.** The basket keeps the mix you chose. You can change it later for $1; the agent then moves it through the same auction process.
+- **Managed.** Or you hand the basket to the agent. It keeps your mix at 60% with a 40% USDC sleeve under the ratchet rule, for a 3% yearly fee instead of 2%.
+
+## 7. The Dex
+
+Doggy Diamondz Dex is where tokens and baskets meet.
+
+- **Swap** any token on 22 chains through LCX routing, with the best route chosen per trade.
+- **Cross-chain:** send a token from one chain and receive another on a different chain in one flow.
+- **Buy with card** for people without crypto yet.
+- **Baskets** sit beside tokens in the markets list, with their keeper status.
+- **Scam Mercenary.** Every 15 minutes it scans Robinhood Chain, Arbitrum and Base for copycat tokens that borrow a real token's name, fake trading volume, and tokens that can be bought but not sold. Flags appear on the token before you trade.
+
+## 8. Fees
+
+| What | Fee | Where set |
+|---|---|---|
+| Minting basket shares | 2% | On the basket contract (capped at 5% in code) |
+| Holding a basket | 2% a year; 3% for agent-managed user baskets | On the basket contract (capped at 10% a year in code) |
+| Redeeming in kind | Free | |
+| Swaps inside a deposit or cash-out | About 1% partner fee, plus market slippage | Swap route |
+| Changing a user basket's mix | $1 | Vault |
+| Bonds | 2% a year; 1% to exit before maturity | Bond contract |
+
+Basket fees are paid as newly minted shares to a fee contract on each chain, and fees from every chain are collected on Arbitrum.
+
+## 9. Bonds
+
+Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 180 or 365 days) issued as NFTs over a yield source, such as Sky's sUSDS savings on Arbitrum and Hyperliquid's HLP vault on HyperEVM. The minimum is $100.
+
+## 10. Safety and governance
+
+- **Two exits, nothing else.** A basket can send tokens out only through an in-kind redeem or a fair-price auction fill. There is no sweep, rescue or arbitrary-call function.
+- **Redeem can't be stopped.** Pausing a basket stops deposits and auctions, never withdrawals.
+- **Admin is a Safe.** Each chain's baskets, oracle and zapper are administered by a Safe multisig. The Base Safe includes a hardware-wallet signer.
+- **Agents can't withdraw.** Keepers hold only the roles to set targets and open auctions, within bounds the Safe sets.
+- **Prices from Chainlink**, with staleness limits per chain and a sequencer-uptime check on Base.
+- **Inflation guard.** Every basket burns 1,000 shares at creation, so the first depositor can't be manipulated by a donation attack.
+
+## 11. Risks
+
+- **Market risk.** Baskets hold volatile assets. They can lose value, including the stable sleeve if a stablecoin or lending vault fails.
+- **Smart-contract risk.** The contracts are tested, including on forks of every chain they run on, but they have not had an external audit.
+- **Oracle and liquidity risk.** Auctions and cash-outs depend on Chainlink prices and on-chain liquidity. Thin markets can mean wider slippage on a stablecoin cash-out; the in-kind exit doesn't depend on either.
+- **Eligibility.** Robinhood Chain stock tokens are offered only outside the United States.
+- **Back-tests aren't forecasts.** The research above describes the past.
+
+*Nothing in this paper is investment advice or an offer of securities.*

@@ -1,0 +1,71 @@
+---
+description: Doggy Diamondz in five minutes.
+---
+
+# Litepaper
+
+## Baskets built for the bad months
+
+Most crypto portfolios are one bet in many wrappers. When the market turns, everything in them falls together.
+
+Doggy Diamondz Vault holds **baskets**: single tokens that each own a whole mix of assets, picked by how much risk they carry rather than how popular they are. A cautious basket leans on dollars earning yield. A growth basket leans on Bitcoin and Ether. On Robinhood Chain, baskets can also hold tokenized stocks, gold and oil, so something in the mix has a reason to rise when tech or the dollar breaks.
+
+Doggy Diamondz Dex is the trading floor beside it: swap any token on 22 chains, move it across chains, and buy baskets. Every token is checked for fakes before you buy.
+
+## What you can do
+
+**Buy a basket in one step.** Pay in USDC (USDG on Robinhood Chain). One transaction swaps your dollars into every token in the mix at the best price we can find and gives you basket shares. Leftovers come straight back.
+
+**Take your money out, two ways.**
+- *As the basket's own tokens.* Your share of every token, straight to your wallet. This works at any time: no prices, no swaps, and no one can pause it.
+- *As one stablecoin.* One transaction sells your share of every token and sends you a single USDC or USDG amount. You see the minimum before you confirm; if prices move below it, nothing happens.
+
+**Let the agents keep the mix.** Every basket has a keeper that checks its mix on a schedule. When the mix drifts past its band, the keeper opens an auction that anyone can fill, priced against Chainlink so it can't sell cheap. The keepers run on Chainlink's runtime and on our own scheduler, and every action they take is on-chain and listed on the Agents page.
+
+**Make your own basket.** Pick tokens from a vetted list, set the weights and create it for a $5 minimum. You hold every share from the start. You can change the mix later for $1, or hand it to the agent to manage.
+
+**Trade without the fakes.** The Dex's Scam Mercenary scans Robinhood Chain, Arbitrum and Base every 15 minutes for copycat tokens, fake volume and tokens you can buy but never sell, and warns you before you trade.
+
+## The baskets today
+
+| Basket | Chain | What it holds | Risk |
+|---|---|---|---|
+| Global Shield | Arbitrum | Mostly USDG earning yield, with a little Bitcoin and Ether | 1 of 5 |
+| Global Growth | Arbitrum | Bitcoin and Ether, with Arbitrum and Chainlink | 4 of 5 |
+| Base Growth | Base | Ether and Bitcoin, with a USDC sleeve | 4 of 5 |
+| Majors | Base | Bitcoin, XRP, Ether, Solana and a USDC yield sleeve | 3 of 5 |
+| Cycle | Base | Bitcoin, Hyperliquid, Chainlink, Dogecoin and a USDC yield sleeve | 5 of 5 |
+| Shield | Robinhood Chain | Dollars, gold and the S&P 500 | 1 of 5 |
+| Balanced | Robinhood Chain | S&P 500, Nasdaq-100, gold, dollars and Bitcoin | 2 of 5 |
+| AI Growth | Robinhood Chain | Nvidia, Alphabet, Meta, Micron, Nasdaq-100, Bitcoin and Ether | 4 of 5 |
+| Hard Money | Robinhood Chain | Gold, Bitcoin and dollars | 3 of 5 |
+
+Robinhood Chain baskets hold tokenized stocks and are available only to people outside the United States.
+
+## Majors and Cycle: a floor that rises
+
+Majors and Cycle follow a rule called a **ratchet**. The basket remembers its best share price. As the price falls toward 80% of that best, the keeper moves more of the basket into a USDC vault that earns interest. When the market recovers above its 200-day average, the floor resets and the basket steps back in. The aim is to keep a crash from taking most of the basket while still riding the long climbs.
+
+## Fees
+
+| What | Fee |
+|---|---|
+| Buying basket shares | 2% |
+| Holding a basket | 2% a year (3% for a basket you hand to the agent) |
+| Taking tokens out | Free |
+| Swaps in a deposit or cash-out | About 1% partner fee plus market slippage |
+| Changing the mix of a basket you made | $1 |
+
+## Built to be hard to break
+
+- Withdrawing in kind is always open. It doesn't depend on prices, keepers or auctions.
+- A basket can send tokens out only two ways: to someone withdrawing their share, or to someone filling an approved auction at a fair price.
+- Every basket is administered by a Safe multisig. The keepers can rebalance, but they can't withdraw.
+- Prices come from Chainlink, with an uptime check on Base.
+
+## Where to go next
+
+- **Whitepaper:** how the baskets are built and why.
+- **Technical paper:** contracts, keepers, auctions, the zapper and every contract address.
+
+*Crypto assets and tokenized stocks can lose value. Baskets spread risk; they don't remove it. Past results, including back-tests, don't promise future returns. Nothing here is investment advice.*
