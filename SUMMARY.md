@@ -22,3 +22,4 @@
 ## Developers
 
 * [API and SDKs](developers/vault-api.md)
+* [Ship Stories API](developers/ship-stories-api.md)
