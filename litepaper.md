@@ -1,5 +1,8 @@
 ---
 description: Doggy Diamondz in five minutes.
+icon: feather
+cover: .gitbook/assets/cover-litepaper.png
+coverY: 0
 ---
 
 # Litepaper
@@ -17,8 +20,16 @@ Doggy Diamondz Dex is the trading floor beside it: swap any token on 22 chains, 
 **Buy a basket in one step.** Pay in USDC (USDG on Robinhood Chain). One transaction swaps your dollars into every token in the mix at the best price we can find and gives you basket shares. Leftovers come straight back.
 
 **Take your money out, two ways.**
-- *As the basket's own tokens.* Your share of every token, straight to your wallet. This works at any time: no prices, no swaps, and no one can pause it.
-- *As one stablecoin.* One transaction sells your share of every token and sends you a single USDC or USDG amount. You see the minimum before you confirm; if prices move below it, nothing happens.
+
+{% tabs %}
+{% tab title="Basket tokens" %}
+Your share of every token, straight to your wallet. This works at any time: no prices, no swaps, and no one can pause it.
+{% endtab %}
+
+{% tab title="One stablecoin" %}
+One transaction sells your share of every token and sends you a single USDC or USDG amount. You see the minimum before you confirm; if prices move below it, nothing happens.
+{% endtab %}
+{% endtabs %}
 
 **Let the agents keep the mix.** Every basket has a keeper that checks its mix on a schedule. When the mix drifts past its band, the keeper opens an auction that anyone can fill, priced against Chainlink so it can't sell cheap. The keepers run on Chainlink's runtime and on our own scheduler, and every action they take is on-chain and listed on the Agents page.
 
@@ -40,11 +51,15 @@ Doggy Diamondz Dex is the trading floor beside it: swap any token on 22 chains, 
 | AI Growth | Robinhood Chain | Nvidia, Alphabet, Meta, Micron, Nasdaq-100, Bitcoin and Ether | 4 of 5 |
 | Hard Money | Robinhood Chain | Gold, Bitcoin and dollars | 3 of 5 |
 
+{% hint style="warning" %}
 Robinhood Chain baskets hold tokenized stocks and are available only to people outside the United States.
+{% endhint %}
 
 ## Majors and Cycle: a floor that rises
 
 Majors and Cycle follow a rule called a **ratchet**. The basket remembers its best share price. As the price falls toward 80% of that best, the keeper moves more of the basket into a USDC vault that earns interest. When the market recovers above its 200-day average, the floor resets and the basket steps back in. The aim is to keep a crash from taking most of the basket while still riding the long climbs.
+
+<figure><img src=".gitbook/assets/diagram-ratchet.png" alt="The re-armed ratchet"><figcaption><p>As the share price falls toward the floor, the basket moves into a USDC vault; when the trend returns, it steps back in.</p></figcaption></figure>
 
 ## Fees
 
@@ -65,7 +80,14 @@ Majors and Cycle follow a rule called a **ratchet**. The basket remembers its be
 
 ## Where to go next
 
-- **Whitepaper:** how the baskets are built and why.
-- **Technical paper:** contracts, keepers, auctions, the zapper and every contract address.
+{% content-ref url="whitepaper.md" %}
+[whitepaper.md](whitepaper.md)
+{% endcontent-ref %}
 
-*Crypto assets and tokenized stocks can lose value. Baskets spread risk; they don't remove it. Past results, including back-tests, don't promise future returns. Nothing here is investment advice.*
+{% content-ref url="technical-paper.md" %}
+[technical-paper.md](technical-paper.md)
+{% endcontent-ref %}
+
+{% hint style="info" %}
+Crypto assets and tokenized stocks can lose value. Baskets spread risk; they don't remove it. Past results, including back-tests, don't promise future returns. Nothing here is investment advice.
+{% endhint %}

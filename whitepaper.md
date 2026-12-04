@@ -1,5 +1,8 @@
 ---
 description: How Doggy Diamondz baskets are built, kept and cashed out, and why.
+icon: book-open
+cover: .gitbook/assets/cover-whitepaper.png
+coverY: 0
 ---
 
 # Whitepaper
@@ -48,7 +51,9 @@ On Base and Arbitrum, where stock tokens aren't available, the hedge is a **stab
 
 Mixes move between rebalances. The Vault shows each basket's live mix next to its target.
 
+{% hint style="warning" %}
 Robinhood Chain baskets hold Robinhood stock tokens and are offered only to people outside the United States.
+{% endhint %}
 
 ## 3. Kept by rules, run by agents
 
@@ -64,7 +69,29 @@ Every action is recorded on-chain and shown on the Agents pages of the Vault and
 
 ### How a rebalance trades
 
-A basket never hands its tokens to a router. To change its mix, it opens a **Dutch auction**: "sell this much of A for B, starting at this price, falling to this price over this time." Anyone may fill it: professional solvers, market makers or our filler. The price can never fall below the Chainlink fair price minus the basket's allowed discount, and that floor is checked again at every fill against the live price. A rebalance is never forced at a bad price; if nobody fills it fairly, it expires.
+A basket never hands its tokens to a router. It rebalances by **Dutch auction**:
+
+{% stepper %}
+{% step %}
+### The keeper sets new targets
+Within the bounds the Safe allows, the keeper tells the basket its target mix.
+{% endstep %}
+
+{% step %}
+### The basket opens an auction
+"Sell this much of A for B, starting at this price, falling to this price over this time." The lowest price can't be below the Chainlink fair price minus the basket's allowed discount.
+{% endstep %}
+
+{% step %}
+### Anyone fills it
+Professional solvers, market makers or our filler. The floor is checked again at every fill against the live price.
+{% endstep %}
+
+{% step %}
+### Or it expires
+A rebalance is never forced at a bad price. If nobody fills it fairly, it simply expires.
+{% endstep %}
+{% endstepper %}
 
 ## 4. The ratchet: a floor that rises
 
@@ -74,6 +101,8 @@ Majors and Cycle follow a **re-armed ratchet**, a rule designed to stop a big re
 2. The floor is 80% of that mark. The keeper invests three times the gap between the current price and the floor in the growth tokens and keeps the rest in the stable sleeve. As the price falls toward the floor, the basket moves into dollars earning interest.
 3. When the market closes back above its 200-day average, the high-water mark resets to today and the basket steps back in. That is the *re-arm*: it keeps the rule from sitting in dollars through a whole recovery.
 
+<figure><img src=".gitbook/assets/diagram-ratchet.png" alt="The re-armed ratchet"><figcaption><p>Illustration of the rule: share price, best price, the 80% floor, and how much of the basket is in growth tokens.</p></figcaption></figure>
+
 Why this rule: we back-tested several approaches on Bitcoin, Ether, XRP and Solana since 2013, with weekly decisions, 0.3% trading costs, 3.5% interest on parked dollars and textbook settings rather than tuned ones.
 
 | Approach | Growth a year | Worst drop |
@@ -82,7 +111,11 @@ Why this rule: we back-tested several approaches on Bitcoin, Ether, XRP and Sola
 | Same basket with the re-armed ratchet | 50% | 26% |
 | A plain ratchet floor on single assets | 18–46% | 21–32% |
 
-The re-armed ratchet kept most of the growth while cutting the worst drop by more than two thirds. Two honest caveats: the basket test covers one six-year window, and the re-arm step was designed after seeing the data. The rule works at the basket level; on a single volatile asset it is weaker.
+The re-armed ratchet kept most of the growth while cutting the worst drop by more than two thirds.
+
+{% hint style="warning" %}
+Two honest caveats: the basket test covers one six-year window, and the re-arm step was designed after seeing the data. The rule works at the basket level; on a single volatile asset it is weaker.
+{% endhint %}
 
 ## 5. In and out
 
@@ -96,8 +129,15 @@ The minimum deposit is $5.
 
 You choose how to receive your money:
 
-- **Basket tokens.** Your share of every token goes to your wallet. This path is the basket's hard floor: it can't be paused and doesn't depend on any price, keeper or auction.
-- **A stablecoin.** One transaction redeems your shares and sells each token for USDC (USDG on Robinhood Chain). The zapper checks the total against a minimum shown to you before you sign; if prices move below it, the whole transaction is canceled and nothing changes. A token without a sale route at that moment comes back to you as itself, and the panel says so before you confirm.
+{% tabs %}
+{% tab title="Basket tokens" %}
+Your share of every token goes to your wallet. This path is the basket's hard floor: it can't be paused and doesn't depend on any price, keeper or auction.
+{% endtab %}
+
+{% tab title="A stablecoin" %}
+One transaction redeems your shares and sells each token for USDC (USDG on Robinhood Chain). The zapper checks the total against a minimum shown to you before you sign; if prices move below it, the whole transaction is canceled and nothing changes. A token without a sale route at that moment comes back to you as itself, and the panel says so before you confirm.
+{% endtab %}
+{% endtabs %}
 
 ## 6. Make your own basket
 
@@ -150,4 +190,6 @@ Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 18
 - **Eligibility.** Robinhood Chain stock tokens are offered only outside the United States.
 - **Back-tests aren't forecasts.** The research above describes the past.
 
-*Nothing in this paper is investment advice or an offer of securities.*
+{% hint style="info" %}
+Nothing in this paper is investment advice or an offer of securities.
+{% endhint %}
