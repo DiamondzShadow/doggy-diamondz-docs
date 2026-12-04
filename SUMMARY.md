@@ -11,3 +11,4 @@
 ## Reference
 
 * [Contract addresses](contract-addresses.md)
+* [Brand kit](brand-kit.md)
