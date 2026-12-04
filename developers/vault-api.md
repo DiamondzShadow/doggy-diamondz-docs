@@ -24,11 +24,11 @@ Official SDKs wrap every call below with types, errors and rate-limit tracking. 
 {% tabs %}
 {% tab title="TypeScript" %}
 ```bash
-npm install doggy-diamondz
+npm install @doggydiamondzvaultz/sdk
 ```
 
 ```ts
-import { DoggyDiamondz } from "doggy-diamondz";
+import { DoggyDiamondz } from "@doggydiamondzvaultz/sdk";
 
 const dd = new DoggyDiamondz();
 const { baskets } = await dd.baskets();

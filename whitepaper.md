@@ -171,7 +171,7 @@ Reads are open to everyone at 60 requests a minute; a key raises the limit.
 
 ### SDKs
 
-The API comes with SDKs for TypeScript (`npm install doggy-diamondz`) and Python (`pip install doggy-diamondz`). Both are typed, depend on nothing else, and are published with their source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk). The full reference, with a live Try it for every call, is in [the API docs](developers/vault-api.md), and the machine-readable spec is at [`https://launchpad-api.diamondz.one/v1/openapi.json`](https://launchpad-api.diamondz.one/v1/openapi.json).
+The API comes with SDKs for TypeScript (`npm install @doggydiamondzvaultz/sdk`) and Python (`pip install doggy-diamondz`). Both are typed, depend on nothing else, and are published with their source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk). The full reference, with a live Try it for every call, is in [the API docs](developers/vault-api.md), and the machine-readable spec is at [`https://launchpad-api.diamondz.one/v1/openapi.json`](https://launchpad-api.diamondz.one/v1/openapi.json).
 
 ### Partners
 

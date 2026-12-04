@@ -107,7 +107,7 @@ Keepers can set targets and open auctions. They can't withdraw, and they can't s
 The Vault is built to live inside other people's products as well as its own.
 
 - **Live data, no key.** The Doggy Diamondz API reports every basket's value, share price and holdings and any wallet's positions, read from the chain when asked, along with a safety check on any token. Reading needs no account.
-- **SDKs.** TypeScript (`npm install doggy-diamondz`) and Python (`pip install doggy-diamondz`), typed and free of dependencies, with the source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk).
+- **SDKs.** TypeScript (`npm install @doggydiamondzvaultz/sdk`) and Python (`pip install doggy-diamondz`), typed and free of dependencies, with the source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk).
 - **One-signature deposits for partners.** A partner key builds a deposit or withdrawal as one transaction for the user to sign. The partner's own fee, capped at 1% on-chain, is paid to its wallet in that transaction, and the partner earns a share of the mint fee on what it brings in.
 
 The reference, with a live Try it for every call, is in [the API docs](../developers/vault-api.md).
