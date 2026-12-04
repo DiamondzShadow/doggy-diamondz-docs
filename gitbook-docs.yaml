@@ -1,0 +1,13 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+
+site:
+  title: Doggy Diamondz
+  structure:
+    - type: space
+      key: doggy-diamondz
+      title: Doggy Diamondz
+      path: doggy-diamondz
+      default: true
+      content:
+        directory: ./
+        language: en
