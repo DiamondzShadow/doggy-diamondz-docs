@@ -102,7 +102,17 @@ Every basket has a keeper, and every keeper's work is on-chain and listed on the
 
 Keepers can set targets and open auctions. They can't withdraw, and they can't sell below the Chainlink floor.
 
-## 7. Where fees go
+## 7. Open to other apps
+
+The Vault is built to live inside other people's products as well as its own.
+
+- **Live data, no key.** The Doggy Diamondz API reports every basket's value, share price and holdings and any wallet's positions, read from the chain when asked, along with a safety check on any token. Reading needs no account.
+- **SDKs.** TypeScript (`npm install doggy-diamondz`) and Python (`pip install doggy-diamondz`), typed and free of dependencies, with the source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-sdk).
+- **One-signature deposits for partners.** A partner key builds a deposit or withdrawal as one transaction for the user to sign. The partner's own fee, capped at 1% on-chain, is paid to its wallet in that transaction, and the partner earns a share of the mint fee on what it brings in.
+
+The reference, with a live Try it for every call, is in [the API docs](../developers/vault-api.md).
+
+## 8. Where fees go
 
 Basket fees are paid as new basket shares; bond fees are paid in USDC when a bond is redeemed. Both end up in the same place:
 
@@ -112,7 +122,7 @@ Basket fees are paid as new basket shares; bond fees are paid in USDC when a bon
 
 Every fee the Vault earns becomes depth for SDM, the network token of DiamondzChain.
 
-## 8. Safety
+## 9. Safety
 
 - **Two exits per basket, nothing else.** Tokens leave a basket only through in-kind redeem or a fair-price auction fill. There is no sweep, rescue or arbitrary call.
 - **Exits have no pause switch.** Pausing stops deposits, new bonds and auctions; it never stops redeem.
@@ -120,7 +130,7 @@ Every fee the Vault earns becomes depth for SDM, the network token of DiamondzCh
 - **Prices from Chainlink**, with staleness limits per chain and a sequencer-uptime check on Base.
 - **First-depositor protection.** Every basket burns 1,000 shares at creation.
 
-## 9. Risks
+## 10. Risks
 
 - **Market risk.** Baskets hold volatile assets; GMX and HLP bonds can have losing months; the GMX ETH Bond moves with ETH.
 - **Yield-source risk.** A bond is only as sound as its source: a lending pool, Spark's reserve, GMX or Hyperliquid can fail or freeze exits.

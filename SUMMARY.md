@@ -21,4 +21,4 @@
 
 ## Developers
 
-* [Vault API](developers/vault-api.md)
+* [API and SDKs](developers/vault-api.md)
