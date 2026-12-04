@@ -1,5 +1,5 @@
 ---
-description: Live basket data, wallet positions and token safety checks, over plain HTTPS.
+description: Live basket data, wallet positions, token safety checks and partner deposits, over plain HTTPS.
 icon: code
 ---
 
@@ -7,7 +7,7 @@ icon: code
 
 The Doggy Diamondz Vault API gives you the same live data the vault site runs on: what every basket holds and what it is worth, what a wallet owns across the baskets, and whether a token is safe to touch. Every figure is read from chain when you ask for it, priced by the baskets' Chainlink oracles, and cached for at most 30 seconds.
 
-The API is read-only. It never asks for a wallet, a signature or a transaction.
+Most of the API is read-only. Partner keys can also build deposits and withdrawals: the API returns a transaction for your user's wallet to sign, and never holds a key or moves funds itself.
 
 ## Base URL
 
@@ -185,6 +185,62 @@ Two checks in one answer. The first is the verdict of our scam scan, which runs 
 The sell-back check reads quotes. Quotes don't run the token's own transfer code, so a tax or a blacklist that only fires on a real transfer can still pass it.
 {% endhint %}
 
+## Partners
+
+A partner key lets your app put users into baskets and take them out again, each in one transaction. You can charge your own fee on it, paid to your wallet in that same transaction.
+
+### How a partner deposit works
+
+1. Ask the API to build the deposit. It returns the transaction, and an approval first if your user's wallet hasn't approved enough of the dollar token yet.
+2. Your user signs the approval (once), then the deposit.
+3. In one transaction, the deposit pays your fee to your wallet, buys every token in the basket at live prices, mints the shares to your user, and refunds anything left over.
+
+Your fee and your reference are recorded on-chain with each transaction, so every deposit and withdrawal you bring in is credited to you.
+
+### Fees
+
+Set `feeBps` on each request, from 0 up to your key's limit. No fee can exceed 1% (100 basis points), and the fee contract enforces that cap on-chain. On a deposit the fee comes out of the amount deposited; on a withdrawal it comes out of the payout, at exactly your rate on what the sale brought in, and `minimumOut` already accounts for it.
+
+Partners also earn a share of the vault's 2% mint fee on the deposits they bring in, at the rate agreed for their key, paid monthly.
+
+### Build a deposit
+
+```
+POST /v1/baskets/{id}/deposit
+```
+
+```bash
+curl https://launchpad-api.diamondz.one/v1/baskets/BG1/deposit \
+  -H "X-API-Key: ddv_your_key" -H "content-type: application/json" \
+  -d '{ "amount": "100000000", "from": "0xYourUsersWallet", "feeBps": 50, "ref": "order-1042" }'
+```
+
+| Field | Meaning |
+|---|---|
+| `amount` | Dollars to deposit, in the token's smallest unit: `"100000000"` is $100 (USDC; USDG on Robinhood Chain) |
+| `from` | The wallet that signs and pays. Leftovers are refunded to it |
+| `receiver` | Who receives the shares. Defaults to `from` |
+| `feeBps` | Your fee, in basis points |
+| `ref` | Your own reference, up to 31 characters, recorded on-chain |
+
+The response gives `sharesOut`, `fee`, `approval` (or `null` when none is needed) and `transaction`, each ready to send as `{ to, data, value }`.
+
+### Build a withdrawal
+
+```
+POST /v1/baskets/{id}/withdraw
+```
+
+Send `shares` (18 decimals) instead of `amount`. The response gives `minimumOut`, the least your user receives after your fee; the transaction reverts below it. A token with no sale route at that moment is paid back as the token itself and listed in `paidInKind`.
+
+{% hint style="warning" %}
+Each transaction carries live swap quotes. Have your user sign and send it within 60 seconds of building it, or build it again.
+{% endhint %}
+
+### Robinhood Chain baskets
+
+Robinhood Chain baskets hold Robinhood Stock Tokens and aren't open to US persons. They are off for partner keys by default and switched on for a key once the partner confirms in writing that it blocks US users. Until then, building one of those baskets returns `403` with the code `region_locked`.
+
 ## Errors
 
 Errors share one shape:
@@ -195,11 +251,14 @@ Errors share one shape:
 
 | Status | `code` | When |
 |---|---|---|
-| 400 | `bad_address`, `bad_chain` | An address or chain id is malformed |
+| 400 | `bad_address`, `bad_chain`, `bad_amount`, `bad_fee`, `bad_ref` | An input is malformed or out of range |
 | 401 | `invalid_key` | The `X-API-Key` is not a valid key |
+| 403 | `partner_key_required`, `region_locked` | A deposit or withdrawal without a partner key, or on a chain locked for the key |
 | 404 | `not_found` | No such basket or endpoint |
 | 429 | `rate_limited` | Over the limit; wait `Retry-After` seconds |
-| 502 | `chain_unavailable`, `check_unavailable` | A chain read failed; try again shortly |
+| 409 | `cannot_build` | The transaction can't be built as asked, for example a basket with nothing to sell right now |
+| 502 | `chain_unavailable`, `check_unavailable`, `build_failed` | A chain read or a quote failed; try again shortly |
+| 503 | `unavailable` | Partner fees aren't enabled on that chain yet, or a price couldn't be read |
 
 ## Try it
 
@@ -218,6 +277,14 @@ Send a live request to any endpoint from this page.
 {% endopenapi-operation %}
 
 {% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/tokens/{chainId}/{address}/check" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/baskets/{id}/deposit" method="post" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/baskets/{id}/withdraw" method="post" %}
 [OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
 {% endopenapi-operation %}
 
