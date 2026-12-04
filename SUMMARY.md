@@ -8,6 +8,12 @@
 * [Whitepaper](whitepaper.md)
 * [Technical paper](technical-paper.md)
 
+## Vault papers
+
+* [Vault litepaper](vault/litepaper.md)
+* [Vault whitepaper](vault/whitepaper.md)
+* [Vault technical paper](vault/technical-paper.md)
+
 ## Reference
 
 * [Contract addresses](contract-addresses.md)
