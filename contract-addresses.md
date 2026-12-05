@@ -19,10 +19,10 @@ Always check an address against this page before you approve or send anything. S
 | Base Growth | sBASE | Base | `0xFD5250DEBe7F35ad74d921565eE2bB818c1e45F4` |
 | Majors | sMAJR | Base | `0x262354001dF2e8b659a0D951fF6315c24E7BFbDD` |
 | Cycle | sCYCL | Base | `0x6ab0146A6266189037854c36EcafA1f8A7f54ebd` |
-| Shield | — | Robinhood Chain | `0xC62e018f9ed26Dc287123DDd94357aB230922eD8` |
-| Balanced | — | Robinhood Chain | `0x7bb91Cdf976CBC835eff8Fa57a2bc18987382135` |
-| AI Growth | — | Robinhood Chain | `0x3142DEb64789c3329d86FAD0a20E8360ac51A898` |
-| Hard Money | — | Robinhood Chain | `0x91Bc342a8dc00aCd9D3BfD305c38BE99f0d58a23` |
+| Shield | — | Robinhood Chain | `0x7fCaB7F732E45eff5A0E85f9cBF035881F19cD8C` |
+| Balanced | — | Robinhood Chain | `0x7DA8C5b887D616ba526f092906398ba8971e75c5` |
+| AI Growth | — | Robinhood Chain | `0xB234cF17241881766703669d0525Ec934E09C672` |
+| Hard Money | — | Robinhood Chain | `0x35feD17A45990883b507f28822a5735a349577A2` |
 
 ## Infrastructure
 
@@ -36,6 +36,7 @@ Always check an address against this page before you approve or send anything. S
 | ShadowOracle | Robinhood Chain | `0x35fDcbea25f0fBed3d331697D361C59a7401Ba28` |
 | ShadowBasketFactory | Base | `0x2e537E5Ba83ac92B941A5b827f15436009c369eD` |
 | ShadowBasketFactory | Arbitrum | `0xb3f442B8ca0De5e7FEDA29b8B69297372711069E` |
+| ShadowBasketFactory | Robinhood Chain | `0xBf6eD4F05dB9B535f5460bd49d8E762610de7664` |
 | ShadowRatchetMarks | Arbitrum | `0x7EFe68b08d0D32AA58604F2365d16f38Fd6F76b5` |
 | ShadowRatchetMarks | Base | `0xa20391ba380141181681db9999D67199Cd2eF313` |
 | ShadowRebalanceReceiver (CRE) | Arbitrum | `0x0a190a2A874A72011844BcFce4F6492204343209` |
