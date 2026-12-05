@@ -162,7 +162,7 @@ Every basket the wallet holds shares in, valued at the live share price.
       "name": "Global Growth",
       "chainId": 42161,
       "chain": "Arbitrum",
-      "address": "0x321FDfacFBc8a3391BEb5b90C3F7c6b8585f9192",
+      "address": "0xe5A8B910B0fEC5EC65569eca442d20e062233e03",
       "shares": "8948806797989168976",
       "valueUsd": 8.15,
       "costUsd": 9.32,

@@ -45,11 +45,13 @@ The yearly fee accrues continuously as shares minted to `feeRecipient`, so it di
 
 ### 2.4 Rebalancing by Dutch auction
 
-1. **`startRebalance(tokens, weightsBps, ttl, maxDiscountBps, maxAuctionBps)`** (role `REBALANCE_MANAGER`). Sets USD target weights that must sum to 10,000; tokens not listed target 0. Every token must have an oracle price. `ttl` ≤ 30 days; `maxDiscountBps` ≤ 1,000. Starting a new rebalance closes any live auction.
-2. **`openAuction(sell, buy, sellAmount, startPrice, endPrice, duration)`** (role `AUCTION_LAUNCHER`). `sell` must be overweight and `buy` underweight. The size is capped by the sell excess, the buy deficit and `maxAuctionBps` of NAV. A component targeted at 0 may be sold in full. `endPrice` must be at least the oracle fair price × (1 − `maxDiscountBps`). Duration is 5 minutes to 7 days and never past the rebalance deadline.
-3. **`bid(sellAmount, maxBuyAmount)`** (anyone). The price falls linearly from `startPrice` to `endPrice` over the auction. The bidder pays `sellAmount × price` of the buy token, rounded up, and receives `sellAmount` of the sell token. The live oracle floor is re-checked on every bid, so a price move during the auction can't be exploited. A sold-out component with target 0 is removed; a new buy token is added as a component.
+1. **`startRebalance(tokens, weightsBps, ttl, maxDiscountBps, maxAuctionBps)`** (role `REBALANCE_MANAGER`). Sets USD target weights that must sum to 10,000; tokens not listed target 0. Every token must have an oracle price. `ttl` ≤ 30 days; `maxDiscountBps` ≤ 1,000. Starting a new rebalance closes every live auction.
+2. **`openAuction(sell, buy, sellAmount, startPrice, endPrice, duration)`** (role `AUCTION_LAUNCHER`). Up to 8 auctions run at once (`MAX_LIVE_AUCTIONS`), one per token being sold: a token being sold can't also be bought, and a token being bought can't be sold. The buy-side cap counts what live auctions are already buying. Each auction has an id; `liveAuctions()` lists them and `auctionOf(id)` reads one. `sell` must be overweight and `buy` underweight. The size is capped by the sell excess, the buy deficit and `maxAuctionBps` of NAV. A component targeted at 0 may be sold in full. `endPrice` must be at least the oracle fair price × (1 − `maxDiscountBps`). Duration is 5 minutes to 7 days and never past the rebalance deadline.
+3. **`bid(id, sellAmount, maxBuyAmount)`** (anyone). The price falls linearly from `startPrice` to `endPrice` over the auction. The bidder pays `sellAmount × price` of the buy token, rounded up, and receives `sellAmount` of the sell token. The live oracle floor is re-checked on every bid, so a price move during the auction can't be exploited. A sold-out component with target 0 is removed; a new buy token is added as a component.
 
 Prices use `PRICE_SCALE` = 1e27 (raw buy units per raw sell unit).
+
+Baskets created before 5 December 2026 (Global Shield, and baskets people made before then) run one auction at a time through the same calls without an id. All other baskets run several.
 
 ### 2.5 Roles
 
@@ -106,7 +108,9 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 
 **Mix changes.** The maker signs the new mix (an EIP-191 message bound to chain, basket, legs, fee payment and expiry) and pays a $1 USDC fee. The keeper then sets the new targets and opens auctions.
 
-**Managed baskets.** A maker may hand the basket to the agent: the maker's mix at 60% plus a 40% USDC sleeve, kept by the re-armed ratchet, with a 3% yearly fee.
+**Managed baskets.** A maker may hand the basket to the agent: the maker's mix at 60% plus a 40% dollar share, kept by the re-armed ratchet, with a 3% yearly fee. The dollar share starts in a USDC yield vault (Steakhouse High Yield on Base): the creation steps mint those vault shares from the maker's USDC, so the share earns from the first block. Only when no vault can take the deposit does it start in plain USDC. A creation that includes a vault share prices it through the vault, so the create step carries its own gas limit (9 million).
+
+**Adding and withdrawing.** From My baskets a maker adds USDC, bought into the basket's current mix from the maker's own wallet, or withdraws, either in kind or as USDC (redeem in kind, then each token swapped or vault share redeemed to USDC). A wallet that bundles calls signs once; others sign each step.
 
 ## 6. Keepers
 
@@ -120,6 +124,8 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 | Auction filler | Temporal, every minute | All | Fills an open auction as soon as the round trip quoted right now costs the filler at most 30 basis points of what it spends; what the filler gives up goes to the basket. Fills every auction it can per run, moves into dollars first, then the largest lot |
 
 **CRE receiver.** On Arbitrum and Base, Chainlink workflows write to `ShadowRebalanceReceiver`, which holds the basket roles and accepts only reports from the expected workflow and owner. It enforces per-basket bounds set by the Safe: allowed tokens, minimum and maximum weight, maximum change per rebalance, maximum discount and maximum auction size.
+
+**Idle dollars.** The filler keeps $1 of each chain's dollar for bidding and parks the rest in that chain's dollar vault (Steakhouse High Yield USDC on Arbitrum and Base, Diamondz Shadow USDG on Robinhood Chain), taking out only the shortfall when a fill needs more. Robinhood Chain baskets hold their dollars in Diamondz Shadow USDG as well. Keepers and the sites read every chain, Robinhood Chain included, through Alchemy first, then Uniblock, then the public RPC.
 
 **Ratchet marks.** A workflow keeps nothing between runs, so the ratchet's high-water mark and the last trend reading for Global Growth and Base Growth are stored in `ShadowRatchetMarks` (Arbitrum `0x7EFe68b08d0D32AA58604F2365d16f38Fd6F76b5`, Base `0xa20391ba380141181681db9999D67199Cd2eF313`). A report from the workflow carries the trend alone: the contract reads the share price from the basket and the oracle itself. While the trend is unchanged the mark only rises; when the trend returns, the mark resets to the share price of that moment. The trend is the basket's mix against its 200-day average, computed by every node from finished daily candles and settled by median consensus. The contract holds no funds and no role on any basket.
 

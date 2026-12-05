@@ -149,7 +149,7 @@ On Arbitrum, the seeder turns fees into SDM liquidity on a Uniswap v4 SDM pool w
 
 ## 5. Agents
 
-The keeper architecture (CRE workflows through `ShadowRebalanceReceiver` on Arbitrum `0x0a190a2A874A72011844BcFce4F6492204343209`, hourly keepers on Temporal, the auction filler and the ratchet) is specified in the [Doggy Diamondz technical paper](../technical-paper.md). The Vault adds one keeper role: moving cash between the float and the position in the GLV and HLP wrappers.
+The keeper architecture (CRE workflows through `ShadowRebalanceReceiver` on Arbitrum `0x0a190a2A874A72011844BcFce4F6492204343209`, keepers on Temporal (every 10 minutes for baskets with a floor), the auction filler and the ratchet) is specified in the [Doggy Diamondz technical paper](../technical-paper.md). The Vault adds one keeper role: moving cash between the float and the position in the GLV and HLP wrappers.
 
 ## 6. Admin
 

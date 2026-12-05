@@ -34,7 +34,7 @@ You can redeem early for a 1% fee. Because a bond is an NFT, you can also sell i
 {% endtab %}
 
 {% tab title="Make your own" %}
-Pick tokens from a vetted list on Base, set the weights, and create a basket for a $5 minimum. You hold every share from the first block. Keep the mix as you set it, or hand it to the agent to manage with a rising floor.
+Pick tokens from a vetted list on Base, set the weights, and create a basket for a $5 minimum. You hold every share from the first block. Keep the mix as you set it, or hand it to the agent to manage with a rising floor; a managed basket's dollar share starts in a USDC yield vault. Add money or withdraw, as tokens or as USDC, any time from My baskets.
 {% endtab %}
 
 {% tab title="Bridge" %}

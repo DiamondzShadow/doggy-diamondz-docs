@@ -44,10 +44,10 @@ On Base and Arbitrum, where stock tokens aren't available, the hedge is a **stab
 | Base Growth | Base | Grow with a floor | Steakhouse USDC vault 40%, Ether 30%, Bitcoin 30% |
 | Majors | Base | Grow with a floor | USDC vaults 40% (Steakhouse for new dollars), Bitcoin 18%, XRP 15%, Ether 14%, Solana 13% |
 | Cycle | Base | Grow with a floor | Steakhouse USDC vault 39%, Bitcoin 18%, Hyperliquid 15%, Chainlink 14%, Dogecoin 13% |
-| Shield | Robinhood Chain | Preserve | USDG 40%, USDe 30%, gold 20%, S&P 500 10% |
-| Balanced | Robinhood Chain | Balance with a floor | S&P 500 30%, Nasdaq-100 21%, gold 20%, USDG 15%, Bitcoin 13% |
+| Shield | Robinhood Chain | Preserve | USDG yield vault 40%, USDe 30%, gold 20%, S&P 500 10% |
+| Balanced | Robinhood Chain | Balance with a floor | S&P 500 30%, Nasdaq-100 21%, gold 20%, USDG yield vault 15%, Bitcoin 13% |
 | AI Growth | Robinhood Chain | Grow with a floor | Bitcoin 22%, Nasdaq-100 16%, Ether 15%, Micron 13%, Nvidia 12%, Alphabet 12%, Meta 11% |
-| Hard Money | Robinhood Chain | Hard assets with a floor | Gold 43%, Bitcoin 37%, USDG 20% |
+| Hard Money | Robinhood Chain | Hard assets with a floor | Gold 43%, Bitcoin 37%, USDG yield vault 20% |
 
 Mixes move between rebalances. The Vault shows each basket's live mix next to its target.
 
@@ -79,12 +79,12 @@ Within the bounds the Safe allows, the keeper tells the basket its target mix.
 
 {% step %}
 ### The basket opens an auction
-"Sell this much of A for B, starting at this price, falling to this price over this time." The lowest price can't be below the Chainlink fair price minus the basket's allowed discount.
+"Sell this much of A for B, starting at this price, falling to this price over this time." The lowest price can't be below the Chainlink fair price minus the basket's allowed discount. A basket can run up to eight auctions at once, one for each token it is selling, so a cut across several tokens happens together.
 {% endstep %}
 
 {% step %}
 ### Anyone fills it
-Professional solvers, market makers or our filler. The floor is checked again at every fill against the live price.
+Professional solvers, market makers or our filler, which takes our baskets' auctions within a minute or two of opening. The floor is checked again at every fill against the live price.
 {% endstep %}
 
 {% step %}
@@ -144,7 +144,8 @@ One transaction redeems your shares and sells each token for USDC (USDG on Robin
 Anyone can create a basket on Base from a vetted list of tokens. The list is built from the top 20 assets by market value that have a Chainlink price and real on-chain depth. You pick tokens and weights; the Vault buys them, creates the basket at $1.00 a share and gives you every share. The minimum is $5.
 
 - **Your mix, held.** The basket keeps the mix you chose. You can change it later for $1; the agent then moves it through the same auction process.
-- **Managed.** Or you hand the basket to the agent. It keeps your mix at 60% with a 40% USDC sleeve under the ratchet rule, for a 3% yearly fee instead of 2%.
+- **Managed.** Or you hand the basket to the agent. It keeps your mix at 60% with a 40% dollar share under the ratchet rule, for a 3% yearly fee instead of 2%. The dollar share starts in a USDC yield vault, so it earns from day one.
+- **Add or withdraw any time.** Add USDC to a basket you made, and withdraw as its tokens or as USDC.
 
 ## 7. The Dex
 
