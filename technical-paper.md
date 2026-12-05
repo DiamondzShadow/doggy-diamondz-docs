@@ -112,13 +112,16 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 
 | Keeper | Runs on | Baskets | Logic |
 |---|---|---|---|
-| Lineup workflow | Chainlink Runtime Environment, hourly | Global Shield, Global Growth, Base Growth | Rules only: compare live weights with the target lineup; act when drift exceeds the band |
+| Lineup workflow | Chainlink Runtime Environment, hourly | Global Shield | Rules only: compare live weights with the target lineup; act when drift exceeds the band |
+| Ratchet workflow | Chainlink Runtime Environment, hourly | Global Growth, Base Growth | Re-armed ratchet (section 7); the high-water mark is read from `ShadowRatchetMarks` |
 | Lineup agent | Temporal, hourly | Shield, Balanced, AI Growth, Hard Money | Same rules |
 | Ratchet keeper | Temporal, hourly | Majors, Cycle | Re-armed ratchet (section 7) |
 | Managed-basket keeper | Temporal, hourly | Agent-managed user baskets | Ratchet on the maker's mix |
 | Auction filler | Temporal, every 5 minutes | All | Fills open auctions whose price is at or better than fair value plus a small edge |
 
-**CRE receiver.** On Arbitrum, Chainlink workflows write to `ShadowRebalanceReceiver`, which holds the basket roles and accepts only reports from the expected workflow and owner. It enforces per-basket bounds set by the Safe: allowed tokens, minimum and maximum weight, maximum change per rebalance, maximum discount and maximum auction size.
+**CRE receiver.** On Arbitrum and Base, Chainlink workflows write to `ShadowRebalanceReceiver`, which holds the basket roles and accepts only reports from the expected workflow and owner. It enforces per-basket bounds set by the Safe: allowed tokens, minimum and maximum weight, maximum change per rebalance, maximum discount and maximum auction size.
+
+**Ratchet marks.** A workflow keeps nothing between runs, so the ratchet's high-water mark and the last trend reading for Global Growth and Base Growth are stored in `ShadowRatchetMarks` (Arbitrum `0x7EFe68b08d0D32AA58604F2365d16f38Fd6F76b5`, Base `0xa20391ba380141181681db9999D67199Cd2eF313`). A report from the workflow carries the trend alone: the contract reads the share price from the basket and the oracle itself. While the trend is unchanged the mark only rises; when the trend returns, the mark resets to the share price of that moment. The trend is the basket's mix against its 200-day average, computed by every node from finished daily candles and settled by median consensus. The contract holds no funds and no role on any basket.
 
 **Keeper policy (example, Majors).** The Temporal keepers apply the same kind of bounds before they act. Allowed tokens: cbBTC, cbXRP, WETH, SOL, USDC and the Gauntlet USDC Prime vault; drift band 500 bps; maximum discount 200 bps; maximum auction 2,000 bps of NAV.
 
