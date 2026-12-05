@@ -33,7 +33,7 @@ One transaction sells your share of every token and sends you a single USDC or U
 
 **Let the agents keep the mix.** Every basket has a keeper that checks its mix on a schedule. When the mix drifts past its band, the keeper opens an auction that anyone can fill, priced against Chainlink so it can't sell cheap. The keepers run on Chainlink's runtime and on our own scheduler, and every action they take is on-chain and listed on the Agents page.
 
-**Make your own basket.** Pick tokens from a vetted list, set the weights and create it for a $5 minimum. You hold every share from the start. You can change the mix later for $1, or hand it to the agent to manage.
+**Make your own basket.** Pick tokens from a vetted list, set the weights and create it for a $5 minimum. You hold every share from the start. You can change the mix later for $1, or hand it to the agent to manage. Add money any time, and withdraw as its tokens or as USDC.
 
 **Trade without the fakes.** The Dex's Scam Mercenary scans Robinhood Chain, Arbitrum and Base every 15 minutes for copycat tokens, fake volume and tokens you can buy but never sell, and warns you before you trade.
 

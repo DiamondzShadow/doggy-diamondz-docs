@@ -26,7 +26,7 @@ Everything else (the one-transaction stablecoin cash-out, rebalancing, auctions,
 A basket is one token that owns a whole mix of assets, built around a risk budget: a growth engine paired with assets that earn their place in the bad months. The [Doggy Diamondz whitepaper](../whitepaper.md) covers the research, the lineup, the bands and the ratchet in depth. Here is what matters for the Vault as a whole:
 
 - **In and out in one step.** Deposit dollars and the zapper buys every component at the best route it finds; cash out and it sells your share back into one stablecoin, with a minimum you see before you sign.
-- **Kept by rules.** Keepers compare the live mix with the target on a schedule and act only past a drift band, through Dutch auctions floored at the Chainlink price.
+- **Kept by rules.** Keepers compare the live mix with the target on a schedule and act only past a drift band, through Dutch auctions floored at the Chainlink price, several at once when a basket needs several trades.
 - **A floor that rises.** Majors and Cycle, and every basket handed to the agent, follow a re-armed ratchet: as the share price falls toward 80% of its best, the basket moves into a USDC vault earning interest, and steps back in when the trend returns.
 
 ## 3. Bonds
@@ -83,7 +83,8 @@ The Vault shows each bond's exit cash live, next to the bond. A very large exit 
 Anyone can create a basket on Base. The token list is built from the largest assets by market value that have a Chainlink price and real on-chain depth. You pick tokens and weights, the Vault buys them, creates the basket at $1.00 a share and gives you every share. The minimum is $5.
 
 - **Your mix, held.** The basket keeps the mix you chose. Changing it later costs $1; the agent then moves it through the same fair-price auctions as every basket.
-- **Managed.** Or hand the basket to the agent. It keeps your mix at 60% with a 40% USDC sleeve under the ratchet rule, for a 3% yearly fee instead of 2%.
+- **Managed.** Or hand the basket to the agent. It keeps your mix at 60% with a 40% dollar share under the ratchet rule, for a 3% yearly fee instead of 2%. The dollar share starts in a USDC yield vault, so it earns from day one.
+- **Add or withdraw any time.** Add USDC to a basket you made, and withdraw as its tokens or as USDC.
 
 ## 5. The bridge
 
@@ -97,8 +98,8 @@ The Vault runs on several chains, so moving between them is part of the product.
 Every basket has a keeper, and every keeper's work is on-chain and listed on the Agents page.
 
 - **Chainlink Runtime Environment** workflows keep Global Shield, Global Growth and Base Growth. Their instructions reach each basket through a receiver contract that rejects anything outside the bounds the Safe set.
-- **Our own keepers**, scheduled hourly on Temporal, keep the Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets, and run the ratchet.
-- **An auction filler** fills open auctions priced fairly, so rebalances finish even when outside traders are quiet.
+- **Our own keepers** on Temporal keep the Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets, and run the ratchet: every 10 minutes for baskets with a floor, hourly for Shield.
+- **An auction filler** checks every minute and takes our baskets' auctions as soon as it can for at most 0.3% of the lot, so a rebalance finishes within a minute or two. Between fills it keeps its dollars in a yield vault.
 
 Keepers can set targets and open auctions. They can't withdraw, and they can't sell below the Chainlink floor.
 
