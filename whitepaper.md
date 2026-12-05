@@ -40,14 +40,14 @@ On Base and Arbitrum, where stock tokens aren't available, the hedge is a **stab
 | Basket | Chain | Role | Mix (live, December 2026) |
 |---|---|---|---|
 | Global Shield | Arbitrum | Preserve | Steakhouse USDG vault 82%, Ether 10%, Bitcoin 9% |
-| Global Growth | Arbitrum | Grow with a floor | USDC 40%, Bitcoin 27%, Ether 24%, Chainlink 4.5%, Arbitrum 4.5% |
-| Base Growth | Base | Grow with a floor | Gauntlet USDC vault 40%, Ether 30%, Bitcoin 30% |
-| Majors | Base | Grow with a floor | Gauntlet USDC vault 40%, Bitcoin 18%, XRP 15%, Ether 14%, Solana 13% |
+| Global Growth | Arbitrum | Grow with a floor | Steakhouse USDC vault 40%, Bitcoin 27%, Ether 24%, Chainlink 4.5%, Arbitrum 4.5% |
+| Base Growth | Base | Grow with a floor | Steakhouse USDC vault 40%, Ether 30%, Bitcoin 30% |
+| Majors | Base | Grow with a floor | USDC vaults 40% (Steakhouse for new dollars), Bitcoin 18%, XRP 15%, Ether 14%, Solana 13% |
 | Cycle | Base | Grow with a floor | Steakhouse USDC vault 39%, Bitcoin 18%, Hyperliquid 15%, Chainlink 14%, Dogecoin 13% |
 | Shield | Robinhood Chain | Preserve | USDG 40%, USDe 30%, gold 20%, S&P 500 10% |
-| Balanced | Robinhood Chain | Balance | S&P 500 30%, Nasdaq-100 21%, gold 20%, USDG 15%, Bitcoin 13% |
-| AI Growth | Robinhood Chain | Grow | Bitcoin 22%, Nasdaq-100 16%, Ether 15%, Micron 13%, Nvidia 12%, Alphabet 12%, Meta 11% |
-| Hard Money | Robinhood Chain | Hard assets | Gold 43%, Bitcoin 37%, USDG 20% |
+| Balanced | Robinhood Chain | Balance with a floor | S&P 500 30%, Nasdaq-100 21%, gold 20%, USDG 15%, Bitcoin 13% |
+| AI Growth | Robinhood Chain | Grow with a floor | Bitcoin 22%, Nasdaq-100 16%, Ether 15%, Micron 13%, Nvidia 12%, Alphabet 12%, Meta 11% |
+| Hard Money | Robinhood Chain | Hard assets with a floor | Gold 43%, Bitcoin 37%, USDG 20% |
 
 Mixes move between rebalances. The Vault shows each basket's live mix next to its target.
 
@@ -57,12 +57,12 @@ Robinhood Chain baskets hold Robinhood stock tokens and are offered only to peop
 
 ## 3. Kept by rules, run by agents
 
-A basket's mix drifts as prices move. Each basket has a **band**, a drift it tolerates before acting: 5% for the most cautious baskets and for the four baskets with a floor (Global Growth, Base Growth, Majors and Cycle), 7% for Balanced, and 8% for AI Growth and Hard Money. Inside the band, nothing happens and nothing is spent. Outside it, the keeper moves the basket back toward target.
+A basket's mix drifts as prices move. Each basket has a **band**, a drift it tolerates before acting: 5% for every basket. Inside the band, nothing happens and nothing is spent. Outside it, the keeper moves the basket back toward target.
 
 The keepers are rule-based. They read the basket, compare the live mix with the target, and act only inside limits the Safe sets on-chain: which tokens are allowed, how far a weight may move, and how deep a discount an auction may offer.
 
 - **Global Shield, Global Growth and Base Growth** are kept by workflows on the Chainlink Runtime Environment. Their instructions reach the basket through an on-chain receiver that rejects anything outside the Safe's bounds. Global Growth and Base Growth follow the ratchet in section 4; their high-water mark is kept on-chain, where the workflow reads it each hour.
-- **The Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets** are kept by our own keepers, scheduled hourly on Temporal.
+- **The Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets** are kept by our own keepers on Temporal. Baskets with a floor are checked every 10 minutes; Shield, which holds a fixed mix, hourly.
 - **An auction filler** watches for open auctions and fills those priced fairly, so rebalances complete even when outside traders are quiet.
 
 Every action is recorded on-chain and shown on the Agents pages of the Vault and the Dex.
@@ -95,7 +95,7 @@ A rebalance is never forced at a bad price. If nobody fills it fairly, it simply
 
 ## 4. The ratchet: a floor that rises
 
-Global Growth, Base Growth, Majors and Cycle follow a **re-armed ratchet**, a rule designed to stop a big reversal from taking most of the basket.
+Global Growth, Base Growth, Majors, Cycle, Balanced, AI Growth and Hard Money follow a **re-armed ratchet**, a rule designed to stop a big reversal from taking most of the basket.
 
 1. The basket remembers its best share price, its *high-water mark*.
 2. The floor is 80% of that mark. The keeper invests three times the gap between the current price and the floor in the growth tokens and keeps the rest in the stable sleeve. As the price falls toward the floor, the basket moves into dollars earning interest.
