@@ -16,9 +16,9 @@ Always check an address against this page before you approve or send anything. S
 |---|---|---|---|
 | Global Shield | — | Arbitrum | `0xC98600A61a1231ed9CD17e0A76cA906c41ABf103` |
 | Global Growth | — | Arbitrum | `0x321FDfacFBc8a3391BEb5b90C3F7c6b8585f9192` |
-| Base Growth | sBASE | Base | `0x4520937340ac80562c00fcecc4e1233d8189e8e0` |
-| Majors | sMAJR | Base | `0x4a2bc8da70d88aa82ca74a3ba60c03d6d1539158` |
-| Cycle | sCYCL | Base | `0x9df7e9a65ef83d471feacb34928501434003ef67` |
+| Base Growth | sBASE | Base | `0xFD5250DEBe7F35ad74d921565eE2bB818c1e45F4` |
+| Majors | sMAJR | Base | `0x262354001dF2e8b659a0D951fF6315c24E7BFbDD` |
+| Cycle | sCYCL | Base | `0x6ab0146A6266189037854c36EcafA1f8A7f54ebd` |
 | Shield | — | Robinhood Chain | `0xC62e018f9ed26Dc287123DDd94357aB230922eD8` |
 | Balanced | — | Robinhood Chain | `0x7bb91Cdf976CBC835eff8Fa57a2bc18987382135` |
 | AI Growth | — | Robinhood Chain | `0x3142DEb64789c3329d86FAD0a20E8360ac51A898` |
@@ -34,7 +34,9 @@ Always check an address against this page before you approve or send anything. S
 | ShadowOracle | Base | `0x92C562ca63298d56ebd7e62652C53c6487D6b9b8` |
 | ShadowOracle | Arbitrum | `0x35267De02649F20d3455878919Ab36417eA5EF57` |
 | ShadowOracle | Robinhood Chain | `0x35fDcbea25f0fBed3d331697D361C59a7401Ba28` |
-| ShadowBasketFactory | Base | `0xE88cbbbF752d5b7c44994A353AA8BaA77a020D54` |
+| ShadowBasketFactory | Base | `0x2e537E5Ba83ac92B941A5b827f15436009c369eD` |
+| ShadowRatchetMarks | Arbitrum | `0x7EFe68b08d0D32AA58604F2365d16f38Fd6F76b5` |
+| ShadowRatchetMarks | Base | `0xa20391ba380141181681db9999D67199Cd2eF313` |
 | ShadowRebalanceReceiver (CRE) | Arbitrum | `0x0a190a2A874A72011844BcFce4F6492204343209` |
 | Fee contract | Base | `0xa915cB676a5E46757b5B2c90b532828636efda2D` |
 | Fee contract | Arbitrum | `0x99333EF0cD07671990f7e56032A41E4494a077B2` |
