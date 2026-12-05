@@ -99,6 +99,8 @@ Everything above is open to builders. The Doggy Diamondz API serves the same liv
 [technical-paper.md](technical-paper.md)
 {% endcontent-ref %}
 
+This paper is published from a public repository; its full history is on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-docs).
+
 {% hint style="info" %}
 Crypto assets and tokenized stocks can lose value. Baskets spread risk; they don't remove it. Past results, including back-tests, don't promise future returns. Nothing here is investment advice.
 {% endhint %}

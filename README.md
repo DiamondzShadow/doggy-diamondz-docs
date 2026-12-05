@@ -50,6 +50,12 @@ Swap on 22 chains, move tokens across chains and see every fake flagged before y
 {% endcolumn %}
 {% endcolumns %}
 
+## Open source
+
+These papers, the contract addresses and the API docs are published from a public repository, so every change to them is on the record. The SDKs are open source too.
+
+<a href="https://github.com/DiamondzShadow/doggy-diamondz-docs" class="button secondary">Source on GitHub</a> <a href="https://github.com/DiamondzShadow/doggy-diamondz-sdk" class="button secondary">SDK source</a>
+
 {% hint style="info" %}
 Crypto assets and tokenized stocks can lose value. Baskets spread risk; they don't remove it. Nothing in these papers is investment advice.
 {% endhint %}

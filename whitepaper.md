@@ -211,6 +211,8 @@ Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 18
 - **Eligibility.** Robinhood Chain stock tokens are offered only outside the United States.
 - **Back-tests aren't forecasts.** The research above describes the past.
 
+This paper is published from a public repository; its full history is on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-docs).
+
 {% hint style="info" %}
 Nothing in this paper is investment advice or an offer of securities.
 {% endhint %}
