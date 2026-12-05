@@ -63,7 +63,7 @@ The keepers are rule-based. They read the basket, compare the live mix with the 
 
 - **Global Shield, Global Growth and Base Growth** are kept by workflows on the Chainlink Runtime Environment. Their instructions reach the basket through an on-chain receiver that rejects anything outside the Safe's bounds. Global Growth and Base Growth follow the ratchet in section 4; their high-water mark is kept on-chain, where the workflow reads it each hour.
 - **The Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets** are kept by our own keepers on Temporal. Baskets with a floor are checked every 10 minutes; Shield, which holds a fixed mix, hourly.
-- **An auction filler** watches for open auctions and fills those priced fairly, so rebalances complete even when outside traders are quiet.
+- **An auction filler** checks every minute and fills our baskets' open auctions as soon as it can do so for at most 0.3% of the lot, so a rebalance completes within a minute or two of opening.
 
 Every action is recorded on-chain and shown on the Agents pages of the Vault and the Dex.
 
