@@ -41,7 +41,7 @@ One transaction sells your share of every token and sends you a single USDC or U
 
 | Basket | Chain | What it holds | Risk |
 |---|---|---|---|
-| Global Shield | Arbitrum | Mostly USDG earning yield, with a little Bitcoin and Ether | 1 of 5 |
+| Global Shield | Arbitrum | Mostly USDC earning yield, with a little Bitcoin and Ether | 1 of 5 |
 | Global Growth | Arbitrum | Bitcoin and Ether, with Arbitrum and Chainlink | 4 of 5 |
 | Base Growth | Base | Ether and Bitcoin, with a USDC sleeve | 4 of 5 |
 | Majors | Base | Bitcoin, XRP, Ether, Solana and a USDC yield sleeve | 3 of 5 |
@@ -68,7 +68,7 @@ Majors and Cycle follow a rule called a **ratchet**. The basket remembers its be
 | Buying basket shares | 2% |
 | Holding a basket | 2% a year (3% for a basket you hand to the agent) |
 | Taking tokens out | Free |
-| Swaps in a deposit or cash-out | About 1% partner fee plus market slippage |
+| Swaps in a deposit or cash-out | About 1% partner fee on swaps between different tokens, none between two dollars, plus market slippage |
 | Changing the mix of a basket you made | $1 |
 
 ## Built to be hard to break

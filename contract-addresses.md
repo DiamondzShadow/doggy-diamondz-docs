@@ -53,4 +53,4 @@ Always check an address against this page before you approve or send anything. S
 |---|---|---|
 | Gauntlet USDC Prime (gtUSDCp) | Base | `0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61` |
 | Steakhouse High Yield USDC (bbqUSDC) | Base | `0xBEEFA7B88064FeEF0cEe02AAeBBd95D30df3878F` |
-| Steakhouse USDG Pro (bbqUSDG) | Arbitrum | `0xbeeFf72B77e7584a450E887125F25E8D8819016a` |
+| Steakhouse High Yield USDC (bbqUSDC) | Arbitrum | `0x5c0C306Aaa9F877de636f4d5822cA9F2E81563BA` |

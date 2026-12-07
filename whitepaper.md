@@ -39,7 +39,7 @@ On Base and Arbitrum, where stock tokens aren't available, the hedge is a **stab
 
 | Basket | Chain | Role | Mix (live, December 2026) |
 |---|---|---|---|
-| Global Shield | Arbitrum | Preserve | Steakhouse USDG vault 82%, Ether 10%, Bitcoin 9% |
+| Global Shield | Arbitrum | Preserve | Steakhouse USDC vault 80%, Ether 10%, Bitcoin 10% |
 | Global Growth | Arbitrum | Grow with a floor | Steakhouse USDC vault 40%, Bitcoin 27%, Ether 24%, Chainlink 4.5%, Arbitrum 4.5% |
 | Base Growth | Base | Grow with a floor | Steakhouse USDC vault 40%, Ether 30%, Bitcoin 30% |
 | Majors | Base | Grow with a floor | USDC vaults 40% (Steakhouse for new dollars), Bitcoin 18%, XRP 15%, Ether 14%, Solana 13% |
@@ -185,7 +185,7 @@ A partner key turns the API into a deposit button. It returns a single transacti
 | Minting basket shares | 2% | On the basket contract (capped at 5% in code) |
 | Holding a basket | 2% a year; 3% for agent-managed user baskets | On the basket contract (capped at 10% a year in code) |
 | Redeeming in kind | Free | |
-| Swaps inside a deposit or cash-out | About 1% partner fee, plus market slippage | Swap route |
+| Swaps inside a deposit or cash-out | About 1% partner fee on swaps between different tokens, none between two dollars, plus market slippage | Swap route |
 | Changing a user basket's mix | $1 | Vault |
 | Bonds | 2% a year; 1% to exit before maturity | Bond contract |
 
