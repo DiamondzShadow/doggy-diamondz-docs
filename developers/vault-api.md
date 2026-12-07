@@ -95,18 +95,18 @@ Returns every managed basket on Arbitrum, Base and Robinhood Chain.
       "chain": "Arbitrum",
       "address": "0xC98600A61a1231ed9CD17e0A76cA906c41ABf103",
       "url": "https://bridge.diamondz.one/baskets/G1",
-      "tvlUsd": 10.53,
-      "sharePriceUsd": 0.9795,
-      "sinceLaunchPct": -2.05,
+      "tvlUsd": 10.4,
+      "sharePriceUsd": 0.9637,
+      "sinceLaunchPct": -3.63,
       "totalShares": "10754560297545396117",
       "holdings": [
         {
-          "token": "0xbeeFf72B77e7584a450E887125F25E8D8819016a",
-          "symbol": "bbqUSDG",
+          "token": "0x5c0C306Aaa9F877de636f4d5822cA9F2E81563BA",
+          "symbol": "bbqUSDC",
           "decimals": 18,
-          "amount": "8600701859402020944",
-          "valueUsd": 8.64,
-          "weightPct": 82.02,
+          "amount": "8026801924034148684",
+          "valueUsd": 8.45,
+          "weightPct": 81.32,
           "targetPct": 80
         }
       ],

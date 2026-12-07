@@ -116,7 +116,7 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 
 | Keeper | Runs on | Baskets | Logic |
 |---|---|---|---|
-| Lineup workflow | Chainlink Runtime Environment, hourly | Global Shield | Rules only: compare live weights with the target lineup; act when drift exceeds the band |
+| Lineup workflow | Chainlink Runtime Environment, hourly | Global Shield | Rules only: compare live weights with the target lineup; act when drift exceeds the band, or when the approved lineup itself is a band away from the targets on chain (how a lineup change reaches the basket) |
 | Ratchet workflow | Chainlink Runtime Environment, every 10 minutes | Global Growth, Base Growth | Re-armed ratchet (section 7); the high-water mark is read from `ShadowRatchetMarks` |
 | Lineup agent | Temporal, hourly | Shield | Same rules |
 | Ratchet keeper | Temporal, every 10 minutes | Majors, Cycle, Balanced, AI Growth, Hard Money | Re-armed ratchet (section 7). The multiplier is set per basket so that a basket at a fresh high holds its normal mix: Balanced 85% invested, AI Growth 100%, Hard Money 80% |
@@ -162,13 +162,13 @@ The Vault and Dex use the launchpad API (`https://launchpad-api.diamondz.one`).
 | `GET /api/basket-maker/mine` | Baskets a wallet made or holds |
 | `GET /api/scam-flags`, `GET /api/token-check` | Scam Mercenary results |
 
-**Cash-out construction.** `zap/out` reads `previewRedeem(shares)`. A component that is already the quote token counts in full, less 0.1% for fees accruing before the transaction runs. A USDC-vault leg is redeemed straight into USDC. Every other component is quoted on LCX for 99.9% of its previewed amount, with the zapper as taker. `minOut` is 99% of the summed expected amounts. A component with no route at that moment is listed in `inKind` and returned to the user; any other pricing failure fails the request, so the user retries instead of receiving a different payout.
+**Cash-out construction.** `zap/out` reads `previewRedeem(shares)`. A component that is already the quote token counts in full, less 0.1% for fees accruing before the transaction runs. A USDC-vault leg is redeemed straight into USDC. Every other component is quoted on LCX for 99.9% of its previewed amount, with the zapper as taker; a swap from one dollar to another (USDe to USDG, say) carries no partner fee. `minOut` is 99% of the summed expected amounts. A component with no route at that moment, or one LCX won't build because the trade would lose 1% or more, is listed in `inKind` and returned to the user; any other pricing failure fails the request, so the user retries instead of receiving a different payout.
 
 **Transaction confirmation in the sites.** After the wallet returns a hash, the site polls for the receipt every 2 seconds through `/api/rpc` and the public RPC, racing the wallet SDK's own wait, and stops after 3 minutes with a "sent, still confirming" state. Success is shown only after a confirmed receipt (and, for deposits, after the new shares are visible).
 
 ## 9. Dex
 
-- **Swaps** route through LCX across 22 chains; the partner fee is set per quote.
+- **Swaps** route through LCX across 22 chains with a 1% partner fee. LCX won't build a trade that loses 1% or more and counts the fee in that loss, so a swap between two listed dollars that the fee would push past it goes through at no fee.
 - **Cross-chain** transfers quote and build through LCX, settling over Across.
 - **Scam Mercenary** scans tokens on Robinhood Chain, Arbitrum and Base every 15 minutes. It flags copycats (a token using a known token's name or symbol at a different address), fake volume, and tokens that can't be sold back. The Dex shows the flag on the token and warns before a swap.
 
