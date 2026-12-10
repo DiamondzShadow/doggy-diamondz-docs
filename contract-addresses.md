@@ -19,6 +19,8 @@ Always check an address against this page before you approve or send anything. S
 | Base Growth | sBASE | Base | `0xFD5250DEBe7F35ad74d921565eE2bB818c1e45F4` |
 | Majors | sMAJR | Base | `0x262354001dF2e8b659a0D951fF6315c24E7BFbDD` |
 | Cycle | sCYCL | Base | `0x6ab0146A6266189037854c36EcafA1f8A7f54ebd` |
+| Blue-Chip Shield | sBCS | Base | `0xab6C7DaC175Aa2c7E0E6465fdAA25069a3dAEa05` |
+| Big Tech Balanced | sBTB | Base | `0xa847512a4044Db833E580eCC2DB1B1BA07F83167` |
 | Shield | — | Robinhood Chain | `0x7fCaB7F732E45eff5A0E85f9cBF035881F19cD8C` |
 | Balanced | — | Robinhood Chain | `0x7DA8C5b887D616ba526f092906398ba8971e75c5` |
 | AI Growth | — | Robinhood Chain | `0xB234cF17241881766703669d0525Ec934E09C672` |
