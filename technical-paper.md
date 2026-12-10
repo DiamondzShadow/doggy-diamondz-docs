@@ -119,7 +119,7 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 | Lineup workflow | Chainlink Runtime Environment, hourly | Global Shield | Rules only: compare live weights with the target lineup; act when drift exceeds the band, or when the approved lineup itself is a band away from the targets on chain (how a lineup change reaches the basket) |
 | Ratchet workflow | Chainlink Runtime Environment, every 10 minutes | Global Growth, Base Growth | Re-armed ratchet (section 7); the high-water mark is read from `ShadowRatchetMarks` |
 | Lineup agent | Temporal, hourly | Shield | Same rules |
-| Ratchet keeper | Temporal, every 10 minutes | Majors, Cycle, Balanced, AI Growth, Hard Money | Re-armed ratchet (section 7). The multiplier is set per basket so that a basket at a fresh high holds its normal mix: Balanced 85% invested, AI Growth 100%, Hard Money 80% |
+| Ratchet keeper | Temporal, every 10 minutes | Majors, Cycle, Balanced, AI Growth, Hard Money | Re-armed ratchet (section 7). The multiplier is set per basket so that a basket at a fresh high holds its normal mix: Majors and Cycle 80% invested, Balanced 85%, AI Growth 100%, Hard Money 80% |
 | Managed-basket keeper | Temporal, every 10 minutes | Agent-managed user baskets | Ratchet on the maker's mix |
 | Auction filler | Temporal, every minute | All | Fills an open auction as soon as the round trip quoted right now costs the filler at most 30 basis points of what it spends; what the filler gives up goes to the basket. Fills every auction it can per run, moves into dollars first, then the largest lot |
 
@@ -133,14 +133,14 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 
 ## 7. The re-armed ratchet
 
-For a basket with high-water mark *H* (best share price), floor fraction *f* = 0.8 and multiplier *m* = 3:
+For a basket with high-water mark *H* (best share price), floor fraction *f* = 0.8 and a multiplier *m* set per basket (3 for Global Growth, Base Growth and managed baskets; 4 for Majors, Cycle and Hard Money; 4.25 for Balanced; 5 for AI Growth):
 
 - Floor *F* = *f* · *H*
 - Cushion *C* = (*P* − *F*) / *P*, where *P* is the current share price
 - Risky exposure *E* = clamp(*m* · *C*, 0, 1)
 - Target weights = *E* × the fully invested mix, and (1 − *E*) in the stable sleeve (an ERC-4626 USDC vault)
 
-*H* rises with every new high in the share price.
+*H* rises with every new high in the share price. At a fresh high *E* = *m* · (1 − *f*): 60% invested at *m* = 3, 80% at 4, 100% at 5 and above.
 
 **Re-arm.** The trend is a constant-mix index of the basket's risky tokens. When it moves from below to above its 200-day simple moving average, *H* resets to the current price, restoring full exposure from the new level. Trend data comes from exchange daily candles (Coinbase Exchange, Hyperliquid). If trend data is unavailable, the keeper never re-arms; it only holds or de-risks.
 
