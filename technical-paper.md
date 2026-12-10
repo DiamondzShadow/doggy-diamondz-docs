@@ -117,7 +117,7 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 | Keeper | Runs on | Baskets | Logic |
 |---|---|---|---|
 | Lineup workflow | Chainlink Runtime Environment, hourly | Global Shield | Rules only: compare live weights with the target lineup; act when drift exceeds the band, or when the approved lineup itself is a band away from the targets on chain (how a lineup change reaches the basket) |
-| Ratchet workflow | Chainlink Runtime Environment, every 10 minutes | Global Growth, Base Growth | Re-armed ratchet (section 7); the high-water mark is read from `ShadowRatchetMarks` |
+| Ratchet workflow | Chainlink Runtime Environment, every 10 minutes | Global Growth, Base Growth | Re-armed ratchet (section 7), 80% invested at a fresh high; the high-water mark is read from `ShadowRatchetMarks` |
 | Lineup agent | Temporal, hourly | Shield | Same rules |
 | Ratchet keeper | Temporal, every 10 minutes | Majors, Cycle, Balanced, AI Growth, Hard Money | Re-armed ratchet (section 7). The multiplier is set per basket so that a basket at a fresh high holds its normal mix: Majors and Cycle 80% invested, Balanced 85%, AI Growth 100%, Hard Money 80% |
 | Managed-basket keeper | Temporal, every 10 minutes | Agent-managed user baskets | Ratchet on the maker's mix |
@@ -133,7 +133,7 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 
 ## 7. The re-armed ratchet
 
-For a basket with high-water mark *H* (best share price), floor fraction *f* = 0.8 and a multiplier *m* set per basket (3 for Global Growth, Base Growth and managed baskets; 4 for Majors, Cycle and Hard Money; 4.25 for Balanced; 5 for AI Growth):
+For a basket with high-water mark *H* (best share price), floor fraction *f* = 0.8 and a multiplier *m* set per basket (3 for managed baskets; 4 for Majors, Cycle, Global Growth, Base Growth and Hard Money; 4.25 for Balanced; 5 for AI Growth):
 
 - Floor *F* = *f* · *H*
 - Cushion *C* = (*P* − *F*) / *P*, where *P* is the current share price
