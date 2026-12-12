@@ -179,13 +179,13 @@ Every pair asset is priced by Chainlink. Stock tokens give price exposure, not s
 
 ### Creator pay
 
-Before graduation, 0.4% of every trade is held for the creator. After graduation, a hook on the pool takes 1% of every trade: 0.5% to the creator, 0.3% to Doggy Diamondz and 0.2% to the SDM buyback. A creator can split their pay across up to 10 wallets.
+Before graduation, 0.4% of every trade is held for the creator. After graduation on Uniswap v4 (launches made from December 12, 2026), a hook on the pool takes 1% of every trade: 0.5% to the creator, 0.3% to Doggy Diamondz and 0.2% to the SDM buyback. A creator can split their pay across up to 10 wallets.
 
 ### Launch with a post
 
 Anyone on X can launch with a single post: tag **@DiamondzShadoM**, write "launch" with a ticker and a name, and the Dog launches it on Base, backed by dollars unless the post names another pair, and replies with the token's page. The launcher needs no wallet and pays nothing up front: we pay the gas, and the $5 launch fee comes out of the token's first fees.
 
-The creator pay of a launch from a post is held in the **Creator Pay Vault** for the poster's X account, keyed to its permanent account ID, so a renamed handle keeps its pay and a lookalike handle gets none. It unlocks 30 days after the token graduates, and the creator claims it by logging in with that X account, which links it to a wallet; the link takes effect after one day, and from then on only that wallet controls the account's pay. Pay that no one links within 90 days of its last payment goes to the SDM buyback. Account linking opens with the claim page on the Dex; until it does, no account can be linked.
+The creator pay of a launch from a post is held in the **Creator Pay Vault** for the poster's X account, keyed to its permanent account ID, so a renamed handle keeps its pay and a lookalike handle gets none. The 0.5% from the pool hook is credited each time the hook's fees are paid out, and the 0.4% from the curve 30 days after the token graduates; the creator claims it by logging in with that X account, which links it to a wallet; the link takes effect after one day, and from then on only that wallet controls the account's pay. Pay that no one links within 90 days of its last payment goes to the SDM buyback. Account linking opens with the claim page on the Dex; until it does, no account can be linked.
 
 To keep launches from posts real, the account must be at least 30 days old with at least 50 followers, and it can launch once a day. Launches paired with stock tokens, or with baskets that hold them, are made on the site, where the buyer's region is checked.
 
