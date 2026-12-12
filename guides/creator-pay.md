@@ -17,7 +17,7 @@ Creator pay is a cut of trading fees. It depends entirely on people trading your
 |---|---|---|
 | **Your cut** | 0.4% of every trade on the curve | 0.5% of every trade in the token's Uniswap v4 pool (launches made from December 12, 2026) |
 | **Paid in** | The pair asset (dollars, ETH, gold, …) | Both sides of the pool: your token and the pair asset |
-| **When you can take it** | 30 or 90 days after graduation (you pick at launch) | As soon as it's paid out, at any time |
+| **When you can take it** | 30 or 90 days after graduation (you pick at launch) | Site launches: as soon as it's paid out. Launches from posts: once your X account is linked (claims open one day after linking) |
 | **If it never graduates** | Goes back to holders with the rest of the curve | — |
 
 You also own **1% of the pool's liquidity** as an NFT if you launched from the site, and your own early buys unlock to you at graduation.
@@ -57,7 +57,8 @@ Launches made before December 12, 2026 graduate to a Uniswap V2 pool, which has 
 
 - The hook takes its 1% from one side of each swap, so your pay builds up in **both your token and the pair asset**.
 - It's held in the hook until someone **pays it out**. Anyone can do that from the token's page ("Pay it out"), and it costs a little gas. A payout makes your share claimable on the token page (site launches: press **Claim my trading pay**) or credits your account in the Creator Pay Vault (launches from posts).
-- There's **no waiting period** on this pay. Once it's paid out, you can take it.
+- **Site launches:** there's no waiting period. Once it's paid out, you can take it.
+- **Launches from posts:** it waits in the Creator Pay Vault until you link your X account to a wallet; claims open one day after linking (see below).
 
 | Traded in the pool | Your 0.5% |
 |---|---|
