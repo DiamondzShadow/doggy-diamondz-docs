@@ -175,7 +175,7 @@ Every pair asset is priced by Chainlink. Stock tokens give price exposure, not s
 - **No stale prices.** If the pair asset's price is stale, buys pause. Sells never pause.
 - **Graduate or refund.** A launch that doesn't reach its target in 7 days stops trading, and every holder can turn in their tokens for a fair share of everything the curve holds.
 - **The creator can't dump.** A creator's own buys stay in the curve until graduation.
-- **Buyers own the pool.** At graduation the curve opens a Uniswap v4 pool at its last price. The pool's liquidity becomes NFTs: 5% to the protocol (the creator can buy it down to 2.3% at launch), 1% to the creator on launches made from the site, and the rest to the curve's buyers by what each put in. Each buyer's share follows their tokens until graduation. Every NFT collects its share of the 0.3% pool fee. The creator chooses whether the liquidity can be withdrawn at any time, is locked for a period, or is burned for good.
+- **Buyers own the pool.** At graduation the curve opens a Uniswap v4 pool at its last price (launches made before December 12, 2026 open a Uniswap V2 pool, with the same split). The pool's liquidity becomes NFTs: 5% to the protocol (the creator can buy it down to 2.3% at launch), 1% to the creator on launches made from the site, and the rest to the curve's buyers by what each put in. Each buyer's share follows their tokens until graduation. Every NFT collects its share of the 0.3% pool fee. The creator chooses whether the liquidity can be withdrawn at any time, is locked for a period, or is burned for good.
 
 ### Creator pay
 
@@ -185,7 +185,7 @@ Before graduation, 0.4% of every trade is held for the creator. After graduation
 
 Anyone on X can launch with a single post: tag **@DiamondzShadoM**, write "launch" with a ticker and a name, and the Dog launches it on Base, backed by dollars unless the post names another pair, and replies with the token's page. The launcher needs no wallet and pays nothing up front: we pay the gas, and the $5 launch fee comes out of the token's first fees.
 
-The creator pay of a launch from a post is held in the **Creator Pay Vault** for the poster's X account, keyed to its permanent account ID, so a renamed handle keeps its pay and a lookalike handle gets none. It unlocks 30 days after the token graduates, and the creator claims it by logging in with that X account, which links it to a wallet; the link takes effect after one day, and from then on only that wallet controls the account's pay. Pay that no one links within 90 days of its last payment goes to the SDM buyback.
+The creator pay of a launch from a post is held in the **Creator Pay Vault** for the poster's X account, keyed to its permanent account ID, so a renamed handle keeps its pay and a lookalike handle gets none. It unlocks 30 days after the token graduates, and the creator claims it by logging in with that X account, which links it to a wallet; the link takes effect after one day, and from then on only that wallet controls the account's pay. Pay that no one links within 90 days of its last payment goes to the SDM buyback. Account linking opens with the claim page on the Dex; until it does, no account can be linked.
 
 To keep launches from posts real, the account must be at least 30 days old with at least 50 followers, and it can launch once a day. Launches paired with stock tokens, or with baskets that hold them, are made on the site, where the buyer's region is checked.
 
@@ -221,8 +221,8 @@ A partner key turns the API into a deposit button. It returns a single transacti
 | Changing a user basket's mix | $1 | Vault |
 | Bonds | 2% a year; 1% to exit before maturity | Bond contract |
 | Launching a token | $5; from a post on X, taken from the token's first fees | Launch factory |
-| Trading a launch before graduation | 1%: 0.4% creator, 0.4% Doggy Diamondz, 0.2% SDM | Launch factory (applies to launches made after a change) |
-| Trading a graduated launch | 0.3% pool fee to the liquidity NFTs, plus 1%: 0.5% creator, 0.3% Doggy Diamondz, 0.2% SDM buyback | Uniswap v4 pool and fee hook |
+| Trading a launch before graduation | 1%: 0.4% creator, 0.4% Doggy Diamondz, 0.2% SDM; plus an early fee in the first minute, 25% falling to zero, paid to the buyers' pool | Launch factory (applies to launches made after a change) |
+| Trading a graduated launch | 0.3% pool fee to the liquidity NFTs, plus 1%: 0.5% creator, 0.3% Doggy Diamondz, 0.2% SDM buyback (launches made before December 12, 2026 trade on Uniswap V2 at its 0.3% pool fee, with no hook fee) | Uniswap v4 pool and fee hook |
 
 Basket fees are paid as newly minted shares to a fee contract on each chain, and fees from every chain are collected on Arbitrum.
 

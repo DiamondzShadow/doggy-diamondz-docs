@@ -23,7 +23,7 @@ layout:
 
 **Doggy Diamondz Dex** is where you swap any token on 22 chains, move tokens across chains and buy baskets, with every token checked for fakes before you trade.
 
-**Doggy Diamondz Launch** is where new tokens start: every launch is backed by an asset its creator picks, and anyone on X can launch one with a single post.
+**Doggy Diamondz Launch** is where new tokens start: every launch is backed by an asset its creator picks, and anyone on X with an account at least 30 days old and 50 followers can launch one a day with a single post.
 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody>
 <tr><td><strong>Litepaper</strong></td><td>The idea in five minutes.</td><td><a href=".gitbook/assets/card-litepaper.png">card-litepaper.png</a></td><td><a href="litepaper.md">litepaper.md</a></td></tr>
