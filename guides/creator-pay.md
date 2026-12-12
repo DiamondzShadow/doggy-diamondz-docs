@@ -15,7 +15,7 @@ Creator pay is a cut of trading fees. It depends entirely on people trading your
 
 | | Before graduation | After graduation |
 |---|---|---|
-| **Your cut** | 0.4% of every trade on the curve | 0.5% of every trade in the token's Uniswap pool |
+| **Your cut** | 0.4% of every trade on the curve | 0.5% of every trade in the token's Uniswap v4 pool (launches made from December 12, 2026) |
 | **Paid in** | The pair asset (dollars, ETH, gold, …) | Both sides of the pool: your token and the pair asset |
 | **When you can take it** | 30 or 90 days after graduation (you pick at launch) | As soon as it's paid out, at any time |
 | **If it never graduates** | Goes back to holders with the rest of the curve | — |
@@ -49,10 +49,14 @@ For a launch from a post on X, the wait is 30 days.
 
 ## 2. After graduation: 0.5% of every trade, forever
 
-When your token graduates, its liquidity moves into its own **Uniswap v4 pool**. A fee hook on that pool takes 1% of every trade: **0.5% to you**, 0.3% to Doggy Diamondz and 0.2% to the SDM buyback. This runs for as long as the pool trades.
+Launches made from December 12, 2026 graduate into their own **Uniswap v4 pool**. A fee hook on that pool takes 1% of every trade: **0.5% to you**, 0.3% to Doggy Diamondz and 0.2% to the SDM buyback. This runs for as long as the pool trades.
+
+{% hint style="info" %}
+Launches made before December 12, 2026 graduate to a Uniswap V2 pool, which has no fee hook: their creators earn the 0.4% curve pay and, for site launches, their 1% liquidity NFT, but not this 0.5%.
+{% endhint %}
 
 - The hook takes its 1% from one side of each swap, so your pay builds up in **both your token and the pair asset**.
-- It's held in the hook until someone **pays it out**. Anyone can do that from the token's page ("Pay it out"), and it costs a little gas. Payouts go straight to you (site launches) or to your account in the Creator Pay Vault (launches from posts).
+- It's held in the hook until someone **pays it out**. Anyone can do that from the token's page ("Pay it out"), and it costs a little gas. A payout makes your share claimable on the token page (site launches: press **Claim my trading pay**) or credits your account in the Creator Pay Vault (launches from posts).
 - There's **no waiting period** on this pay. Once it's paid out, you can take it.
 
 | Traded in the pool | Your 0.5% |
