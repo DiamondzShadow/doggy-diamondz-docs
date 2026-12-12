@@ -172,7 +172,58 @@ The Vault and Dex use the launchpad API (`https://launchpad-api.diamondz.one`).
 - **Cross-chain** transfers quote and build through LCX, settling over Across.
 - **Scam Mercenary** scans tokens on Robinhood Chain, Arbitrum and Base every 15 minutes. It flags copycats (a token using a known token's name or symbol at a different address), fake volume, and tokens that can't be sold back. The Dex shows the flag on the token and warns before a swap.
 
-## 10. Security
+## 10. Launch
+
+Doggy Diamondz Launch runs on Robinhood Chain, Base and Arbitrum. Each chain has one `LaunchpadFactory`, admined by that chain's Safe, which deploys a `LaunchToken`, a `LaunchCurve` and a liquidity vault for every launch. Addresses are on the [contract addresses](contract-addresses.md) page.
+
+### 10.1 Curves
+
+- **Pair assets.** The factory keeps an allowlist of pair assets per chain, each priced by our Chainlink oracle. Dollar targets (graduation, first-minute cap) are converted to the pair asset at launch; a stale price makes the oracle revert, which pauses buys. Sells never call the oracle.
+- **Fees.** 1% of every curve trade: 0.4% creator pay, 0.4% Doggy Diamondz, 0.2% SDM (`FeeConfig`). An early fee of 25% at second 0, falling linearly to 0 at second 60, goes to the graduation pool or the refund pool. Each wallet's buys in the first minute are capped at $250.
+- **Refunds.** A curve that doesn't graduate by its deadline (7 days) stops trading; every holder burns tokens for a pro-rata share of reserve, creator pay and early-fee pot.
+- **Pool guard.** Before graduation the token refuses transfers into its pool (and into the v4 `PoolManager`), so nobody can open trading early at a bad price.
+- **LP credit.** Each buyer's share of the graduation liquidity follows their tokens: a transfer moves the same share of credit, a sell removes it. Credit freezes at graduation.
+- **Bond-backed dollars.** On Base and Arbitrum a dollar launch can put 20% of its raise into a 365-day Shadow bond the curve keeps; `rollBond()` re-bonds the principal at maturity and adds the yield to the pool.
+
+### 10.2 Graduation on Uniswap v4
+
+A graduating curve sends its pair asset and the pool's tokens to the chain's `V4Graduator`, which accepts only curves its factory deployed. The graduator registers the pool with the `LaunchFeeHook`, creates it at the curve's last price (LP fee 0.3%, tick spacing 60) and seeds a `V4LiquidityVault`. The hook allows only pools the graduator registered, created by the graduator.
+
+The vault holds the full-range position and splits it into NFTs: 5% protocol (bought down to as low as 2.3% at launch), 1% creator for site launches, the rest to curve buyers by credit. Every NFT collects its share of the LP fee with `claimFees`. Liquidity mode is fixed at launch: KEEP redeems any time, LOCK after the lock, BURN never.
+
+`LaunchFeeHook` (OpenZeppelin `BaseHookFee`) takes 1% of each swap's unspecified side and books it to the pool. Anyone calls `distribute(key)`: 0.5% goes to the creator (the payee accounts in the Creator Pay Vault for social launches, or the creator wallets, which pull with `claim`, for site launches), 0.3% to Doggy Diamondz and 0.2% to the SDM buyback.
+
+Launches made on the 2026-12-11 factories graduate to Uniswap V2 with the same NFT split.
+
+### 10.3 Social launches and the Creator Pay Vault
+
+`launchFor(params, accounts[], bps[])` (role `LAUNCHER_ROLE`, held by the launch bot) launches for social accounts instead of a wallet. There is no launcher wallet, so there is no launcher LP share or locked own buys; the $5 launch fee is owed by the curve and taken from its first creator fees. After graduation plus the pay delay, anyone calls `payCreatorsToVault()` to credit the creator pot to the payee accounts.
+
+The **Creator Pay Vault** holds pay by account: `accountKey(platform, id) = keccak256(abi.encode(platform, id))`, where `id` is the platform's permanent account ID.
+
+| Function | Who | What |
+|---|---|---|
+| `credit(token, amount, accounts[], bps[])` | Anyone | Pays in, split across up to 10 accounts; books what actually arrived |
+| `link(account, wallet, deadline, sig)`, `sig` = EIP-712 `Link(account, wallet, nonce, deadline)` | Signed by `ATTESTOR_ROLE`, submitted by anyone | Ties an account to a wallet once; claims open after 1 day, and the Safe can revoke inside that day |
+| `moveTo(account, newWallet)` | The linked wallet | Moves the account to a new wallet |
+| `claim(accounts[], tokens[])` | The linked wallet | Takes every balance it holds |
+| `setRoute(account, source, route, cause)` | The linked wallet | Per source: accept, refuse (to the buyback) or send to an approved cause |
+| `sweepExpired(account, token)` | Anyone | Pay for an unlinked account 90 days after its last payment goes to the buyback |
+
+The X launch bot reads mentions of @DiamondzShadoM every two minutes. It ignores reposts and the account's own posts, requires the poster's account to be at least 30 days old with 50 followers, allows one launch per account per day (an atomic per-day claim), and refuses stock-token pairs and baskets that hold them. A launch whose transaction was sent but not finished is settled from its receipt on the next run; the bot never sends a second launch for one post.
+
+### 10.4 Roles
+
+| Role | Holder |
+|---|---|
+| `DEFAULT_ADMIN_ROLE` on every launch contract | The chain's Safe |
+| `LAUNCHER_ROLE` on the factory | The X launch bot `0x34FcB9Bb573a96d566FBd62237d42F2340c5a7a7` |
+| `ATTESTOR_ROLE` on the Creator Pay Vault | The account-link server's key, granted by the Safe when that server goes live; until then no account can be linked |
+| `GUARDIAN_ROLE` (pause buys per asset or curve) | Not granted; the Safe, as admin, can pause |
+
+The deploying key holds no role on any launch contract.
+
+## 11. Security
 
 - The V16 contracts use no `CREATE2`, `SELFDESTRUCT`, `delegatecall` or inline assembly.
 - Every chain's baskets, oracle and zapper are administered by a Safe. Keepers hold only rebalance and auction roles.
@@ -183,7 +234,7 @@ The contracts have not had an external audit.
 {% endhint %}
 - Cash-out was tested with real funds on Robinhood Chain and Arbitrum and on Base forks before release.
 
-## 11. Contract addresses
+## 12. Contract addresses
 
 {% content-ref url="contract-addresses.md" %}
 [contract-addresses.md](contract-addresses.md)

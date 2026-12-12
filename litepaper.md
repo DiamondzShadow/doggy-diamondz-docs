@@ -35,6 +35,8 @@ One transaction sells your share of every token and sends you a single USDC or U
 
 **Make your own basket.** Pick tokens from a vetted list, set the weights and create it for a $5 minimum. You hold every share from the start. You can change the mix later for $1, or hand it to the agent to manage. Add money any time, and withdraw as its tokens or as USDC.
 
+**Launch a token that's backed.** On Doggy Diamondz Launch, buyers' money sits in an asset the creator picks (dollars, ETH, gold, silver, a stock token or a basket) until the token graduates to its own pool. No graduation in 7 days, and every holder takes a fair share back. Anyone on X can launch one with a post: tag @DiamondzShadoM, write "launch" with a ticker and a name, and the Dog launches it on Base. The creator's pay is held for their X account, not a wallet address.
+
 **Trade without the fakes.** The Dex's Scam Mercenary scans Robinhood Chain, Arbitrum and Base every 15 minutes for copycat tokens, fake volume and tokens you can buy but never sell, and warns you before you trade.
 
 ## The baskets today
@@ -70,6 +72,9 @@ Majors and Cycle follow a rule called a **ratchet**. The basket remembers its be
 | Taking tokens out | Free |
 | Swaps in a deposit or cash-out | About 1% partner fee on swaps between different tokens, none between two dollars, plus market slippage |
 | Changing the mix of a basket you made | $1 |
+| Launching a token | $5 (from a post on X: taken from the token's first fees) |
+| Trading a launch before it graduates | 1% (0.4% to its creator) |
+| Trading a graduated launch | 0.3% pool fee plus 1% (0.5% to its creator) |
 
 ## Built to be hard to break
 

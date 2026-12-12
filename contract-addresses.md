@@ -28,6 +28,40 @@ Always check an address against this page before you approve or send anything. S
 | AI Growth | — | Robinhood Chain | `0xB234cF17241881766703669d0525Ec934E09C672` |
 | Hard Money | — | Robinhood Chain | `0x35feD17A45990883b507f28822a5735a349577A2` |
 
+## Launch
+
+Every launch's own token, curve and liquidity vault are deployed by the factory; the token page on the Dex links them.
+
+| Contract | Chain | Address |
+|---|---|---|
+| Launch factory | Robinhood Chain | `0xf120dAF10cC61522765b847b484D18D0038271b9` |
+| Launch factory | Base | `0xe27C16D5Db4cB2C4E78e6255C1e4e1Ffa7D0Cd11` |
+| Launch factory | Arbitrum | `0xC909437a3825f1D64FF900ba36049625F5B6D4E6` |
+| Creator Pay Vault | Robinhood Chain | `0xdFf011fce8aab7BDb4c22dF5D13271380fb81173` |
+| Creator Pay Vault | Base | `0xEA954A946aC3993a659110308C58Bf19e3d72b90` |
+| Creator Pay Vault | Arbitrum | `0x37c4dC77812BfFc6494a61B19562254082707F3e` |
+| Launch fee hook (Uniswap v4) | Robinhood Chain | `0xfd7B3Aa951e5Bc073A391B819E92EE033e86E044` |
+| Launch fee hook (Uniswap v4) | Base | `0x6c9458d1455F66A38db5F1368344e9a1bd04E044` |
+| Launch fee hook (Uniswap v4) | Arbitrum | `0xd2B98AfbEee1c547933BD0Df9B9f416CD77D6044` |
+| V4 graduator | Robinhood Chain | `0x832cb6125E81c41770f389434Ae4a7a53CC1D5EE` |
+| V4 graduator | Base | `0x8d4b90745b6dA4ff0896A01e56779bA96c572B09` |
+| V4 graduator | Arbitrum | `0x35c40858E6a9F4bce7DEa16bdFB022F0Db13DfEb` |
+| Curve deployer | Robinhood Chain | `0xFd50dd4a217a594db7c21bd0167A5fc205cD5cAB` |
+| Curve deployer | Base | `0x3FB761FAcD731063D229D6774C51810d2D6f7a06` |
+| Curve deployer | Arbitrum | `0xef9273364fAd27859C98B1858f8F73379f2D8c19` |
+| Vault deployer | Robinhood Chain | `0x255E7ccCB87cb552ffED0395BeB6368Db7a096c7` |
+| Vault deployer | Base | `0x44fC66478d3b2D8778E2FDd0CA55297EadCFBB25` |
+| Vault deployer | Arbitrum | `0xcAEC7B5F516782e91A3bE9696360b12D08426546` |
+| Token deployer | Robinhood Chain | `0x4371B354AD1A69b59959ef8Ea0F5b07BCd9a7Ac8` |
+| Token deployer | Base | `0xdc076c1DA670468a07f5BDA662d211c47B839732` |
+| Token deployer | Arbitrum | `0x3F6255Ee0a1d3a3f8e8eD0930B2498F8d5697d75` |
+| Launch admin Safe | Robinhood Chain | `0x6A9edB61177cD3fEc4D7Ff4FA096527C6f168f35` |
+| Launch admin Safe | Base | `0xf0e09Bc074e36086f40787F8A02F1895F429342A` |
+| Launch admin Safe | Arbitrum | `0x18b2b2ce7d05Bfe0883Ff874ba0C536A89D07363` |
+| X launch bot (launcher key) | Robinhood Chain, Base, Arbitrum | `0x34FcB9Bb573a96d566FBd62237d42F2340c5a7a7` |
+
+Launches made before December 12, 2026 stay on these factories: Robinhood Chain `0xeFA8bb2ecd8edec5953c6165ef93A1F9E881898e`, Base `0x83Da9d86581b3dbc659a784253a2eF7346E26E61`, Arbitrum `0x85C7894f77A9733613Bb982905D28fbD2f5a7a63`.
+
 ## Infrastructure
 
 | Contract | Chain | Address |
