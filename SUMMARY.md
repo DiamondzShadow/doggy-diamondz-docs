@@ -8,6 +8,10 @@
 * [Whitepaper](whitepaper.md)
 * [Technical paper](technical-paper.md)
 
+## Guides
+
+* [Launch with a post](guides/launch-with-a-post.md)
+
 ## Vault papers
 
 * [Vault litepaper](vault/litepaper.md)

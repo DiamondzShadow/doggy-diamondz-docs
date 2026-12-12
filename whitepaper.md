@@ -157,7 +157,39 @@ Doggy Diamondz Dex is where tokens and baskets meet.
 - **Baskets** sit beside tokens in the markets list, with their keeper status.
 - **Scam Mercenary.** Every 15 minutes it scans Robinhood Chain, Arbitrum and Base for copycat tokens that borrow a real token's name, fake trading volume, and tokens that can be bought but not sold. Flags appear on the token before you trade.
 
-## 8. Open to builders
+## 8. Launch
+
+Doggy Diamondz Launch starts new tokens on a bonding curve, and every launch is **backed**. The creator picks what buyers pay in, and that money sits in the curve until the token graduates.
+
+| Chain | What a launch can be backed by |
+|---|---|
+| Robinhood Chain | USDG, ETH, gold (GLD), silver (SLV), stock tokens, and the Shield, Balanced, AI Growth and Hard Money baskets |
+| Base | USDC (or USDC with 20% of the raise in a 365-day Shadow bond), ETH, gold (PAXG), Coinbase stock tokens, and the Blue-Chip Shield and Big Tech Balanced baskets |
+| Arbitrum | USDC (or USDC with 20% of the raise in a 365-day Shadow bond), ETH, and the Global Shield and Global Growth baskets |
+
+Every pair asset is priced by Chainlink. Stock tokens give price exposure, not shareholder rights, and launches paired with them are for buyers outside the US.
+
+### The rules every curve keeps
+
+- **A fair first minute.** Each wallet can buy at most $250 in the first minute, and an early fee that starts at 25% and falls to zero by second 60 goes to the buyers' pool, not to the creator.
+- **No stale prices.** If the pair asset's price is stale, buys pause. Sells never pause.
+- **Graduate or refund.** A launch that doesn't reach its target in 7 days stops trading, and every holder can turn in their tokens for a fair share of everything the curve holds.
+- **The creator can't dump.** A creator's own buys stay in the curve until graduation.
+- **Buyers own the pool.** At graduation the curve opens a Uniswap v4 pool at its last price (launches made before December 12, 2026 open a Uniswap V2 pool, with the same split). The pool's liquidity becomes NFTs: 5% to the protocol (the creator can buy it down to 2.3% at launch), 1% to the creator on launches made from the site, and the rest to the curve's buyers by what each put in. Each buyer's share follows their tokens until graduation. Every NFT collects its share of the 0.3% pool fee. The creator chooses whether the liquidity can be withdrawn at any time, is locked for a period, or is burned for good.
+
+### Creator pay
+
+Before graduation, 0.4% of every trade is held for the creator. After graduation on Uniswap v4 (launches made from December 12, 2026), a hook on the pool takes 1% of every trade: 0.5% to the creator, 0.3% to Doggy Diamondz and 0.2% to the SDM buyback. A creator can split their pay across up to 10 wallets.
+
+### Launch with a post
+
+Anyone on X can launch with a single post: tag **@DiamondzShadoM**, write "launch" with a ticker and a name, and the Dog launches it on Base, backed by dollars unless the post names another pair, and replies with the token's page. The launcher needs no wallet and pays nothing up front: we pay the gas, and the $5 launch fee comes out of the token's first fees.
+
+The creator pay of a launch from a post is held in the **Creator Pay Vault** for the poster's X account, keyed to its permanent account ID, so a renamed handle keeps its pay and a lookalike handle gets none. The 0.5% from the pool hook is credited each time the hook's fees are paid out, and the 0.4% from the curve 30 days after the token graduates; the creator claims it by logging in with that X account, which links it to a wallet; the link takes effect after one day, and from then on only that wallet controls the account's pay. Pay that no one links within 90 days of its last payment goes to the SDM buyback. Account linking opens with the claim page on the Dex; until it does, no account can be linked.
+
+To keep launches from posts real, the account must be at least 30 days old with at least 50 followers, and it can launch once a day. Launches paired with stock tokens, or with baskets that hold them, are made on the site, where the buyer's region is checked.
+
+## 9. Open to builders
 
 Doggy Diamondz is built to be built on. The same live data that runs the Vault and the Dex is open through one API, read straight from the chain when it's asked for.
 
@@ -178,7 +210,7 @@ The API comes with SDKs for TypeScript (`npm install @doggydiamondzvaultz/sdk`) 
 
 A partner key turns the API into a deposit button. It returns a single transaction for the user to sign that takes the partner's fee, buys every token in the basket at live prices, mints the shares and refunds anything left over; withdrawals work the same way in reverse. Partners set their own fee, capped at 1% on-chain and paid to their wallet in the same transaction, and they also earn a share of the 2% mint fee on the deposits they bring in, paid monthly. Every partner transaction carries an on-chain tag, so the flow each partner brings is a matter of record. Robinhood Chain baskets open to a partner once it confirms it serves no US persons.
 
-## 9. Fees
+## 10. Fees
 
 | What | Fee | Where set |
 |---|---|---|
@@ -188,14 +220,17 @@ A partner key turns the API into a deposit button. It returns a single transacti
 | Swaps inside a deposit or cash-out | About 1% partner fee on swaps between different tokens, none between two dollars, plus market slippage | Swap route |
 | Changing a user basket's mix | $1 | Vault |
 | Bonds | 2% a year; 1% to exit before maturity | Bond contract |
+| Launching a token | $5; from a post on X, taken from the token's first fees | Launch factory |
+| Trading a launch before graduation | 1%: 0.4% creator, 0.4% Doggy Diamondz, 0.2% SDM; plus an early fee in the first minute, 25% falling to zero, paid to the buyers' pool | Launch factory (applies to launches made after a change) |
+| Trading a graduated launch | 0.3% pool fee to the liquidity NFTs, plus 1%: 0.5% creator, 0.3% Doggy Diamondz, 0.2% SDM buyback (launches made before December 12, 2026 trade on Uniswap V2 at its 0.3% pool fee, with no hook fee) | Uniswap v4 pool and fee hook |
 
 Basket fees are paid as newly minted shares to a fee contract on each chain, and fees from every chain are collected on Arbitrum.
 
-## 10. Bonds
+## 11. Bonds
 
 Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 180 or 365 days) issued as NFTs over a yield source, such as Sky's sUSDS savings on Arbitrum and Hyperliquid's HLP vault on HyperEVM. The minimum is $100.
 
-## 11. Safety and governance
+## 12. Safety and governance
 
 - **Two exits, nothing else.** A basket can send tokens out only through an in-kind redeem or a fair-price auction fill. There is no sweep, rescue or arbitrary-call function.
 - **Redeem can't be stopped.** Pausing a basket stops deposits and auctions, never withdrawals.
@@ -204,7 +239,7 @@ Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 18
 - **Prices from Chainlink**, with staleness limits per chain and a sequencer-uptime check on Base.
 - **Inflation guard.** Every basket burns 1,000 shares at creation, so the first depositor can't be manipulated by a donation attack.
 
-## 12. Risks
+## 13. Risks
 
 - **Market risk.** Baskets hold volatile assets. They can lose value, including the stable sleeve if a stablecoin or lending vault fails.
 - **Smart-contract risk.** The contracts are tested, including on forks of every chain they run on, but they have not had an external audit.

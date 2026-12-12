@@ -23,6 +23,8 @@ layout:
 
 **Doggy Diamondz Dex** is where you swap any token on 22 chains, move tokens across chains and buy baskets, with every token checked for fakes before you trade.
 
+**Doggy Diamondz Launch** is where new tokens start: every launch is backed by an asset its creator picks, and anyone on X with an account at least 30 days old and 50 followers can launch one a day with a single post.
+
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody>
 <tr><td><strong>Litepaper</strong></td><td>The idea in five minutes.</td><td><a href=".gitbook/assets/card-litepaper.png">card-litepaper.png</a></td><td><a href="litepaper.md">litepaper.md</a></td></tr>
 <tr><td><strong>Whitepaper</strong></td><td>How the baskets are built, and why.</td><td><a href=".gitbook/assets/card-whitepaper.png">card-whitepaper.png</a></td><td><a href="whitepaper.md">whitepaper.md</a></td></tr>
@@ -47,6 +49,14 @@ Buy a basket in one step, watch the agents keep it, and take your money out as t
 Swap on 22 chains, move tokens across chains and see every fake flagged before you trade.
 
 <a href="https://dex.diamondz.one" class="button secondary">Open the Dex</a>
+{% endcolumn %}
+
+{% column %}
+### Doggy Diamondz Launch
+
+Launch a token backed by dollars, ETH, gold or a basket on the site, or with one post on X for the pairs each chain allows from a post. [How to launch with a post](guides/launch-with-a-post.md).
+
+<a href="https://dex.diamondz.one/launch" class="button secondary">Open Launch</a>
 {% endcolumn %}
 {% endcolumns %}
 
