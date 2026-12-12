@@ -125,6 +125,8 @@ You claim by logging in with your X account on the Dex, which links it to a wall
 Account linking opens with the claim page on the Dex. Pay that no one links within 90 days of its last payment goes to the SDM buyback.
 {% endhint %}
 
+Everything about creator pay, with examples, is in [Creator pay](creator-pay.md).
+
 ## How the bot works
 
 1. Every two minutes it reads new posts that mention @DiamondzShadoM.

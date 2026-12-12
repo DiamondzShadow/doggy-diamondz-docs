@@ -11,6 +11,7 @@
 ## Guides
 
 * [Launch with a post](guides/launch-with-a-post.md)
+* [Creator pay](guides/creator-pay.md)
 
 ## Vault papers
 
