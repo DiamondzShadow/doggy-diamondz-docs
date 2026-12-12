@@ -54,7 +54,7 @@ Swap on 22 chains, move tokens across chains and see every fake flagged before y
 {% column %}
 ### Doggy Diamondz Launch
 
-Launch a token backed by dollars, ETH, gold or a basket, from the site or with one post on X. [How to launch with a post](guides/launch-with-a-post.md).
+Launch a token backed by dollars, ETH, gold or a basket on the site, or with one post on X for the pairs each chain allows from a post. [How to launch with a post](guides/launch-with-a-post.md).
 
 <a href="https://dex.diamondz.one/launch" class="button secondary">Open Launch</a>
 {% endcolumn %}

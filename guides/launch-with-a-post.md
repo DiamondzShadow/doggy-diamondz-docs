@@ -117,7 +117,7 @@ If the bot replies "Couldn't launch $PUP right now. We're looking into it.", the
 Creator pay from a launch made by post is held for **your X account**, not for a wallet, keyed to your account's permanent ID. If you change your handle, the pay still finds you. A lookalike handle gets nothing.
 
 - **0.5% of every trade after graduation** is credited to your account each time the pool's fees are paid out.
-- **0.4% of every trade on the curve** is paid to your account 30 days after the token graduates. If the token doesn't graduate, this pay goes back to its holders with the rest of the curve.
+- **0.4% of every trade on the curve**, less the $5 launch fee (which comes out of these first fees), is paid to your account 30 days after the token graduates. If the token doesn't graduate, this pay goes back to its holders with the rest of the curve.
 
 You claim by logging in with your X account on the Dex, which links it to a wallet. The link takes effect after one day; from then on only that wallet controls your pay, so keep it safe.
 
