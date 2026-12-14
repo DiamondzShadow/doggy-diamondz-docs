@@ -62,6 +62,72 @@ Every launch's own token, curve and liquidity vault are deployed by the factory;
 
 Launches made before December 12, 2026 stay on these factories: Robinhood Chain `0xeFA8bb2ecd8edec5953c6165ef93A1F9E881898e`, Base `0x83Da9d86581b3dbc659a784253a2eF7346E26E61`, Arbitrum `0x85C7894f77A9733613Bb982905D28fbD2f5a7a63`.
 
+## Diamond Hands
+
+Packs and battles run on Arbitrum and Base. Bags made on Robinhood Chain stay on their cards and can be burned for their tokens.
+
+| Contract | Chain | Address |
+|---|---|---|
+| Diamond Hands bags (ERC-721) | Arbitrum | `0x47AD61d4Ecf8d89d5bfCDb05d1eAD0D7c2d27883` |
+| Pack sale | Arbitrum | `0x34506F7b38e78c6dDac85b527C7edEbAd15c9166` |
+| Bag Battles | Arbitrum | `0x9DA5242557Ba1b020DE2f94C710ad15642e12085` |
+| Card renderer | Arbitrum | `0x11475754ed65A50f0a6c46404e9A3C24b4c4Be9F` |
+| VRF randomness | Arbitrum | `0x16bC203FF616Bb89a918C6B7ddf8a98Ba7748323` |
+| VRF relay to Robinhood Chain (CCIP) | Arbitrum | `0xCF0734fb23669F6681A35EbC08B7CD28eA53c6B8` |
+| Diamond Hands bags (ERC-721) | Base | `0x287faC3b9f404fF44ac12EA8Cb95f7d4683f1305` |
+| Pack sale | Base | `0xcA4612f86C2b66DcBfA08FB833deC972B7B04d60` |
+| Bag Battles | Base | `0xD7d1C43176D3B9Fc7C3336E27dEc1E44E41a1804` |
+| Card renderer | Base | `0x6E40A5CA075320BE7b0D879F62F8863e9270951c` |
+| VRF randomness | Base | `0x944A3DFC74bFd8a47ac05B6A91837AD7112eF58F` |
+| Collection factory | Base | `0xC0296081Ed623A9293c25Cb42213C69d84eB6138` |
+| Diamond Dog: Battle Loadout (collection) | Base | `0x333f0FaDE9CF1bc9Ca460C88F316FF84064E5772` |
+| Diamond Hands bags (ERC-721) | Robinhood Chain | `0xa8ea94e4943F65Cc109006D321236B0b96714874` |
+| Pack sale | Robinhood Chain | `0x9bCE96b0AfEd6B2AebAC6320948e8A41063ba269` |
+| Card renderer | Robinhood Chain | `0xd2B005bA4795B7099B186d821F2Da15D6C920b99` |
+| CCIP randomness receiver | Robinhood Chain | `0x773DF5684779d70f8E12ECF3588d91797f00c94b` |
+| Diamond Hands admin Safe | Base | `0xf0e09Bc074e36086f40787F8A02F1895F429342A` |
+| Diamond Hands admin Safe | Arbitrum | `0x18b2b2ce7d05Bfe0883Ff874ba0C536A89D07363` |
+| Diamond Hands admin Safe | Robinhood Chain | `0x6A9edB61177cD3fEc4D7Ff4FA096527C6f168f35` |
+
+Bags from the first release (December 11, 2026) stay valid; their pack sales are paused: Arbitrum `0x23CA5bf2CB068C7606B301067da03a0Cf8457E37`, Base `0xa012Db2F2C701bfd7499317cDAf2bE32a653304D`, Robinhood Chain `0xFca520C6484E6fF4Eaee1e96a31bc4e6828A99e9`.
+
+## Lockz
+
+| Contract | Chain | Address |
+|---|---|---|
+| Lockz factory | Arbitrum | `0x492ECCaD3FA51d0B0725A25F0DD8d26535d61455` |
+| Token lock template | Arbitrum | `0x91A50ef7C88e0deC5B7e6e998F76d1eea5fAd1bC` |
+| Position lock template | Arbitrum | `0xA675C7c45dfE293b2611C6E408f1B10b21b6FBfC` |
+| Lockz factory | Base | `0xFbb438B8a4a71974F1177c9c07EAB1e9dFB2cC48` |
+| Token lock template | Base | `0xC60293093264E328881413994b1f8209163dD8A9` |
+| Position lock template | Base | `0xeB98d08f54754cB73e9381E78Bd829687fD4B5Fc` |
+| Lockz factory | Robinhood Chain | `0x93422F7443213F5551EB09475F50a1138c565891` |
+| Token lock template | Robinhood Chain | `0x7Be4016a97344197314963Ce94885B91eB3A27Fb` |
+| Position lock template | Robinhood Chain | `0x6aE9346F2Cb848d23532F860D3cDabe1E77B1964` |
+
+### SDM locks
+
+Every SDM lock releases to the chain's Safe.
+
+| Lock | Chain | Unlocks | Address |
+|---|---|---|---|
+| 100,000,000 SDM | Arbitrum | December 11, 2027 | `0x561CC31d3866DAc9598ae189d767eeC2c4bCD03b` |
+| 400,000,000 SDM | Arbitrum | June 11, 2027 | `0x9c79F105A60991F2C19149DEc1E74736eb01A58C` |
+| 400,000,000 SDM | Arbitrum | December 11, 2027 | `0xCc578e8313164DCfe1d78858368A2e50cD5aF741` |
+| 822,000,000 SDM | Arbitrum | Released continuously from December 11, 2027 to December 11, 2029 | `0xD76A224b079C7f8FAb15A1B05dD34d019FDA1564` |
+| SDM launch pool (Uniswap v4) | Arbitrum | December 11, 2027 | `0x8413FD3a00aE6855CD1E8eCB4CC5b84598f709b5` |
+| SDM launch pool (Aerodrome) | Base | December 11, 2027 | `0x9EBa698C74678d597f2A14efcf10813df42303b6` |
+| SDM launch pool (Uniswap v4) | Robinhood Chain | December 11, 2027 | `0xA4fA36a5a4BB037a2065Da539426039105827EDe` |
+
+## Team Desk
+
+| Contract | Chain | Address |
+|---|---|---|
+| Treasury swapper (USDC to USDG for payouts) | Arbitrum | `0x42569Bf0B1D09FCd0AD5B8C103Bdf7F56BDed6DF` |
+| Payout dollar: Global Dollar (USDG) | Arbitrum | `0x004B506865409877C9fA29bfb1ebA929984B9bbC` |
+| Payout dollar: USDG | Robinhood Chain | `0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168` |
+| Payout dollar: USDC | Base | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
+
 ## Infrastructure
 
 | Contract | Chain | Address |

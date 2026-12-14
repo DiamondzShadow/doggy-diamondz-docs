@@ -1,5 +1,5 @@
 ---
-description: How Doggy Diamondz baskets are built, kept and cashed out, and why.
+description: How Doggy Diamondz baskets, launches, Diamond Hands bags, Lockz and Team Desk work, and why.
 icon: book-open
 cover: .gitbook/assets/cover-whitepaper.png
 coverY: 0
@@ -156,6 +156,7 @@ Doggy Diamondz Dex is where tokens and baskets meet.
 - **Buy with card** for people without crypto yet.
 - **Baskets** sit beside tokens in the markets list, with their keeper status.
 - **Scam Mercenary.** Every 15 minutes it scans Robinhood Chain, Arbitrum and Base for copycat tokens that borrow a real token's name, fake trading volume, and tokens that can be bought but not sold. Flags appear on the token before you trade.
+- **SDM's own page** at [dex.diamondz.one/sdm](https://dex.diamondz.one/sdm) reads SDM's price straight from its launch pools on Arbitrum, Base and Robinhood Chain, so the number matches the pool you would trade in, and links to the place to buy it on each chain.
 
 ## 8. Launch
 
@@ -189,7 +190,78 @@ The creator pay of a launch from a post is held in the **Creator Pay Vault** for
 
 To keep launches from posts real, the account must be at least 30 days old with at least 50 followers, and it can launch once a day. Launches paired with stock tokens, or with baskets that hold them, are made on the site, where the buyer's region is checked.
 
-## 9. Open to builders
+### Get listed
+
+A graduated token still has to be found. DexScreener and GeckoTerminal list a pool only after it trades, and they can price a token from the wrong pool. The creator's desk on the Dex ([dex.diamondz.one/launch/me](https://dex.diamondz.one/launch/me)) walks a graduated launch through eight steps and checks each one again every 10 minutes:
+
+1. **Pool open:** the token's pool exists.
+2. **First trade:** the pool has traded, which is what the listing sites wait for.
+3. **DexScreener** has found the pair.
+4. **GeckoTerminal** has found the pool, and prices the token from it. If GeckoTerminal's price is more than 10% away from the biggest pool, the step says so and names the pool to point it at.
+5. **Logo and links on GeckoTerminal:** a ready-written X post, the form's details to copy, and the reply that carries the request ID.
+6. **Explorer logo.** On Arbiscan and Basescan the token's creator is the launch factory, which can't sign the explorer's request, so the team tags @DiamondzShadoM on X and we file it with them.
+7. **CoinGecko,** once the token has the volume it asks for. One request only: repeat requests get refused.
+8. **DexScreener token info,** DexScreener's own paid listing ($299), optional.
+
+## 9. Diamond Hands
+
+Diamond Hands turns a basket into a card you can hold, sell and fight with. Each **bag** is an NFT that owns its own vault of real tokens: up to eight, each with a Chainlink price. The card is drawn on-chain every time it is read, from live prices: its value, its change since it was made, every holding, its wins and its level, with the Doggy Diamondz character art for that level stored on-chain too, so the card looks the same in a wallet, on a marketplace or on the Dex.
+
+### Packs
+
+A pack is paid in USDC and opens into a bag. Chainlink VRF picks the mix, so nobody, including us, chooses which tokens a pack gets, and a pull can't be rolled again. The keeper then buys each token through an allowlisted route, and every purchase is checked against its Chainlink price; if randomness never arrives, the buyer takes the money back.
+
+| Pack | Price | Arbitrum | Base |
+|---|---|---|---|
+| Mini | $5 | 1–2 tokens | 1–2 tokens |
+| Starter | $25 | 1–3 tokens | 1–3 tokens |
+| Crypto and Gold (Arbitrum) / Tech Titans (Base) | $100 | 2–4 tokens | 3–5 tokens |
+| Wildcard | $500 | 3–5 tokens | 5–8 tokens |
+
+On Arbitrum, packs draw from Ether, Bitcoin, Arbitrum, Chainlink and gold (XAUt0). On Base they draw from Coinbase stock tokens: Microsoft, Apple, Amazon, Alphabet, Meta and Nvidia, with AMD, Palantir and Tesla in Tech Titans and Wildcard, and gold (PAXG) and Bitcoin (cbBTC) in Wildcard. 2% of the pack price is the fee; the rest goes inside the bag.
+
+### What a bag is worth
+
+- **Its contents, always.** Burning a bag hands its holder every token inside it. What's inside is the floor; on a marketplace, a buyer can compare the asking price with the value printed on the card.
+- **It can't be emptied before a sale.** A bag's vault has no function that sends tokens anywhere except to the holder who burns the bag.
+- **Levels only go up.** A bag starts at level 1 and gains a level for every 8% it grows, for every 30 days it is held, and for battle wins (up to three levels from wins), to a top of 9. The art changes with the level tier: levels 1–3, 4–6, 7–8 and 9.
+
+### Bag Battles
+
+One bag challenges another for 1 to 14 days. When the second holder accepts, the contract records both bags' contents and their Chainlink prices, and both bags are locked against burning until the battle ends. Anyone can back a side with USDC until shortly before the end. After the end, anyone can settle the battle by pointing at the Chainlink price round that was live at the end time, which the contract checks on-chain.
+
+- **The bag that gained more wins.** Its backers split the pot after a 5% fee: 2% to the two bag holders (1% each) and 3% to Doggy Diamondz. The winning bag gains a level.
+- **Fair by construction.** Tokens sent to a bag mid-battle change nothing, because balances were recorded at the start. Results within 0.01% of each other are a tie.
+- **Full refunds** when it's a tie, when only one side was backed, or when nobody settles within 7 days.
+- **Free play.** A battle nobody backs still settles, and the winner still levels up.
+
+Packs and battles run on Arbitrum and Base, where randomness answers in seconds to minutes. Bags made on Robinhood Chain stay on their cards and can be burned for their tokens at any time.
+
+### Collections
+
+On Base, a **collection** sells bags made to recipes its creator sets: up to four recipes, each one to eight Chainlink-priced tokens or bond shares. The buyer picks a recipe and how much goes inside, and pays that amount plus the collection's premium (10–25% for basket recipes, 5–10% for bond-only collections), shown before they buy. Burning the bag hands over what's inside, so only the premium is at risk. Each collection is its own contract, so marketplaces such as OpenSea show it as its own collection. The first is our own: [Diamond Dog: Battle Loadout](https://opensea.io/collection/diamond-dog-battle-loadout).
+
+## 10. Lockz
+
+Doggy Diamondz Lockz ([lockz.diamondz.one](https://lockz.diamondz.one)) locks tokens and liquidity so anyone can check that they can't move before a date.
+
+- **Token locks:** a time lock, or vesting with a cliff and a linear release after it.
+- **Liquidity locks:** Uniswap v4 positions on Arbitrum, Base and Robinhood Chain, Uniswap v3 positions on Arbitrum and Base, and Aerodrome positions on Base. The pool fees a locked position earns can still be collected by its owner.
+- **One contract per lock.** No lock shares a contract with another, so one lock can't drain another, and nobody, including us, has any admin power over locked funds. The contracts can't be upgraded.
+- **Verify any lock.** The site shows every lock with its unlock date and time (UTC and local) and a countdown to the second, and checks with the factory that the lock is one it made.
+
+Lockz runs on Arbitrum, Base and Robinhood Chain. Our own SDM is locked there: 1.722 billion SDM in four locks, released between June 2027 and December 2029, and the three SDM launch pools until December 11, 2027. The contracts are open source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-lockz-contracts).
+
+## 11. Team Desk
+
+Team Desk pays people for the launches they bring in. Anyone can join at [dex.diamondz.one/team](https://dex.diamondz.one/team) by signing in with X, using an account at least 30 days old with at least 50 followers. Their code is made from their handle, like DZ-ANA.
+
+- **Tagging a launch.** A launch carries a code from the moment it's made: in a launch post on X ("ref DZ-ANA") or through a site link ending in `?ref=DZ-ANA`. The first tag stands and never changes, and a member can't tag their own launch. A site launch from a wallet with no linked X account is reviewed before it's paid.
+- **What it pays.** 20% of Doggy Diamondz's share of trading fees on every tagged launch: the 0.4% share on the curve, and the 0.3% share from the pool hook after graduation. It comes out of our share; the creator's pay and the buyers are untouched.
+- **How long.** Six months from each launch. A member who holds 250,000 SDM, or a Diamond Hands bag from a $50 or bigger pack, for 7 days straight earns for 9 months; holding both, for 12. Each trade counts under the window the member had when it happened.
+- **Payouts** are monthly, from the Safe on each chain: USDG on Arbitrum and Robinhood Chain, USDC on Base. Each payout is a Safe transaction that the Safe's owners sign.
+
+## 12. Open to builders
 
 Doggy Diamondz is built to be built on. The same live data that runs the Vault and the Dex is open through one API, read straight from the chain when it's asked for.
 
@@ -210,7 +282,7 @@ The API comes with SDKs for TypeScript (`npm install @doggydiamondzvaultz/sdk`) 
 
 A partner key turns the API into a deposit button. It returns a single transaction for the user to sign that takes the partner's fee, buys every token in the basket at live prices, mints the shares and refunds anything left over; withdrawals work the same way in reverse. Partners set their own fee, capped at 1% on-chain and paid to their wallet in the same transaction, and they also earn a share of the 2% mint fee on the deposits they bring in, paid monthly. Every partner transaction carries an on-chain tag, so the flow each partner brings is a matter of record. Robinhood Chain baskets open to a partner once it confirms it serves no US persons.
 
-## 10. Fees
+## 13. Fees
 
 | What | Fee | Where set |
 |---|---|---|
@@ -223,14 +295,20 @@ A partner key turns the API into a deposit button. It returns a single transacti
 | Launching a token | $5; from a post on X, taken from the token's first fees | Launch factory |
 | Trading a launch before graduation | 1%: 0.4% creator, 0.4% Doggy Diamondz, 0.2% SDM; plus an early fee in the first minute, 25% falling to zero, paid to the buyers' pool | Launch factory (applies to launches made after a change) |
 | Trading a graduated launch | 0.3% pool fee to the liquidity NFTs, plus 1%: 0.5% creator, 0.3% Doggy Diamondz, 0.2% SDM buyback (launches made before December 12, 2026 trade on Uniswap V2 at its 0.3% pool fee, with no hook fee) | Uniswap v4 pool and fee hook |
+| Opening a Diamond Hands pack | 2% of the pack price; the rest goes inside the bag | Pack sale contract (capped at 5% in code) |
+| Backing a side in a Bag Battle | 5% of the pot when both sides are backed: 2% to the two bag holders, 3% to Doggy Diamondz; no fee on free play or refunds | Bag Battles contract (fixed in code) |
+| Buying a bag from a collection | The collection's premium: 10–25% for basket recipes, 5–10% for bond-only collections | Collection factory |
+| Burning a bag | Free | |
+| Locking tokens on Lockz | 0.017 ETH plus 0.5% of the tokens locked | Lockz factory (token share capped at 2% in code) |
+| Locking a liquidity position on Lockz | 0.017 ETH | Lockz factory |
 
 Basket fees are paid as newly minted shares to a fee contract on each chain, and fees from every chain are collected on Arbitrum.
 
-## 11. Bonds
+## 14. Bonds
 
 Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 180 or 365 days) issued as NFTs over a yield source, such as Sky's sUSDS savings on Arbitrum and Hyperliquid's HLP vault on HyperEVM. The minimum is $100.
 
-## 12. Safety and governance
+## 15. Safety and governance
 
 - **Two exits, nothing else.** A basket can send tokens out only through an in-kind redeem or a fair-price auction fill. There is no sweep, rescue or arbitrary-call function.
 - **Redeem can't be stopped.** Pausing a basket stops deposits and auctions, never withdrawals.
@@ -238,13 +316,16 @@ Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 18
 - **Agents can't withdraw.** Keepers hold only the roles to set targets and open auctions, within bounds the Safe sets.
 - **Prices from Chainlink**, with staleness limits per chain and a sequencer-uptime check on Base.
 - **Inflation guard.** Every basket burns 1,000 shares at creation, so the first depositor can't be manipulated by a donation attack.
+- **Bags and locks hold their own funds.** Each Diamond Hands bag and each Lockz lock is its own contract. A bag's tokens leave only to the holder who burns it; a lock's tokens leave only to its owner, on its schedule. The Safe sets fees and swap routes for new packs, battles and locks, and has no power over what's inside a bag or a lock.
+- **Randomness from Chainlink VRF.** Pack mixes are fixed by a VRF answer that can't be predicted or rolled again.
 
-## 13. Risks
+## 16. Risks
 
 - **Market risk.** Baskets hold volatile assets. They can lose value, including the stable sleeve if a stablecoin or lending vault fails.
-- **Smart-contract risk.** The contracts are tested, including on forks of every chain they run on, but they have not had an external audit.
+- **Smart-contract risk.** The contracts are tested, including on forks of every chain they run on, and the Diamond Hands and Lockz contracts were reviewed in-house before launch, but none has had an external audit.
+- **Game risk.** A bag is worth what's inside it, and that moves with the market. Backing the losing side of a Bag Battle loses what was put in. A collection's premium is paid on top of what goes inside, and burning the bag returns only what's inside.
 - **Oracle and liquidity risk.** Auctions and cash-outs depend on Chainlink prices and on-chain liquidity. Thin markets can mean wider slippage on a stablecoin cash-out; the in-kind exit doesn't depend on either.
-- **Eligibility.** Robinhood Chain stock tokens are offered only outside the United States.
+- **Eligibility.** Robinhood Chain and Coinbase stock tokens, and the Base packs that hold them, are offered only outside the United States. In the United States, Bag Battles run as free play, with no USDC backing.
 - **Back-tests aren't forecasts.** The research above describes the past.
 
 This paper is published from a public repository; its full history is on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-docs).
