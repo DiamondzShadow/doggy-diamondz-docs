@@ -37,6 +37,16 @@ One transaction sells your share of every token and sends you a single USDC or U
 
 **Launch a token that's backed.** On Doggy Diamondz Launch, buyers' money sits in an asset the creator picks (dollars, ETH, gold, silver, a stock token or a basket) until the token graduates to its own pool. No graduation in 7 days, and every holder takes a fair share back. Anyone on X can launch one with a post: tag @DiamondzShadoM, write "launch" with a ticker and a name, and the Dog launches it on Base. The account must be at least 30 days old with at least 50 followers, and it can launch once a day; launches paired with stock tokens, or baskets that hold them, are made on the site. The creator's pay is held for their X account, not a wallet address.
 
+**Get your launch listed.** Once a launch graduates, the creator's desk walks it through getting found: DexScreener, GeckoTerminal (with a check that it's priced from the right pool), the explorer logo and CoinGecko, each step checked again every 10 minutes.
+
+**Open a pack, hold a bag.** A Diamond Hands pack ($5 to $500, paid in USDC) opens into a **bag**: an NFT that owns real tokens, picked at random by Chainlink VRF. On Arbitrum that's Ether, Bitcoin, Arbitrum, Chainlink and gold; on Base, Coinbase stock tokens, gold and Bitcoin. The card shows its value live, and the Doggy Diamondz on it levels up as the bag grows, as it's held and as it wins. Burn a bag and its tokens are yours.
+
+**Put your bag in a fight.** In Bag Battles, two bags go head to head for 1 to 14 days. Anyone can back a side with USDC; the bag that gains more wins, its backers split the pot, and the winner levels up. Ties and one-sided fights refund everyone.
+
+**Lock tokens and liquidity.** Doggy Diamondz Lockz locks tokens (on a date, or vesting over time) and liquidity positions on Arbitrum, Base and Robinhood Chain, with a public page showing every lock and its countdown. Each lock is its own contract, and nobody, including us, can touch what's in it. Our own SDM is locked there.
+
+**Earn for bringing launches.** Join the Team Desk with your X account, get a code made from your handle, and earn 20% of our trading-fee share on every launch you bring in for 6 months, or up to 12 months if you hold SDM or a Diamond Hands bag. Paid monthly in dollars.
+
 **Trade without the fakes.** The Dex's Scam Mercenary scans Robinhood Chain, Arbitrum and Base every 15 minutes for copycat tokens, fake volume and tokens you can buy but never sell, and warns you before you trade.
 
 ## The baskets today
@@ -54,7 +64,7 @@ One transaction sells your share of every token and sends you a single USDC or U
 | Hard Money | Robinhood Chain | Gold, Bitcoin and dollars | 3 of 5 |
 
 {% hint style="warning" %}
-Robinhood Chain baskets hold tokenized stocks and are available only to people outside the United States.
+Robinhood Chain baskets and Base packs hold tokenized stocks and are available only to people outside the United States.
 {% endhint %}
 
 ## Majors and Cycle: a floor that rises
@@ -75,6 +85,9 @@ Majors and Cycle follow a rule called a **ratchet**. The basket remembers its be
 | Launching a token | $5 (from a post on X: taken from the token's first fees) |
 | Trading a launch before it graduates | 1% (0.4% to its creator), plus an early fee in the first minute that starts at 25% and falls to zero |
 | Trading a graduated launch | 0.3% pool fee plus 1% (0.5% to its creator) on Uniswap v4; launches made before December 12, 2026 trade on Uniswap V2 at its 0.3% pool fee |
+| Opening a Diamond Hands pack | 2% of the pack price; the rest goes inside the bag |
+| A backed Bag Battle | 5% of the pot: 2% to the two bag holders, 3% to us |
+| Locking on Lockz | 0.017 ETH, plus 0.5% of the tokens in a token lock |
 
 ## Built to be hard to break
 
@@ -82,6 +95,7 @@ Majors and Cycle follow a rule called a **ratchet**. The basket remembers its be
 - A basket can send tokens out only two ways: to someone withdrawing their share, or to someone filling an approved auction at a fair price.
 - Every basket is administered by a Safe multisig. The keepers can rebalance, but they can't withdraw.
 - Prices come from Chainlink, with an uptime check on Base.
+- A bag's tokens can only leave to the holder who burns it, and a lock's only to its owner on its schedule.
 
 ## Build with Doggy Diamondz
 

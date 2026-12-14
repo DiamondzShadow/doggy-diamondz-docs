@@ -25,6 +25,12 @@ layout:
 
 **Doggy Diamondz Launch** is where new tokens start: every launch is backed by an asset its creator picks, and anyone on X with an account at least 30 days old and 50 followers can launch one a day with a single post.
 
+**Diamond Hands** turns baskets into cards: packs open into bag NFTs that hold real tokens, level up and fight in Bag Battles.
+
+**Doggy Diamondz Lockz** locks tokens and liquidity where anyone can check them.
+
+**Team Desk** pays the people who bring launches in.
+
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody>
 <tr><td><strong>Litepaper</strong></td><td>The idea in five minutes.</td><td><a href=".gitbook/assets/card-litepaper.png">card-litepaper.png</a></td><td><a href="litepaper.md">litepaper.md</a></td></tr>
 <tr><td><strong>Whitepaper</strong></td><td>How the baskets are built, and why.</td><td><a href=".gitbook/assets/card-whitepaper.png">card-whitepaper.png</a></td><td><a href="whitepaper.md">whitepaper.md</a></td></tr>
@@ -57,6 +63,32 @@ Swap on 22 chains, move tokens across chains and see every fake flagged before y
 Launch a token backed by dollars, ETH, gold or a basket on the site, or with one post on X for the pairs each chain allows from a post. [How to launch with a post](guides/launch-with-a-post.md).
 
 <a href="https://dex.diamondz.one/launch" class="button secondary">Open Launch</a>
+{% endcolumn %}
+{% endcolumns %}
+
+{% columns %}
+{% column %}
+### Diamond Hands
+
+Open a pack, hold a bag of real tokens, and put it in a fight.
+
+<a href="https://dex.diamondz.one/packs" class="button secondary">Open a pack</a>
+{% endcolumn %}
+
+{% column %}
+### Doggy Diamondz Lockz
+
+Lock tokens or liquidity, or check any lock and its countdown.
+
+<a href="https://lockz.diamondz.one" class="button secondary">Open Lockz</a>
+{% endcolumn %}
+
+{% column %}
+### Team Desk
+
+Join with X, share your code, and earn on the launches you bring in.
+
+<a href="https://dex.diamondz.one/team" class="button secondary">Join the team</a>
 {% endcolumn %}
 {% endcolumns %}
 

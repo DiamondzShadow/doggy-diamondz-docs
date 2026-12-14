@@ -223,7 +223,80 @@ The X launch bot reads mentions of @DiamondzShadoM every two minutes. It ignores
 
 The deploying key holds no role on any launch contract.
 
-## 11. Security
+### 10.5 Get listed
+
+The creator's desk runs the listing checklist for a graduated launch from the Dex itself, every 10 minutes: the pool and its first trade, DexScreener's token-pairs API, and GeckoTerminal through the launchpad API's cached proxy. GeckoTerminal is flagged **wrong pool** when its token price is more than 10% from the price of the token's biggest pool. Steps the sites don't expose (the explorer logo request) are marked done by the team on their own device.
+
+## 11. Diamond Hands
+
+Diamond Hands runs on Arbitrum and Base, with v1.1 contracts also on Robinhood Chain for bags already made there. Each chain's Safe holds every admin role. Source: `DiamondzShadow/diamond-hands`.
+
+| Contract | What it does |
+|---|---|
+| `DiamondHands` | ERC-721. Each bag owns a `BagVault` clone holding up to 8 Chainlink-priced tokens. |
+| `BagVault` | Holds one bag's tokens. No `execute` or arbitrary call: tokens leave only on `burn`, to the holder, in kind. A token sent to the vault from outside comes out only if the burner lists it in `extraTokens`. |
+| `PackSale` | USDC in, randomness requested, `open()` swaps through allowlisted routers. |
+| `VrfRandomness` | Chainlink VRF v2.5 subscription consumer for `PackSale` (Base, Arbitrum). Subscriptions are owned by the Safes. |
+| `VrfCcipRelay` (Arbitrum) and `CcipRandomness` (Robinhood Chain) | Robinhood Chain has no VRF. The relay asks Arbitrum VRF for one word per batch of Robinhood orders and sends it over CCIP; each order's seed is `keccak256(word, orderId)`. |
+| `BagBattles` | Bag-vs-bag battles with USDC backing. |
+| `BagRenderer` | The card: SVG and JSON built on every `tokenURI` read from live Chainlink prices. Character art per level tier is stored on-chain as `data:image/webp`. |
+
+### 11.1 Packs
+
+- **Packs are frozen at creation.** Price, pull range and token pool can't change after a pack is made; the Safe can only switch a pack on or off.
+- **One answer per order.** Each order gets one VRF word. The word picks the number of pulls and each pull's token without modulo bias, and there is no reroll.
+- **Opening.** `open()` is called by the keeper role with a swap per pull. Each swap goes through an allowlisted router (LCX Liberty, Kyber as backup) with one exact approval, and the token received must be worth at least the oracle value of what was spent, less 1% slippage. The fee (2%, capped at 5%) goes to the treasury.
+- **Refunds.** An order whose randomness doesn't arrive within 3 days (7 on Robinhood Chain) can be refunded by its buyer. On Robinhood Chain, once a batch covering the order (or a later one) has landed, the order can no longer be refunded.
+- **`buyFor`** sends the bag to another wallet, so a pack can be a gift.
+
+### 11.2 Levels
+
+`level(id) = min(9, 1 + min(wins, 3) + floor(heldTime / 30 days) + growthLevels)`, where `growthLevels` is one per 8% gain in value since mint. Growth counts once recorded (by `poke`, a win or a transfer), and `peakLevel` is stored, so a bag's level never goes down. `pendingLevel` previews the next recorded value.
+
+### 11.3 Battles
+
+| Step | Who | What |
+|---|---|---|
+| `challenge(bagA, bagB, endTime)` | Holder of bag A | Offers a battle of 1 to 14 days (`minDuration`, `maxDuration`). The two bags must have different holders. The challenge lapses if bag A changes hands. |
+| `accept(battleId)` | Holder of bag B | Starts it: both bags' balances and Chainlink prices are recorded, and both bags are locked against burning. |
+| `back(battleId, side, amount)` | Anyone | USDC on one side, until a cutoff shortly before the end. |
+| `settle(battleId, roundsA[], roundsB[])` | Anyone, after the end | One Chainlink round per token in each bag: the round live at the end time; the contract checks it against the feed (including across a phase change) and that it is no older than `maxPriceAge` (4 days, for markets closed at the weekend). |
+
+The bag whose recorded holdings gained more wins; results within 0.01% (`TIE_BPS`) are a tie. With both sides backed, the losing side's pot pays the winning side's backers pro rata after a 5% fee (`FEE_BPS`): 2% (`HOLDERS_BPS`) split between the two holders and 3% to the treasury. Backers collect with `claim(battleId)`. A tie, a one-sided pot, or a battle not settled within `settleWindow` (7 days, after which anyone can call `expire`) refunds every backer in full. Bag A's holder can `cancel` a challenge before it is accepted. With no backing at all, the battle still settles and the winner still gains a level.
+
+### 11.4 Collections
+
+On Base, `CollectionFactory` makes one `Collection` (a minimal clone) per creator, with its own `RoyaltySplitter`, after its art and recipes pass review. A collection has up to four recipes; each is 1–8 distinct Chainlink-priced tokens or ERC-4626 bond shares, with weights adding to 100% and a premium tier (10/15/20/25% for baskets, 5/10% for bond-only). A buyer picks a recipe and a value inside the collection's range and pays that value plus the premium; each swap is checked against Chainlink and unspent change goes back to the buyer. Burning hands over exactly what's inside. Collections publish ERC-7572 `contractURI`, ERC-2981 royalties and ERC-4906 metadata updates, so marketplaces show them as collections with live cards.
+
+### 11.5 Keeper
+
+One keeper runs every 3 minutes on Temporal. It opens orders whose randomness is ready, requests and delivers Robinhood Chain batches, and settles battles after their end time by binary-searching each feed for the round live at the end. The keeper key holds only the opener and relay roles; it can't move a bag or change a pack.
+
+## 12. Lockz
+
+Lockz runs on Arbitrum, Base and Robinhood Chain. Each chain has one `LockzFactory` (OpenZeppelin `AccessControl`, admin = the chain's Safe; the deploying key renounced its roles) that deploys each lock as a minimal clone. Source: [`DiamondzShadow/doggy-diamondz-lockz-contracts`](https://github.com/DiamondzShadow/doggy-diamondz-lockz-contracts), bytecode identical to what is deployed.
+
+- **`TokenLock`** is a clone of OpenZeppelin's `VestingWalletCliff` with `Ownable2Step`. `createTokenLock(token, amount, beneficiary, start, cliff, duration, maxFeeBps)` makes a vesting lock; a plain time lock is `start = unlock time` with `cliff = duration = 0`. Start times can't be in the past.
+- **`PositionLock`** holds one liquidity NFT. `createPositionLock(positionManager, tokenId, owner, unlockTime)` (after approval) accepts only position managers the factory lists: Uniswap v4 (fees collected with `DECREASE_LIQUIDITY` of 0 and `TAKE_PAIR`), Uniswap v3 and Aerodrome Slipstream (`collect`). It refuses empty positions, positions with uncollected owed tokens and v4 positions with hooks. Before `unlockTime` the owner can `collectFees`, `extendLock` (later only, never earlier) and `sweep` ERC-20s sent to the lock by mistake; the liquidity itself is in the NFT, which only `withdraw` moves, from the unlock time on.
+- **No admin over funds.** The Safe can only set fees (`setFees`, with the token share capped at 2% by `MAX_TOKEN_FEE_BPS`), the treasury, fee exemptions and the accepted position managers. A token lock's creator also sets `maxFeeBps`, so a fee raised after they sign can't be charged to them.
+- **`isLock(address)`** is true only for locks the factory created; the verify page checks it before showing a lock.
+- **Fees today:** 0.017 ETH per lock (`flatFee`) plus 0.5% of the tokens in a token lock (`tokenFeeBps` 50).
+
+The site's lock list is built by an indexer every 5 minutes from the factories' `TokenLockCreated` and `PositionLockCreated` events.
+
+## 13. Team Desk
+
+Team Desk runs off-chain on the launchpad API, paid from the Safes. Nothing in the launch contracts changes for it.
+
+- **Members.** `POST /api/team/join` with an X sign-in creates a member: X account at least 30 days old with at least 50 followers, code `DZ-` plus the handle, rate 2,000 bps of Doggy Diamondz's fee share. The record keeps the X account's permanent ID.
+- **Tags.** A launch (`chain:curve`) is tied to one code, once: from a launch post that includes `ref DZ-…` (recorded when the launch confirms), or from the site, where the launcher's wallet signs a message after the launch confirms. Unknown or paused codes are ignored. A member's own launches (same X account, or one of the member's wallets) can't carry their code. A site tag from a wallet with no linked X account waits for an admin to clear it.
+- **Earnings.** An indexer every 15 minutes reads `FeesTaken.protocol` from each tagged curve and the Doggy Diamondz share of each `LaunchFeeHook` distribution after graduation. A nightly check recounts curve fees from Blockscout as a second source.
+- **Window.** A trade earns commission if it happens within 6 months of the launch, or 9 months while the member's wallets hold 250,000 SDM or a Diamond Hands bag minted from $50 or more, each held 7 days straight, or 12 months with both. Holdings are read across Arbitrum, Base and Robinhood Chain; each trade is judged by the window in force at its block time, and a check that fails keeps the member's previous window rather than raising it.
+- **Payouts.** Each month the API totals what each member earned and writes a Safe Transaction Builder batch per chain: USDG on Arbitrum and Robinhood Chain, USDC on Base. Nothing pays until the Safe's owners sign. A daily sweep collects fees from tagged launches into the Safe, and on Arbitrum tops up USDG for an open payout through the `TreasurySwapper`.
+- **`TreasurySwapper`** (Arbitrum) swaps the Safe's USDC to USDG for payouts. It uses only an allowlisted router, requires at least 99.7% of the oracle value, sends the output only to the Safe, and can spend only the USDC allowance the Safe gives it. The keeper can call `swap`; it holds no other role.
+- **Admin** actions at `/team/admin` (rates, pausing, the review queue, payout plans) are each signed by an admin wallet over the exact parameters and used once.
+
+## 14. Security
 
 - The V16 contracts use no `CREATE2`, `SELFDESTRUCT`, `delegatecall` or inline assembly.
 - Every chain's baskets, oracle and zapper are administered by a Safe. Keepers hold only rebalance and auction roles.
@@ -233,8 +306,9 @@ The deploying key holds no role on any launch contract.
 The contracts have not had an external audit.
 {% endhint %}
 - Cash-out was tested with real funds on Robinhood Chain and Arbitrum and on Base forks before release.
+- Diamond Hands was reviewed by CodeRabbit before v1.1 and money-tested with a real pack on all three chains. Lockz had an in-house security review before deployment. Neither has had an external audit.
 
-## 12. Contract addresses
+## 15. Contract addresses
 
 {% content-ref url="contract-addresses.md" %}
 [contract-addresses.md](contract-addresses.md)
