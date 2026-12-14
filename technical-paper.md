@@ -120,8 +120,11 @@ A multi-swap cash-out needs more gas available than it finally uses, because eac
 | Ratchet workflow | Chainlink Runtime Environment, every 10 minutes | Global Growth, Base Growth | Re-armed ratchet (section 7), 80% invested at a fresh high; the high-water mark is read from `ShadowRatchetMarks` |
 | Lineup agent | Temporal, hourly | Shield | Same rules |
 | Ratchet keeper | Temporal, every 10 minutes | Majors, Cycle, Balanced, AI Growth, Hard Money | Re-armed ratchet (section 7). The multiplier is set per basket so that a basket at a fresh high holds its normal mix: Majors and Cycle 80% invested, Balanced 85%, AI Growth 100%, Hard Money 80% |
+| Lineup keeper (stocks) | Temporal, every 10 minutes | Blue-Chip Shield, Big Tech Balanced, AI Build-out, Stock Frontier | Rules only, band 3%: back to the approved lineup of Coinbase stock tokens, gold and dollars |
 | Managed-basket keeper | Temporal, every 10 minutes | Agent-managed user baskets | Ratchet on the maker's mix |
 | Auction filler | Temporal, every minute | All | Fills an open auction as soon as the round trip quoted right now costs the filler at most 30 basis points of what it spends; what the filler gives up goes to the basket. Fills every auction it can per run, moves into dollars first, then the largest lot |
+
+Every keeper for a basket that holds stock tokens (the four Base stock baskets and Balanced, AI Growth, Hard Money and Shield on Robinhood Chain) holds outside the US stock-market session, and also while a stock token reports its oracle paused for a corporate action.
 
 **CRE receiver.** On Arbitrum and Base, Chainlink workflows write to `ShadowRebalanceReceiver`, which holds the basket roles and accepts only reports from the expected workflow and owner. It enforces per-basket bounds set by the Safe: allowed tokens, minimum and maximum weight, maximum change per rebalance, maximum discount and maximum auction size.
 

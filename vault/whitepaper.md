@@ -27,7 +27,7 @@ A basket is one token that owns a whole mix of assets, built around a risk budge
 
 - **In and out in one step.** Deposit dollars and the zapper buys every component at the best route it finds; cash out and it sells your share back into one stablecoin, with a minimum you see before you sign.
 - **Kept by rules.** Keepers compare the live mix with the target on a schedule and act only past a drift band, through Dutch auctions floored at the Chainlink price, several at once when a basket needs several trades.
-- **A floor that rises.** Majors and Cycle, and every basket handed to the agent, follow a re-armed ratchet: as the share price falls toward 80% of its best, the basket moves into a USDC vault earning interest, and steps back in when the trend returns.
+- **A floor that rises.** Global Growth, Base Growth, Majors, Cycle, Balanced, AI Growth and Hard Money, and every basket handed to the agent, follow a re-armed ratchet: as the share price falls toward 80% of its best, the basket moves into a USDC vault earning interest, and steps back in when the trend returns.
 
 ## 3. Bonds
 
@@ -42,7 +42,7 @@ A Vault bond is that home. You pick one yield source and one term; your USDC goe
 {% stepper %}
 {% step %}
 ### Pick a source and a term
-Six sources are live, from lending pools to market-making vaults. Terms are 30, 90, 180 or 365 days. The minimum is $100.
+Seven sources are live, from lending pools to market-making vaults. Terms are 30, 90, 180 or 365 days. The minimum is $100.
 {% endstep %}
 
 {% step %}
@@ -75,6 +75,7 @@ A bond's yearly fee (2%, or 0.5% for the Savings Bond) is charged on principal f
 | GMX USDG Bond | GMX GLV [USDG], Arbitrum | GMX traders | The bond's USDC float, then GLV sold back through GMX |
 | GMX ETH Bond | GMX GLV [ETH-USDC], Arbitrum | GMX traders | Same; half the position moves with ETH |
 | HLP Bond | Hyperliquid HLP, HyperEVM | Trading fees and liquidations | The bond's USDC float, then HLP withdrawals (held 4 days after each deposit) |
+| Gauntlet Bond | Gauntlet USDC Prime (Morpho), Base | Borrowers | The vault's free USDC |
 
 The Vault shows each bond's exit cash live, next to the bond. A very large exit can wait for that cash to refill: borrowers repaying, Spark's reserve topping up, or a keeper selling GLV back to USDC, which usually takes under half an hour.
 
@@ -98,7 +99,7 @@ The Vault runs on several chains, so moving between them is part of the product.
 Every basket has a keeper, and every keeper's work is on-chain and listed on the Agents page.
 
 - **Chainlink Runtime Environment** workflows keep Global Shield, Global Growth and Base Growth. Their instructions reach each basket through a receiver contract that rejects anything outside the bounds the Safe set.
-- **Our own keepers** on Temporal keep the Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets, and run the ratchet: every 10 minutes for baskets with a floor, hourly for Shield.
+- **Our own keepers** on Temporal keep the Robinhood Chain baskets, Majors, Cycle, the four Base stock baskets and agent-managed user baskets, and run the ratchet: every 10 minutes for baskets with a floor and the Base stock baskets, hourly for Shield. Baskets holding stock tokens rebalance only during the US stock-market session.
 - **An auction filler** checks every minute and takes our baskets' auctions as soon as it can for at most 0.3% of the lot, so a rebalance finishes within a minute or two. Between fills it keeps its dollars in a yield vault.
 
 Keepers can set targets and open auctions. They can't withdraw, and they can't sell below the Chainlink floor.
