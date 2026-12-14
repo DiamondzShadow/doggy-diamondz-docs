@@ -58,18 +58,22 @@ One transaction sells your share of every token and sends you a single USDC or U
 | Base Growth | Base | Ether and Bitcoin, with a USDC sleeve | 4 of 5 |
 | Majors | Base | Bitcoin, XRP, Ether, Solana and a USDC yield sleeve | 3 of 5 |
 | Cycle | Base | Bitcoin, Hyperliquid, Chainlink, Dogecoin and a USDC yield sleeve | 5 of 5 |
+| Blue-Chip Shield | Base | Mostly dollars earning yield, with gold, Microsoft, Apple, Amazon and Alphabet | 1 of 5 |
+| Big Tech Balanced | Base | America's largest tech companies with gold and a little Bitcoin, against a dollar reserve earning yield | 3 of 5 |
+| AI Build-out | Base | The companies building AI, from chips to cloud to software, with gold and a little dollar yield | 4 of 5 |
+| Stock Frontier | Base | Apple, Nvidia, Tesla, Palantir and AMD, with Bitcoin and gold | 5 of 5 |
 | Shield | Robinhood Chain | Dollars, gold and the S&P 500 | 1 of 5 |
 | Balanced | Robinhood Chain | S&P 500, Nasdaq-100, gold, dollars and Bitcoin | 2 of 5 |
 | AI Growth | Robinhood Chain | Nvidia, Alphabet, Meta, Micron, Nasdaq-100, Bitcoin and Ether | 4 of 5 |
 | Hard Money | Robinhood Chain | Gold, Bitcoin and dollars | 3 of 5 |
 
 {% hint style="warning" %}
-Robinhood Chain baskets and Base packs hold tokenized stocks and are available only to people outside the United States.
+Robinhood Chain baskets, the four Base stock baskets and Base packs hold tokenized stocks and are available only to people outside the United States.
 {% endhint %}
 
 ## Majors and Cycle: a floor that rises
 
-Majors and Cycle follow a rule called a **ratchet**. The basket remembers its best share price. As the price falls toward 80% of that best, the keeper moves more of the basket into a USDC vault that earns interest. When the market recovers above its 200-day average, the floor resets and the basket steps back in. The aim is to keep a crash from taking most of the basket while still riding the long climbs.
+Majors and Cycle, like Global Growth, Base Growth, Balanced, AI Growth and Hard Money, follow a rule called a **ratchet**. The basket remembers its best share price. As the price falls toward 80% of that best, the keeper moves more of the basket into a USDC vault that earns interest. When the market recovers above its 200-day average, the floor resets and the basket steps back in. The aim is to keep a crash from taking most of the basket while still riding the long climbs.
 
 <figure><img src=".gitbook/assets/diagram-ratchet.png" alt="The re-armed ratchet"><figcaption><p>As the share price falls toward the floor, the basket moves into a USDC vault; when the trend returns, it steps back in.</p></figcaption></figure>
 

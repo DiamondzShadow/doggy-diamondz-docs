@@ -44,25 +44,31 @@ On Base and Arbitrum, where stock tokens aren't available, the hedge is a **stab
 | Base Growth | Base | Grow with a floor | Steakhouse USDC vault 40%, Ether 30%, Bitcoin 30% |
 | Majors | Base | Grow with a floor | USDC vaults 40% (Steakhouse for new dollars), Bitcoin 18%, XRP 15%, Ether 14%, Solana 13% |
 | Cycle | Base | Grow with a floor | Steakhouse USDC vault 39%, Bitcoin 18%, Hyperliquid 15%, Chainlink 14%, Dogecoin 13% |
+| Blue-Chip Shield | Base | Preserve | Gauntlet USDC Prime vault 65%, gold 11%, Microsoft 7%, Apple 7%, Amazon 5%, Alphabet 5% (target) |
+| Big Tech Balanced | Base | Balance | Gauntlet USDC Prime vault 27%, gold 16%, Apple 12%, Microsoft 10%, Alphabet 8%, Amazon 8%, Meta 7%, Bitcoin 7%, Nvidia 5% (target) |
+| AI Build-out | Base | Grow | Gold 19%, Microsoft 16%, Alphabet 14%, Amazon 12%, Meta 11%, Nvidia 8%, AMD 7%, Palantir 7%, Steakhouse USDC vault 6% (target) |
+| Stock Frontier | Base | Grow, most volatile | Gold 20%, Apple 20%, Bitcoin 15%, Nvidia 13%, Tesla 11%, Palantir 11%, AMD 10% (target) |
 | Shield | Robinhood Chain | Preserve | USDG yield vault 40%, USDe 30%, gold 20%, S&P 500 10% |
 | Balanced | Robinhood Chain | Balance with a floor | S&P 500 30%, Nasdaq-100 21%, gold 20%, USDG yield vault 15%, Bitcoin 13% |
 | AI Growth | Robinhood Chain | Grow with a floor | Bitcoin 22%, Nasdaq-100 16%, Ether 15%, Micron 13%, Nvidia 12%, Alphabet 12%, Meta 11% |
 | Hard Money | Robinhood Chain | Hard assets with a floor | Gold 43%, Bitcoin 37%, USDG yield vault 20% |
 
-Mixes move between rebalances. The Vault shows each basket's live mix next to its target.
+Mixes move between rebalances. The Vault shows each basket's live mix next to its target. The four Base stock baskets hold Coinbase stock tokens; they are listed at their target mix, the lineup their keeper holds them to.
 
 {% hint style="warning" %}
-Robinhood Chain baskets hold Robinhood stock tokens and are offered only to people outside the United States.
+Robinhood Chain baskets hold Robinhood stock tokens, and the Base stock baskets (Blue-Chip Shield, Big Tech Balanced, AI Build-out and Stock Frontier) hold Coinbase stock tokens. Both give price exposure, not shareholder rights, and are offered only to people outside the United States.
 {% endhint %}
 
 ## 3. Kept by rules, run by agents
 
-A basket's mix drifts as prices move. Each basket has a **band**, a drift it tolerates before acting: 5% for every basket. Inside the band, nothing happens and nothing is spent. Outside it, the keeper moves the basket back toward target.
+A basket's mix drifts as prices move. Each basket has a **band**, a drift it tolerates before acting: 5% for most baskets, 3% for the four Base stock baskets. Inside the band, nothing happens and nothing is spent. Outside it, the keeper moves the basket back toward target.
 
 The keepers are rule-based. They read the basket, compare the live mix with the target, and act only inside limits the Safe sets on-chain: which tokens are allowed, how far a weight may move, and how deep a discount an auction may offer.
 
 - **Global Shield, Global Growth and Base Growth** are kept by workflows on the Chainlink Runtime Environment. Their instructions reach the basket through an on-chain receiver that rejects anything outside the Safe's bounds. Global Growth and Base Growth follow the ratchet in section 4; their high-water mark is kept on-chain, where the workflow reads it each hour.
 - **The Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets** are kept by our own keepers on Temporal. Baskets with a floor are checked every 10 minutes; Shield, which holds a fixed mix, hourly.
+- **Blue-Chip Shield, Big Tech Balanced, AI Build-out and Stock Frontier** are kept by a rules-only keeper on Temporal that checks every 10 minutes and moves a basket back to its approved lineup when it drifts past its band.
+- **Baskets that hold stock tokens**, on Base and on Robinhood Chain, rebalance only during the US stock-market session, when their Chainlink stock prices are moving.
 - **An auction filler** checks every minute and fills our baskets' open auctions as soon as it can do so for at most 0.3% of the lot, so a rebalance completes within a minute or two of opening.
 
 Every action is recorded on-chain and shown on the Agents pages of the Vault and the Dex.
@@ -306,7 +312,7 @@ Basket fees are paid as newly minted shares to a fee contract on each chain, and
 
 ## 14. Bonds
 
-Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 180 or 365 days) issued as NFTs over a yield source, such as Sky's sUSDS savings on Arbitrum and Hyperliquid's HLP vault on HyperEVM. The minimum is $100.
+Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 180 or 365 days) issued as NFTs over a yield source, such as Sky's sUSDS savings on Arbitrum, Hyperliquid's HLP vault on HyperEVM and Gauntlet's USDC Prime lending vault on Base. The minimum is $100.
 
 ## 15. Safety and governance
 

@@ -24,7 +24,7 @@ Every product follows the same rule. **You can always leave.** Basket tokens red
 {% tab title="Baskets" %}
 Buy a basket with dollars in one transaction and hold one token that owns a whole mix: Bitcoin, Ether, gold, tokenized stocks or dollars earning interest, depending on the basket. Rule-based keepers hold each mix on target. When you leave, you take your share of every token, or one stablecoin, your choice.
 
-Nine baskets are live on Base, Arbitrum and Robinhood Chain, from cautious to growth. The [Doggy Diamondz litepaper](../litepaper.md) lists them all.
+Thirteen baskets are live on Base, Arbitrum and Robinhood Chain, from cautious to growth. The [Doggy Diamondz litepaper](../litepaper.md) lists them all.
 {% endtab %}
 
 {% tab title="Bonds" %}
@@ -54,6 +54,7 @@ The Chainlink CCIP tab shows live routes and fees for USDC and SDM between Arbit
 | GMX USDG Bond | Arbitrum | GMX traders, held in dollars only | Higher |
 | GMX ETH Bond | Arbitrum | GMX traders, held half in ETH | Higher |
 | HLP Bond | HyperEVM | Trading fees and liquidations on Hyperliquid | Higher |
+| Gauntlet Bond | Base | Borrowers on Morpho, through Gauntlet's USDC Prime lending vault | Lower |
 
 Rates are variable: a bond pays what its source earns while you hold it.
 
