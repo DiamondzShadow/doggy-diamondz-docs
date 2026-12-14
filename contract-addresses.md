@@ -139,7 +139,7 @@ Each bond is a ShadowBond contract that issues bond NFTs over one yield source.
 | Savings Bond | Arbitrum | `0xd2F63C8ce8c368E771FEC8aCDf5F9C3a82F6525C` |
 | GMX USDG Bond | Arbitrum | `0xF58c21729397268cFc4308652521ab139885fb34` |
 | GMX ETH Bond | Arbitrum | `0xaa0Fb7De8a0f199fb7c4B3d420C531d7918CF0b2` |
-| HLP Bond | HyperEVM | `0xA01e6fB4E402A738275cdc01388C0faf3eC5c59A` |
+| HLP Bond | HyperEVM | `0xB6f3aAe8aEeE63E516a20C818b1795E2518BfBf4` |
 | Gauntlet Bond (sGAUNT) | Base | `0xDB5d2b81d1fEa036b1c443053690381B634aA23C` |
 
 ## Infrastructure

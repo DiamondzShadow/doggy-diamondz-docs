@@ -73,7 +73,7 @@ The admin role (each chain's Safe) can enable terms, set fees within the caps, s
 | Savings Bond | Arbitrum | `0xd2F63C8ce8c368E771FEC8aCDf5F9C3a82F6525C` | Shadow sUSDS (ssUSDS) `0xfc434eA3C303dC36549B1d05Ed4b9D6efF534e9B`, holding sUSDS `0xEE2816c1E1eed14d444552654Ed3027abC033A36` |
 | GMX USDG Bond | Arbitrum | `0xF58c21729397268cFc4308652521ab139885fb34` | ShadowVault GLV USDG (svGLVg) `0x35974B5ee953e3D5be1217f4869e9F09e441eE20`, holding GLV [USDG] `0x4Cd5A94a30876320ac65F2e192493EE476f13866` |
 | GMX ETH Bond | Arbitrum | `0xaa0Fb7De8a0f199fb7c4B3d420C531d7918CF0b2` | ShadowVault GLV ETH (svGLVe) `0xeCe61eD30a55ACd281b1D26A7e3444d6c4b72a6c`, holding GLV [ETH-USDC] `0x528A5bac7E746C9A509A1f4F6dF58A03d44279F9` |
-| HLP Bond | HyperEVM | `0xA01e6fB4E402A738275cdc01388C0faf3eC5c59A` | ShadowVault HLP (svHLP) `0x0A3a46f6420724f7c45d5eba754018Fc92d59004`, holding Hyperliquid HLP `0xdfc24b077bc1425ad1dea75bcb6f8158e10df303` |
+| HLP Bond | HyperEVM | `0xB6f3aAe8aEeE63E516a20C818b1795E2518BfBf4` | ShadowVault HLP (svHLP) `0x6891b0862ca1Cb7E06805AD2039f234A1718dEBc`, holding Hyperliquid HLP `0xdfc24b077bc1425ad1dea75bcb6f8158e10df303` |
 | Gauntlet Bond | Base | `0xDB5d2b81d1fEa036b1c443053690381B634aA23C` | Gauntlet USDC Prime (gtUSDCp, Morpho) `0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61`, held directly |
 
 Every bond's source code is verified on its chain's explorer.
