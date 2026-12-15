@@ -17,7 +17,7 @@ SDM is Diamondz Shadow Game + Movies. It has 18 decimals.
 
 | | SDM |
 |---|---|
-| Max supply (the cap in the Arbitrum contract) | 5,000,000,000 |
+| Max supply (set in the Arbitrum contract) | 5,000,000,000 |
 | Total supply, all chains | 4,999,999,999 |
 
 | Chain | Supply on December 15, 2026 | Address |
@@ -26,7 +26,7 @@ SDM is Diamondz Shadow Game + Movies. It has 18 decimals.
 | Base | 50,000,101 | `0x64F5a84b57C8BEa114e4a9afB6BD23001A3702f0` |
 | Robinhood Chain | 25,000,100 | `0x764A7cfe40984180c55554D9A1Cfb341D1BD0CF3` |
 
-SDM moves between chains over Chainlink CCIP, which burns it on one chain and mints the same amount on the other, so the supply on each chain changes as people bridge.
+SDM is connected across chains by Chainlink CCIP, which burns it on one chain and mints the same amount on the other, so the supply on each chain changes with every transfer. Sending from our Bridge page opens on mainnet after testing.
 
 3,000,000,000 SDM is locked in PinkLock on Arbitrum until January 2, 2028, as lock #1010380 in `0xeBb415084Ce323338CFD3174162964CC23753dFD`. Another 1,722,000,000 SDM is locked in [Lockz](#sdm-locks).
 
