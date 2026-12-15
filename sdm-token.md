@@ -36,15 +36,12 @@ Base and Robinhood Chain run Chainlink's standard `BurnMintERC677` contract.
 | | SDM |
 |---|---|
 | Max supply (set in the Arbitrum contract) | 5,000,000,000 |
-| Burned | 1 |
+| Out of supply after a bridge test | 1 |
 | **Total supply** | **4,999,999,999** |
 
-**The burn:** 1 SDM on Arbitrum, on July 14, 2026.
+**The 1 SDM:** on July 14, 2026, a Chainlink CCIP bridge test burned 1 SDM on Arbitrum and delivered it to a test contract outside the live supply. Transaction: [`0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4`](https://arbiscan.io/tx/0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4)
 
-* Transaction: [`0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4`](https://arbiscan.io/tx/0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4)
-* From the CCIP pool `0x97831d9E9896B941d1047ECE33031C1eF19fB9A5` to `0x0000000000000000000000000000000000000000`
-
-Arbiscan shows other SDM burns on Arbitrum. Those are CCIP transfers: the same amount was minted on the receiving chain, so it is still in the total.
+Arbiscan shows other SDM burns on Arbitrum. Those are CCIP transfers too, and the same amount was minted as live SDM on the receiving chain, so it is still in the total.
 
 ## Distribution
 
