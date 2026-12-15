@@ -39,7 +39,13 @@ Base and Robinhood Chain run Chainlink's standard `BurnMintERC677` contract.
 | Out of supply after a bridge test | 1 |
 | **Total supply** | **4,999,999,999** |
 
-**The 1 SDM:** on July 14, 2026, a Chainlink CCIP bridge test burned 1 SDM on Arbitrum. It arrived on November 5, 2026 at a test contract on Robinhood Chain, outside the live supply. Transaction: [`0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4`](https://arbiscan.io/tx/0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4)
+**The 1 SDM:** on July 14, 2026, a Chainlink CCIP bridge test burned 1 SDM on Arbitrum. It arrived on Robinhood Chain on November 5, 2026, at an early test contract outside the live supply, and the project's deployer wallet holds it there.
+
+* Sent: [`0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4`](https://arbiscan.io/tx/0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4)
+* Arrived: [`0xfa16a1cc2ff70d4ff8fac91d40eae0dbcf454283af0b163af03c445987bd7f3e`](https://robin.etherscan.io/tx/0xfa16a1cc2ff70d4ff8fac91d40eae0dbcf454283af0b163af03c445987bd7f3e)
+* Test contract: `0x39D10E5823E4472070413070E8a51bc75F0bd0D0`
+* Holder: `0xC5D133296E17BA25DF0409a6C31607bf3B78e3e3`
+* Both ends on Chainlink: [ccip.chain.link](https://ccip.chain.link/tx/0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4)
 
 Arbiscan shows other SDM burns on Arbitrum. Those are CCIP transfers too, and the same amount was minted as live SDM on the receiving chain, so it is still in the total.
 
