@@ -39,7 +39,7 @@ Base and Robinhood Chain run Chainlink's standard `BurnMintERC677` contract.
 | Out of supply after a bridge test | 1 |
 | **Total supply** | **4,999,999,999** |
 
-**The 1 SDM:** on July 14, 2026, a Chainlink CCIP bridge test burned 1 SDM on Arbitrum and delivered it to a test contract outside the live supply. Transaction: [`0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4`](https://arbiscan.io/tx/0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4)
+**The 1 SDM:** on July 14, 2026, a Chainlink CCIP bridge test burned 1 SDM on Arbitrum. It arrived on November 5, 2026 at a test contract on Robinhood Chain, outside the live supply. Transaction: [`0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4`](https://arbiscan.io/tx/0xaba56e64ae97041172bc15e9231801f92d64c136e7e6e74da862791a536be5c4)
 
 Arbiscan shows other SDM burns on Arbitrum. Those are CCIP transfers too, and the same amount was minted as live SDM on the receiving chain, so it is still in the total.
 
@@ -53,9 +53,11 @@ Arbiscan shows other SDM burns on Arbitrum. Those are CCIP transfers too, and th
 | Trading pools and public holders | 125,000,447.73 | 2.50% |
 | **Total** | **4,999,999,999.00** | **100%** |
 
+Almost all of the SDM in trading pools is the project's own launch liquidity, locked until December 11, 2027.
+
 ## Token locks
 
-All on Arbitrum. The Lockz locks release to the Arbitrum treasury Safe. You can check them at [lockz.diamondz.one/verify](https://lockz.diamondz.one/verify).
+All on Arbitrum. The PinkLock lock releases to the project wallet `0x1f46676B60EB105207C05aec04eC3Fe9bDC7a431`. The Lockz locks release to the Arbitrum treasury Safe. You can check them at [lockz.diamondz.one/verify](https://lockz.diamondz.one/verify).
 
 | SDM | Unlocks | Lock |
 |---|---|---|
@@ -89,7 +91,7 @@ The launch pools opened on December 10, 2026. Each charges a 2% fee, and each la
 | Staking contract | 150,000.00 | `0x56C59acD10e6A34f9C82a9F6d94fd0BcE9f254E7` |
 | Staking contract | 100,000.00 | `0x0a90BE085712a195261739d0fE0394Cd4956c5A0` |
 | NFT staking contract | 29,400.00 | `0x43F1bd244a8000f4D6638991CC92905B2e27E1AB` |
-| SDM staking contract, including 7,800 SDM deposited by stakers | 20,016.15 | `0xe469F7FD7207D48aCC4372DDc5c950a325266cc9` |
+| SDM staking contract | 20,016.15 | `0xe469F7FD7207D48aCC4372DDc5c950a325266cc9` |
 | DiamondzChain bridge contract | 10,000.13 | `0x8B0A713F8F739473bdbb77fdcb41a63C56e58fB9` |
 
 ## Links
