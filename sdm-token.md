@@ -106,4 +106,4 @@ The launch pools opened on December 10, 2026. Each charges a 2% fee, and each la
 * All contracts: [Contract addresses](contract-addresses.md)
 * [Whitepaper](whitepaper.md)
 * X: [@DiamondzShadoM](https://x.com/DiamondzShadoM)
-* Telegram: [t.me/DiamondzShadow](https://t.me/DiamondzShadow)
+* Telegram: [t.me/Diamondzportal](https://t.me/Diamondzportal)
