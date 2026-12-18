@@ -90,7 +90,7 @@ Within the bounds the Safe allows, the keeper tells the basket its target mix.
 
 {% step %}
 ### Anyone fills it
-Professional solvers, market makers or our filler, which takes our baskets' auctions as soon as a fill makes it at least a cent after gas. The floor is checked again at every fill against the live price.
+Professional solvers, market makers or our filler, which takes our baskets' auctions as soon as it expects a fill to make at least a cent after gas. The floor is checked again at every fill against the live price.
 {% endstep %}
 
 {% step %}
