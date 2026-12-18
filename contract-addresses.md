@@ -178,12 +178,18 @@ Each bond is a ShadowBond contract that issues bond NFTs over one yield source.
 | ShadowRatchetMarks | Arbitrum | `0x7EFe68b08d0D32AA58604F2365d16f38Fd6F76b5` |
 | ShadowRatchetMarks | Base | `0xa20391ba380141181681db9999D67199Cd2eF313` |
 | ShadowRebalanceReceiver (CRE) | Arbitrum | `0x0a190a2A874A72011844BcFce4F6492204343209` |
+| ShadowRebalanceReceiver (CRE) | Base | `0x09d21F24Ba61328696E6071BcFEc4CE6847F38B6` |
+| Rebalance guard | Robinhood Chain | `0x80C1ADb9dfA64a941DedE4E686Cb8799eE16fC5e` |
+| Rebalance guard | Base | `0x1eC75629316b08f19F2c48569Af160753370c251` |
 | Fee contract | Base | `0xa915cB676a5E46757b5B2c90b532828636efda2D` |
 | Fee contract | Arbitrum | `0x99333EF0cD07671990f7e56032A41E4494a077B2` |
 | Fee contract | Robinhood Chain | `0x8ee18C53a0607842aC40A2B9627D5A35ca578749` |
 | Safe (admin) | Base | `0xA7A09aF8a58E248a33a7f43deC7f1983ba82921E` |
 | Safe (admin) | Arbitrum | `0x18b2b2ce7d05Bfe0883Ff874ba0C536A89D07363` |
+| Safe (admin) | Robinhood Chain | `0x6A9edB61177cD3fEc4D7Ff4FA096527C6f168f35` |
+| Safe (admin) | HyperEVM | `0x6052C6559eD5e5CbE74Ac0D42205Ad4A1CFBEd43` |
 | Keeper and auction filler wallet | all | `0x9572e9aD3f84eABcCb2346B070FCDC11a12E0489` |
+| Vault keeper wallet (GLV, HLP) | Arbitrum, HyperEVM | `0x40D1A10509819dB0581200f3DD98bEA894EB7662` |
 
 ## Stable sleeves
 

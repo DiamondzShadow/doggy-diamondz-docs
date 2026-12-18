@@ -69,7 +69,7 @@ The keepers are rule-based. They read the basket, compare the live mix with the 
 - **The Robinhood Chain baskets, Majors, Cycle and agent-managed user baskets** are kept by our own keepers on Temporal. Baskets with a floor are checked every 10 minutes; Shield, which holds a fixed mix, hourly.
 - **Blue-Chip Shield, Big Tech Balanced, AI Build-out and Stock Frontier** are kept by a rules-only keeper on Temporal that checks every 10 minutes and moves a basket back to its approved lineup when it drifts past its band.
 - **Baskets that hold stock tokens**, on Base and on Robinhood Chain, rebalance only during the US stock-market session, when their Chainlink stock prices are moving.
-- **An auction filler** checks every minute and fills our baskets' open auctions as soon as it can do so for at most 0.3% of the lot, so a rebalance completes within a minute or two of opening.
+- **An auction filler** checks every minute and fills our baskets' open auctions as soon as a fill pays for its own gas and still makes at least a cent, with every swap priced at its worst allowed return. It never fills at a loss: an auction it can't fill profitably keeps falling until it can.
 
 Every action is recorded on-chain and shown on the Agents pages of the Vault and the Dex.
 
@@ -90,7 +90,7 @@ Within the bounds the Safe allows, the keeper tells the basket its target mix.
 
 {% step %}
 ### Anyone fills it
-Professional solvers, market makers or our filler, which takes our baskets' auctions within a minute or two of opening. The floor is checked again at every fill against the live price.
+Professional solvers, market makers or our filler, which takes our baskets' auctions as soon as a fill makes it at least a cent after gas. The floor is checked again at every fill against the live price.
 {% endstep %}
 
 {% step %}

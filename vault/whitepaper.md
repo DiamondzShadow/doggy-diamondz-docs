@@ -100,7 +100,7 @@ Every basket has a keeper, and every keeper's work is on-chain and listed on the
 
 - **Chainlink Runtime Environment** workflows keep Global Shield, Global Growth and Base Growth. Their instructions reach each basket through a receiver contract that rejects anything outside the bounds the Safe set.
 - **Our own keepers** on Temporal keep the Robinhood Chain baskets, Majors, Cycle, the four Base stock baskets and agent-managed user baskets, and run the ratchet: every 10 minutes for baskets with a floor and the Base stock baskets, hourly for Shield. Baskets holding stock tokens rebalance only during the US stock-market session.
-- **An auction filler** checks every minute and takes our baskets' auctions as soon as it can for at most 0.3% of the lot, so a rebalance finishes within a minute or two. Between fills it keeps its dollars in a yield vault.
+- **An auction filler** checks every minute and takes our baskets' auctions as soon as a fill pays for its own gas and makes at least a cent at worst-case swap prices. It never fills at a loss. Between fills it keeps its dollars in a yield vault.
 
 Keepers can set targets and open auctions. They can't withdraw, and they can't sell below the Chainlink floor.
 
