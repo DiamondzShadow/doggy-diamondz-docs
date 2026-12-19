@@ -162,6 +162,16 @@ Each bond is a ShadowBond contract that issues bond NFTs over one yield source.
 | HLP Bond | HyperEVM | `0xB6f3aAe8aEeE63E516a20C818b1795E2518BfBf4` |
 | Gauntlet Bond (sGAUNT) | Base | `0xDB5d2b81d1fEa036b1c443053690381B634aA23C` |
 
+### Bonds for projects
+
+A project sells some of its own token through a bond; see [Bonds for projects](guides/bonds-for-projects.md). Each bond is a copy of the bond code, opened by the factory.
+
+| Contract | Chain | Address |
+|---|---|---|
+| Bond factory | Arbitrum | `0x27b55bf37A428cc44e31Ff9D14D86dED015C1c09` |
+| Bond code | Arbitrum | `0x9e1cCCe0eaa60Ae3589D77D08E4A9b4318d86a64` |
+| SDM bond | Arbitrum | `0xf5E6B438128fde95749664e63598B30235298687` |
+
 ## Infrastructure
 
 | Contract | Chain | Address |

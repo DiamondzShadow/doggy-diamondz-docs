@@ -12,6 +12,7 @@
 
 * [Launch with a post](guides/launch-with-a-post.md)
 * [Creator pay](guides/creator-pay.md)
+* [Bonds for projects](guides/bonds-for-projects.md)
 
 ## Vault papers
 
