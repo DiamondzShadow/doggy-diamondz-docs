@@ -25,6 +25,7 @@
 * [SDM token sheet](sdm-token.md)
 * [Contract addresses](contract-addresses.md)
 * [Brand kit](brand-kit.md)
+* [Team](team.md)
 
 ## Developers
 

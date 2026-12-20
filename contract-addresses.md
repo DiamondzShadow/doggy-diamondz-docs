@@ -181,6 +181,9 @@ A project sells some of its own token through a bond; see [Bonds for projects](g
 | ShadowZapper | Base | `0x39d3A53b43E4F24fFD7Bd225Dc38641Dc63b5928` |
 | ShadowZapper | Arbitrum | `0xD002e22c2875A814eEC4A966Ad2794A3CfB558b9` |
 | ShadowZapper | Robinhood Chain | `0x1a6dC60CD7e71C80717cFa8644aE0f05A2F938bE` |
+| ShadowZapperV2 (deposits) | Base | `0xe7488c137D2c9E565Dba77f11Ba5A570793AA52e` |
+| ShadowZapperV2 (deposits) | Arbitrum | `0xC73E6d8ca1c15eeD0736768f237C5f4bf200DA39` |
+| ShadowZapperV2 (deposits) | Robinhood Chain | `0xf139266288c99468DB45601B45e025992ff1f3b2` |
 | ShadowOracle | Base | `0x92C562ca63298d56ebd7e62652C53c6487D6b9b8` |
 | ShadowOracle | Arbitrum | `0x35267De02649F20d3455878919Ab36417eA5EF57` |
 | ShadowOracle | Robinhood Chain | `0x35fDcbea25f0fBed3d331697D361C59a7401Ba28` |
