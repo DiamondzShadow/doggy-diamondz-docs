@@ -17,7 +17,7 @@ Yakini designs the products and writes and ships the contracts, the agents and t
 ## How the project is run
 
 * **Contracts:** the contracts are verified on Sourcify and on the chains' explorers. The source is public at [github.com/DiamondzShadow/doggy-diamondz-contracts](https://github.com/DiamondzShadow/doggy-diamondz-contracts). Addresses are on [Contract addresses](contract-addresses.md).
-* **Admin rights:** on each chain they sit in a Safe wallet, not in the deployer key. The Safe addresses are on [Contract addresses](contract-addresses.md).
+* **Admin rights:** on each chain they sit in a Safe wallet. The Safe addresses are on [Contract addresses](contract-addresses.md).
 * **Prices:** come from Chainlink.
 * **Rebalancing:** follows rules published in the [Technical paper](technical-paper.md).
 
