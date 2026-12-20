@@ -168,8 +168,10 @@ A project sells some of its own token through a bond; see [Bonds for projects](g
 
 | Contract | Chain | Address |
 |---|---|---|
-| Bond factory | Arbitrum | `0x27b55bf37A428cc44e31Ff9D14D86dED015C1c09` |
-| Bond code | Arbitrum | `0x9e1cCCe0eaa60Ae3589D77D08E4A9b4318d86a64` |
+| Bond factory | Arbitrum | `0xcB8FB9B550B5D68f3273A0B854Dc5D9A01564331` |
+| Bond code | Arbitrum | `0x751813fc8C110328a68fb6e89BD3E2cd5DB13C3A` |
+| First bond factory (the SDM bond's) | Arbitrum | `0x27b55bf37A428cc44e31Ff9D14D86dED015C1c09` |
+| First bond code | Arbitrum | `0x9e1cCCe0eaa60Ae3589D77D08E4A9b4318d86a64` |
 | SDM bond | Arbitrum | `0xf5E6B438128fde95749664e63598B30235298687` |
 
 ## Infrastructure
