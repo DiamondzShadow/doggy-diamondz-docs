@@ -11,6 +11,8 @@ coverY: 0
 Always check an address against this page before you approve or send anything. Scam tokens copy names and symbols; they can't copy an address.
 {% endhint %}
 
+DefiLlama tracks the money held in these contracts, chain by chain: see [TVL on DefiLlama](tvl.md).
+
 ## SDM token
 
 SDM is Diamondz Shadow Game + Movies. It has 18 decimals.
