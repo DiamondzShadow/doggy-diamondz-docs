@@ -46,7 +46,7 @@ layout:
 
 Buy a basket in one step, watch the agents keep it, and take your money out as tokens or as one stablecoin.
 
-<a href="https://bridge.diamondz.one" class="button primary">Open the Vault</a>
+<a href="https://vault.diamondz.one" class="button primary">Open the Vault</a>
 {% endcolumn %}
 
 {% column %}

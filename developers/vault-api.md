@@ -1,11 +1,11 @@
 ---
-description: Live vault baskets, wallet positions, token safety checks, DEX prices and partner deposits, with SDKs for TypeScript and Python.
+description: Live vault baskets, daily price history, rebalances, wallet positions, token safety checks, DEX prices and partner deposits, with SDKs for TypeScript and Python.
 icon: code
 ---
 
 # Doggy Diamondz API
 
-The Doggy Diamondz API gives you the same live data the Vault and the Dex run on: what every basket holds and what it is worth, what a wallet owns across the baskets, whether a token is safe to touch, and what the Dex pays for a swap on any of its 22 chains. Every figure is read from chain when you ask for it, priced by the baskets' Chainlink oracles, and cached for at most 30 seconds.
+The Doggy Diamondz API gives you the same live data the Vault and the Dex run on: what every basket holds and what it is worth, how its share price has moved each day, every rebalance it ran, what a wallet owns across the baskets, whether a token is safe to touch, and what the Dex pays for a swap on any of its 22 chains. Every figure is read from chain and priced by the baskets' Chainlink oracles. Live values are cached for at most 30 seconds.
 
 Most of the API is read-only. Partner keys can also build deposits and withdrawals: the API returns a transaction for your user's wallet to sign, and never holds a key or moves funds itself.
 
@@ -94,7 +94,7 @@ Returns every managed basket on Arbitrum, Base and Robinhood Chain.
       "chainId": 42161,
       "chain": "Arbitrum",
       "address": "0xC98600A61a1231ed9CD17e0A76cA906c41ABf103",
-      "url": "https://bridge.diamondz.one/baskets/G1",
+      "url": "https://vault.diamondz.one/baskets/G1",
       "tvlUsd": 10.4,
       "sharePriceUsd": 0.9637,
       "sinceLaunchPct": -3.63,
@@ -120,7 +120,7 @@ Returns every managed basket on Arbitrum, Base and Robinhood Chain.
 |---|---|
 | `tvlUsd` | Everything the basket holds, in US dollars |
 | `sharePriceUsd` | The value of one share. Every basket launched at $1.00 |
-| `sinceLaunchPct` | The share price's change since launch, in percent |
+| `sinceLaunchPct` | The share price's change since launch, in percent; `null` while the basket holds less than $1 |
 | `totalShares` | Shares outstanding, as an integer string with 18 decimals |
 | `holdings[].amount` | The raw token amount, as an integer string in the token's own decimals |
 | `holdings[].weightPct` | The token's share of the basket's value right now |
@@ -138,6 +138,51 @@ GET /v1/baskets/{id}
 ```
 
 The `id` is the one `/v1/baskets` lists, such as `G1`, `BG1` or `S1`, in any case. Returns `{ "updatedAt", "basket" }` with the same fields as above, or `404` for an id that does not exist.
+
+### Get a basket's price history
+
+```
+GET /v1/baskets/{id}/history?days=30
+```
+
+The share price and value at launch, and at 00:00 UTC on each day since, oldest first. Each point is read from the basket's own contract at that day's block. `days` goes from 1 to 365 and defaults to 90.
+
+```json
+{
+  "basket": "G1",
+  "chainId": 42161,
+  "address": "0xC98600A61a1231ed9CD17e0A76cA906c41ABf103",
+  "interval": "1d",
+  "points": [
+    {
+      "date": "2026-12-24",
+      "time": 1798070400,
+      "block": 536124400,
+      "sharePriceUsd": 0.9707,
+      "tvlUsd": 11.15,
+      "totalShares": "11485002119687748863"
+    }
+  ],
+  "missingDates": []
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `time` | 00:00 UTC of the day, in Unix seconds. The launch point carries the launch time and `launch: true` |
+| `block` | The block the values were read at |
+| `sharePriceUsd` | The value of one share; `null` on a day the basket held less than $1 |
+| `missingDates` | Days whose price hasn't been read from chain yet. They are left out of `points`, never estimated |
+
+### Get a basket's rebalances
+
+```
+GET /v1/baskets/{id}/rebalances?limit=20
+```
+
+Every time the basket was brought back to its target weights, newest first. Each rebalance lists its `targets`, and the `auctions` it ran: what was offered (`sell`, `offered`), what came back (`buy`, `bought`) and the `trades` that filled it, each with its transaction and a link to the block explorer. `total` counts every rebalance since launch. `limit` goes from 1 to 100 and defaults to 20. New events appear within about five minutes.
+
+Amounts are integer strings in the smallest unit of the token sold or bought; `sell` and `buy` carry each token's `decimals`.
 
 ## Wallets
 
@@ -171,11 +216,12 @@ Every basket the wallet holds shares in, valued at the live share price.
       "userMade": false
     }
   ],
+  "mansions": [],
   "incomplete": []
 }
 ```
 
-`costUsd` and `earnedUsd` at the top are totals, filled in when the cost of every position is known. `userMade` marks a basket someone built with the basket maker on Base. `incomplete` lists any basket whose chain read failed on this request; ask again to fill it in.
+`costUsd` and `earnedUsd` at the top are totals, filled in when the cost of every position is known. `userMade` marks a basket someone built with the basket maker on Base. `mansions` lists the Diamondz Mansion NFTs the wallet holds, each with the basket shares melted into it and their value; they are not counted in `positions` or `totalUsd`. `incomplete` lists any basket whose chain read failed on this request; ask again to fill it in.
 
 ## Tokens
 
@@ -303,7 +349,7 @@ curl https://launchpad-api.diamondz.one/v1/baskets/BG1/deposit \
 | `feeBps` | Your fee, in basis points |
 | `ref` | Your own reference, up to 31 characters, recorded on-chain |
 
-The response gives `sharesOut`, `fee`, `approval` (or `null` when none is needed) and `transaction`, each ready to send as `{ to, data, value }`.
+The response gives `sharesOut` (the least your user receives; usually a little more arrives), `fee`, `approval` (or `null` when none is needed) and `transaction`, each ready to send as `{ to, data, value }`.
 
 ### Build a withdrawal
 
@@ -331,14 +377,14 @@ Errors share one shape:
 
 | Status | `code` | When |
 |---|---|---|
-| 400 | `bad_address`, `bad_chain`, `bad_amount`, `bad_fee`, `bad_ref`, `bad_pair`, `bad_slippage` | An input is malformed or out of range |
+| 400 | `bad_address`, `bad_chain`, `bad_amount`, `bad_fee`, `bad_ref`, `bad_pair`, `bad_slippage`, `bad_days`, `bad_limit` | An input is malformed or out of range |
 | 401 | `invalid_key` | The `X-API-Key` is not a valid key |
 | 403 | `partner_key_required`, `region_locked` | A deposit or withdrawal without a partner key, or on a chain locked for the key |
 | 404 | `not_found`, `no_route` | No such basket or endpoint, or no Dex route for that pair and amount |
 | 429 | `rate_limited` | Over the limit; wait `Retry-After` seconds |
 | 409 | `cannot_build` | The transaction can't be built as asked, for example a basket with nothing to sell right now |
 | 502 | `chain_unavailable`, `check_unavailable`, `build_failed`, `dex_unavailable` | A chain read or a quote failed; try again shortly |
-| 503 | `unavailable` | Partner fees aren't enabled on that chain yet, or a price couldn't be read |
+| 503 | `unavailable` | Partner fees aren't enabled on that chain yet, a price couldn't be read, or a basket's history or rebalances are still loading |
 
 ## Try it
 
@@ -349,6 +395,14 @@ Send a live request to any endpoint from this page.
 {% endopenapi-operation %}
 
 {% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/baskets/{id}" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/baskets/{id}/history" method="get" %}
+[OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
+{% endopenapi-operation %}
+
+{% openapi-operation spec="doggy-diamondz-vault-api" path="/v1/baskets/{id}/rebalances" method="get" %}
 [OpenAPI doggy-diamondz-vault-api](https://launchpad-api.diamondz.one/v1/openapi.json)
 {% endopenapi-operation %}
 
