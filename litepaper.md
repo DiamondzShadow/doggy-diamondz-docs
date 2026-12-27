@@ -43,6 +43,8 @@ One transaction sells your share of every token and sends you a single USDC or U
 
 **Put your bag in a fight.** In Bag Battles, two bags go head to head for 1 to 14 days. Anyone can back a side with USDC; the bag that gains more wins, its backers split the pot, and the winner levels up. Ties and one-sided fights refund everyone.
 
+**Own a dog nobody else has.** Pick his look and mint him for $5 on Arbitrum, Base or Robinhood Chain. Each look is minted once, and Drop 1 is 1,000 dogs. Next is **The Pack**, a kennel where clothes, faces and gear are NFTs too: wear them, sell them, trade them. It's open on our testnet with test money at [pack.diamondz.one](https://pack.diamondz.one).
+
 **Lock tokens and liquidity.** Doggy Diamondz Lockz locks tokens (on a date, or vesting over time) and liquidity positions on Arbitrum, Base and Robinhood Chain, with a public page showing every lock and its countdown. Each lock is its own contract, and nobody, including us, can touch what's in it. Our own SDM is locked there.
 
 **Earn for bringing launches.** Join the Team Desk with your X account, get a code made from your handle, and earn 20% of our trading-fee share on every launch you bring in for 6 months, or up to 12 months if you hold SDM or a Diamond Hands bag. Paid monthly in dollars.
@@ -91,6 +93,8 @@ Majors and Cycle, like Global Growth, Base Growth, Balanced, AI Growth and Hard 
 | Trading a graduated launch | 0.3% pool fee plus 1% (0.5% to its creator) on Uniswap v4; launches made before December 12, 2026 trade on Uniswap V2 at its 0.3% pool fee |
 | Opening a Diamond Hands pack | 2% of the pack price; the rest goes inside the bag |
 | A backed Bag Battle | 5% of the pot: 2% to the two bag holders, 3% to us |
+| Minting a dog | $5, or $2.50 worth of SDM |
+| Selling an NFT on NFT Doggy Place | 1% |
 | Locking on Lockz | 0.017 ETH, plus 0.5% of the tokens in a token lock |
 
 ## Built to be hard to break

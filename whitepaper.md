@@ -247,7 +247,43 @@ Packs and battles run on Arbitrum and Base, where randomness answers in seconds 
 
 On Base, a **collection** sells bags made to recipes its creator sets: up to four recipes, each one to eight Chainlink-priced tokens or bond shares. The buyer picks a recipe and how much goes inside, and pays that amount plus the collection's premium (10–25% for basket recipes, 5–10% for bond-only collections), shown before they buy. Burning the bag hands over what's inside, so only the premium is at risk. Each collection is its own contract, so marketplaces such as OpenSea show it as its own collection. The first is our own: [Diamond Dog: Battle Loadout](https://opensea.io/collection/diamond-dog-battle-loadout).
 
-## 10. Lockz
+## 10. The dogs and The Pack
+
+### The dogs
+
+The Doggy Diamondz dogs are one-of-one profile pictures, live on Arbitrum, Base and Robinhood Chain. You pick the spots, outfit, hair, mouth, neck, ears, eyes, hat and background at [dex.diamondz.one/pfp](https://dex.diamondz.one/pfp), and mint for $5 in USDC (USDG on Robinhood Chain), or $2.50 worth of SDM.
+
+![Fourteen dogs from the maker](.gitbook/assets/dogs.jpg)
+
+- **One of each look.** Once a look is minted, nobody else can mint it, on any of the three chains.
+- **Drop 1 is 1,000 dogs:** up to 500 on Arbitrum, 300 on Base and 200 on Robinhood Chain. Each chain's Safe can raise its cap to open a later drop.
+- **Some pieces are earned.** The diamond grill, crown, lanyard and laser eyes go only to wallets that did the thing they stand for, such as holding a basket or locking SDM.
+- **A dog keeps the look he was minted with.**
+- **Selling.** Owners sell at [dex.diamondz.one/pfp/market](https://dex.diamondz.one/pfp/market). On Base and Robinhood Chain the dog stays in the seller's wallet until somebody buys him, and the fee is 0.5%.
+
+### NFT Doggy Place
+
+[NFT Doggy Place](https://nftdoggy.diamondz.one) is our open marketplace for any NFT on Arbitrum, Base, Robinhood Chain and Ethereum. It runs on Seaport 1.6, so trades settle on-chain between buyer and seller. The fee is 1%. On Arbitrum, Base and Robinhood Chain it goes to a splitter contract that divides it three ways: treasury, a Doggy Diamondz Vault basket, and SDM liquidity.
+
+### The Pack
+
+{% hint style="info" %}
+The Pack runs on zChain testnet with test money. Its contracts, prices and supply can change before it opens on a public chain.
+{% endhint %}
+
+The Pack is a kennel where a dog can change clothes. Its 94 traits cover outfits, hair, mouths, chains, ears, eyes, hats, moods, masks, gloves and things to hold.
+
+![Dogs holding a katana, bats, an axe, a trident, a frying pan, a staff, a fish and a bone](.gitbook/assets/pack-weapons.jpg)
+
+- **Every trait is its own NFT.** Owners can put it on their dog, take it off, sell it, or trade it for someone else's. Twelve of the 94 are earned rather than sold by us.
+- **Test prices:** $50 for a pack (a new dog and five traits), $5 for a single trait.
+- **What he wears travels with him.** Sell a dressed dog and the clothes go too.
+- **The buyer gets the outfit they saw.** Each deal on The Pack's market records what the dog is wearing, and stops if it changed.
+- **His original look is kept for good,** whatever else he has on.
+
+Try it at [pack.diamondz.one](https://pack.diamondz.one). The contracts and pictures are on [GitHub](https://github.com/Shadow-Doggy-Diamondz/doggy-diamondz-nfts).
+
+## 11. Lockz
 
 Doggy Diamondz Lockz ([lockz.diamondz.one](https://lockz.diamondz.one)) locks tokens and liquidity so anyone can check that they can't move before a date.
 
@@ -258,7 +294,7 @@ Doggy Diamondz Lockz ([lockz.diamondz.one](https://lockz.diamondz.one)) locks to
 
 Lockz runs on Arbitrum, Base and Robinhood Chain. Our own SDM is locked there: 1.722 billion SDM in four locks, released between June 2027 and December 2029, and the three SDM launch pools until December 11, 2027. The contracts are open source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-lockz-contracts).
 
-## 11. Team Desk
+## 12. Team Desk
 
 Team Desk pays people for the launches they bring in. Anyone can join at [dex.diamondz.one/team](https://dex.diamondz.one/team) by signing in with X, using an account at least 30 days old with at least 50 followers. Their code is made from their handle, like DZ-ANA.
 
@@ -267,7 +303,7 @@ Team Desk pays people for the launches they bring in. Anyone can join at [dex.di
 - **How long.** Six months from each launch. A member who holds 250,000 SDM, or a Diamond Hands bag from a $50 or bigger pack, for 7 days straight earns for 9 months; holding both, for 12. Each trade counts under the window the member had when it happened.
 - **Payouts** are monthly, from the Safe on each chain: USDG on Arbitrum and Robinhood Chain, USDC on Base. Each payout is a Safe transaction that the Safe's owners sign.
 
-## 12. Open to builders
+## 13. Open to builders
 
 Doggy Diamondz is built to be built on. The same live data that runs the Vault and the Dex is open through one API, read straight from the chain when it's asked for.
 
@@ -288,7 +324,7 @@ The API comes with SDKs for TypeScript (`npm install @doggydiamondzvaultz/sdk`) 
 
 A partner key turns the API into a deposit button. It returns a single transaction for the user to sign that takes the partner's fee, buys every token in the basket at live prices, mints the shares and refunds anything left over; withdrawals work the same way in reverse. Partners set their own fee, capped at 1% on-chain and paid to their wallet in the same transaction, and they also earn a share of the 2% mint fee on the deposits they bring in, paid monthly. Every partner transaction carries an on-chain tag, so the flow each partner brings is a matter of record. Robinhood Chain baskets open to a partner once it confirms it serves no US persons.
 
-## 13. Fees
+## 14. Fees
 
 | What | Fee | Where set |
 |---|---|---|
@@ -305,16 +341,19 @@ A partner key turns the API into a deposit button. It returns a single transacti
 | Backing a side in a Bag Battle | 5% of the pot when both sides are backed: 2% to the two bag holders, 3% to Doggy Diamondz; no fee on free play or refunds | Bag Battles contract (fixed in code) |
 | Buying a bag from a collection | The collection's premium: 10–25% for basket recipes, 5–10% for bond-only collections | Collection factory |
 | Burning a bag | Free | |
+| Minting a dog | $5, or $2.50 worth of SDM | Mint voucher; minimum price on the dog contract |
+| Selling a dog on Base or Robinhood Chain | 0.5%, paid by the seller | DogMarket contract (capped at 2% in code) |
+| Selling on NFT Doggy Place | 1% | Sale order |
 | Locking tokens on Lockz | 0.017 ETH plus 0.5% of the tokens locked | Lockz factory (token share capped at 2% in code) |
 | Locking a liquidity position on Lockz | 0.017 ETH | Lockz factory |
 
 Basket fees are paid as newly minted shares to a fee contract on each chain, and fees from every chain are collected on Arbitrum.
 
-## 14. Bonds
+## 15. Bonds
 
 Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 180 or 365 days) issued as NFTs over a yield source, such as Sky's sUSDS savings on Arbitrum, Hyperliquid's HLP vault on HyperEVM and Gauntlet's USDC Prime lending vault on Base. The minimum is $100.
 
-## 15. Safety and governance
+## 16. Safety and governance
 
 - **Two exits, nothing else.** A basket can send tokens out only through an in-kind redeem or a fair-price auction fill. There is no sweep, rescue or arbitrary-call function.
 - **Redeem can't be stopped.** Pausing a basket stops deposits and auctions, never withdrawals.
@@ -325,7 +364,7 @@ Beside the baskets, the Vault offers **bonds**: fixed-term positions (30, 90, 18
 - **Bags and locks hold their own funds.** Each Diamond Hands bag and each Lockz lock is its own contract. A bag's tokens leave only to the holder who burns it; a lock's tokens leave only to its owner, on its schedule. The Safe sets fees and swap routes for new packs, battles and locks, and has no power over what's inside a bag or a lock.
 - **Randomness from Chainlink VRF.** Pack mixes are fixed by a VRF answer that can't be predicted or rolled again.
 
-## 16. Risks
+## 17. Risks
 
 - **Market risk.** Baskets hold volatile assets. They can lose value, including the stable sleeve if a stablecoin or lending vault fails.
 - **Smart-contract risk.** The contracts are tested, including on forks of every chain they run on, and the Diamond Hands and Lockz contracts were reviewed in-house before launch, but none has had an external audit.

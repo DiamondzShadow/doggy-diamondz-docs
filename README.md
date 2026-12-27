@@ -92,6 +92,32 @@ Join with X, share your code, and earn on the launches you bring in.
 {% endcolumn %}
 {% endcolumns %}
 
+{% columns %}
+{% column %}
+### The dogs
+
+Pick a look nobody else has and mint him for $5. Sell him whenever you like.
+
+<a href="https://dex.diamondz.one/pfp" class="button secondary">Make a dog</a>
+{% endcolumn %}
+
+{% column %}
+### The Pack
+
+A kennel where clothes and gear are NFTs too. Open now on testnet, with test money.
+
+<a href="https://pack.diamondz.one" class="button secondary">Try the kennel</a>
+{% endcolumn %}
+
+{% column %}
+### NFT Doggy Place
+
+List, buy and make offers on any NFT across four chains.
+
+<a href="https://nftdoggy.diamondz.one" class="button secondary">Open the market</a>
+{% endcolumn %}
+{% endcolumns %}
+
 ## Open source
 
 These papers, the contract addresses and the API docs are published from a public repository, so every change to them is on the record. The smart contracts and the SDKs are open source too.

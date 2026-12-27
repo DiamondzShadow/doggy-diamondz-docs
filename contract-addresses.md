@@ -113,6 +113,29 @@ Packs and battles run on Arbitrum and Base. Bags made on Robinhood Chain stay on
 
 Bags from the first release (December 11, 2026) stay valid; their pack sales are paused: Arbitrum `0x23CA5bf2CB068C7606B301067da03a0Cf8457E37`, Base `0xa012Db2F2C701bfd7499317cDAf2bE32a653304D`, Robinhood Chain `0xFca520C6484E6fF4Eaee1e96a31bc4e6828A99e9`.
 
+## Dogs and The Pack
+
+| Contract | Chain | Address |
+|---|---|---|
+| Doggy Diamondz PFP (ERC-721) | Arbitrum | `0x87Aa9488DfD23F477534f813f70CDfb70E638b5b` |
+| Doggy Diamondz PFP (ERC-721) | Base | `0xE49b14FAa5d0899AD30f74e7524f001346352f22` |
+| Doggy Diamondz PFP (ERC-721) | Robinhood Chain | `0x3FB761FAcD731063D229D6774C51810d2D6f7a06` |
+| DogMarket | Base | `0x351b8486ED834f95fc09aF18F1ba2E322D20a9d2` |
+| DogMarket | Robinhood Chain | `0x26d88Bdf8A2F0C8eDE3F4406302a17D286A27aad` |
+| Dog sales (Marketplace V3.1) | Arbitrum | `0x749735623C5f9304E6a6715b066C9FBa7b9F30DB` |
+| NFT Doggy Place fee splitter | Arbitrum | `0x3E7dD71b5C0b1b2856e8dE698530bd6A0E76D063` |
+| NFT Doggy Place fee splitter | Base | `0x9C24aAB2CfaD1a24775010d30c16c1615eFe7968` |
+| NFT Doggy Place fee splitter | Robinhood Chain | `0x3eD850a5335E44bEffc1f859770e2ab2601339e1` |
+
+The Pack on zChain testnet (chain ID 878317), where addresses can be replaced:
+
+| Contract | Address |
+|---|---|
+| PackTraits | `0xBB14515B5dF5563F8d0bbDAB236D841269F8D84f` |
+| Closet | `0x4E684D7E19382901c23745F36dda995ACD1E4e75` |
+| PackMarket | `0x49bB20669eFd2e83Cc9bdDaD8A65461D1E111e7B` |
+| OutfitZone | `0xe4ddfdb59867daa7ac64b56ebc6dac7dff655c58` |
+
 ## Lockz
 
 | Contract | Chain | Address |

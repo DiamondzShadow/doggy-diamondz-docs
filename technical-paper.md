@@ -275,7 +275,26 @@ On Base, `CollectionFactory` makes one `Collection` (a minimal clone) per creato
 
 One keeper runs every 3 minutes on Temporal. It opens orders whose randomness is ready, requests and delivers Robinhood Chain batches, and settles battles after their end time by binary-searching each feed for the round live at the end. The keeper key holds only the opener and relay roles; it can't move a bag or change a pack.
 
-## 12. Lockz
+## 12. The dogs and The Pack
+
+Source and tests for both: [`Shadow-Doggy-Diamondz/doggy-diamondz-nfts`](https://github.com/Shadow-Doggy-Diamondz/doggy-diamondz-nfts).
+
+### 12.1 The dogs
+
+`DoggyDiamondzPFP` is an ERC-721 on Arbitrum, Base and Robinhood Chain, owned by each chain's Safe. A look is a *fit*: nine lowercase parts joined by dots (spots, outfit, hair, mouth, neck, ears, eyes, hat, background). The contract refuses a fit it has already minted.
+
+- **Minting** takes an EIP-712 voucher from the API signer, valid for 30 minutes at most, that names the minter, fit, token, price and deadline. The API issues one only when the fit is free on all three chains and the wallet has earned any earned pieces in it. Payment goes straight to the Safe.
+- **The Safe can** change the signer, treasury, payment tokens, minimum prices, supply cap and metadata address, pause minting, and block a fit. It can't move or change the ownership of a minted dog.
+- **`DogMarket`** (Base and Robinhood Chain) sells dogs for USDC or USDG while they stay in the seller's wallet. The fee is fixed when a dog is listed and capped at 2%.
+
+### 12.2 The Pack (zChain testnet)
+
+- **`PackTraits`:** each trait is its own ERC-721 token with a fixed type, slot and name, minted with a single-use voucher.
+- **`Closet`:** holds what a dog is wearing. Traits stay with the dog when he changes hands. Dressing takes the API's signature, so no dressed dog copies another dog's original look; undressing takes only the owner. Neither works while the dog is listed on a market the closet watches, or while any address holds an approval for that one dog.
+- **`PackMarket`:** fixed prices, offers, and trades of dogs and traits. Each deal carries the hash of the dog's outfit and reverts if it no longer matches.
+- **`OutfitZone`:** a Seaport zone that checks the same hash before and after a sale, for orders that name it.
+
+## 13. Lockz
 
 Lockz runs on Arbitrum, Base and Robinhood Chain. Each chain has one `LockzFactory` (OpenZeppelin `AccessControl`, admin = the chain's Safe; the deploying key renounced its roles) that deploys each lock as a minimal clone. Source: [`DiamondzShadow/doggy-diamondz-lockz-contracts`](https://github.com/DiamondzShadow/doggy-diamondz-lockz-contracts), bytecode identical to what is deployed.
 
@@ -287,7 +306,7 @@ Lockz runs on Arbitrum, Base and Robinhood Chain. Each chain has one `LockzFacto
 
 The site's lock list is built by an indexer every 5 minutes from the factories' `TokenLockCreated` and `PositionLockCreated` events.
 
-## 13. Team Desk
+## 14. Team Desk
 
 Team Desk runs off-chain on the launchpad API, paid from the Safes. Nothing in the launch contracts changes for it.
 
@@ -299,7 +318,7 @@ Team Desk runs off-chain on the launchpad API, paid from the Safes. Nothing in t
 - **`TreasurySwapper`** (Arbitrum) swaps the Safe's USDC to USDG for payouts. It uses only an allowlisted router, requires at least 99.7% of the oracle value, sends the output only to the Safe, and can spend only the USDC allowance the Safe gives it. The keeper can call `swap`; it holds no other role.
 - **Admin** actions at `/team/admin` (rates, pausing, the review queue, payout plans) are each signed by an admin wallet over the exact parameters and used once.
 
-## 14. Security
+## 15. Security
 
 - The V16 contracts use no `CREATE2`, `SELFDESTRUCT`, `delegatecall` or inline assembly.
 - Every chain's baskets, oracle and zapper are administered by a Safe. Keepers hold only rebalance and auction roles.
@@ -310,8 +329,9 @@ The contracts have not had an external audit.
 {% endhint %}
 - Cash-out was tested with real funds on Robinhood Chain and Arbitrum and on Base forks before release.
 - Diamond Hands was reviewed by CodeRabbit before v1.1 and money-tested with a real pack on all three chains. Lockz had an in-house security review before deployment. Neither has had an external audit.
+- The dog, DogMarket and The Pack contracts had in-house security reviews. None has had an external audit.
 
-## 15. Contract addresses
+## 16. Contract addresses
 
 {% content-ref url="contract-addresses.md" %}
 [contract-addresses.md](contract-addresses.md)
