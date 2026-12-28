@@ -126,6 +126,8 @@ Bags from the first release (December 11, 2026) stay valid; their pack sales are
 | NFT Doggy Place fee splitter | Arbitrum | `0x3E7dD71b5C0b1b2856e8dE698530bd6A0E76D063` |
 | NFT Doggy Place fee splitter | Base | `0x9C24aAB2CfaD1a24775010d30c16c1615eFe7968` |
 | NFT Doggy Place fee splitter | Robinhood Chain | `0x3eD850a5335E44bEffc1f859770e2ab2601339e1` |
+| NFT Doggy Place fees (treasury Safe) | Avalanche | `0x6052C6559eD5e5CbE74Ac0D42205Ad4A1CFBEd43` |
+| NFT Doggy Place fees (treasury Safe) | Ethereum | `0xa97c0caF681fe35B73BD7414f0e9bAAE0f43591E` |
 
 The Pack on Base:
 
