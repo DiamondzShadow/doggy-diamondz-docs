@@ -21,14 +21,14 @@ Three rules shape everything on it:
 
 1. **The artist owns the master.** Platform fees come from services: a beat sale, a studio, a market. No contract takes a share of a master.
 2. **A missing signature never blocks a release.** If somebody hasn't accepted their share, their money waits for them and the song comes out anyway.
-3. **Private things stay private.** Audio, contracts, legal names and member numbers stay off the chain. The chain holds fingerprints: short codes that match one exact file and reveal nothing about it.
+3. **Private things stay private.** Audio, contracts, legal names and member numbers stay off the chain. The chain holds fingerprints of them: short codes that match one exact file and reveal nothing about it. Titles, links, label names, prices, split percentages and the registration codes an artist types in are public.
 
 ## 2. Why a chain of our own
 
 - **One home.** Music, collectibles and games can use the same identity check, the same dollars and the same market.
 - **Low fees we control.** The minimum gas price is 0.01 gwei. On testnet, gas is free from our faucet.
 - **Our own rules for validators.** Who may help run the chain, and how fast that group grows, is set in a contract anyone can read.
-- **A direct line to Avalanche.** Messages and tokens move between zChain and Avalanche's C-Chain through Avalanche's own interchain contracts.
+- **A direct line to Avalanche.** Messages and tokens move between zChain and Avalanche's Fuji C-Chain through Avalanche's own interchain contracts.
 
 ## 3. A song from beat to payday
 
@@ -50,7 +50,7 @@ An artist starts a label in one step and opens a **song file** under it. The fil
 
 Recording money and songwriting money are two separate splits, and the artist keeps what is left of each.
 
-- Up to 20 people can be on a song. An artist can add someone with an invite link before that person has a wallet.
+- Up to 20 people can be added to a song, besides the artist and the producer. An artist can add someone with an invite link before that person has a wallet.
 - Once a person accepts, their share can't be cut unless they take their yes back.
 - Money for a person who hasn't accepted is held for them. Two years after release, the artist can announce a replacement; the missing person then has 90 days to answer, and one accept stops the change.
 - If a beat turns out to be stolen, an arbiter can move the producer's share to its real owner. Nobody else's share changes.
@@ -94,7 +94,7 @@ zChain has one validator today, and it is ours. If that machine stops, the chain
 Opening it up works like this:
 
 - A **staking gate** sits between applicants and Avalanche's validator manager. We approve each operator and machine, one can join per day, and outside validators together are capped at 20% of the voting power, the most the contract allows.
-- Applicants stake test SDM. In our full rehearsal on Fuji, a validator joined, was removed, and got its whole stake back.
+- Applicants stake test SDM. In our full rehearsal on Fuji, a validator joined, we removed it, and it got its whole stake back. A validator leaving on its own with a reward is still to be tested.
 - A new validator starts at about 2% of the voting power. The [setup guide](https://diamondz.one/build/validator/) takes about an hour, most of it waiting.
 
 The cap protects the network while it is small. It also means our own node keeps control for as long as this gate is in place, so zChain is not decentralized yet.
@@ -146,7 +146,11 @@ On zChain:
 | Beats and disks (`BeatDisks`) | `0xc30afd49ccdfc9d6b43a77c60ec88b6def5a044c` |
 | Song files, Vocal Studio (`SongFiles`) | `0x9e21c60a9c37e0a8e0479747becdc07318fb6389` |
 | Song papers (`SongPapers`) | `0xc62e018f9ed26dc287123ddd94357ab230922ed8` |
-| Record shares demo (`MasterTapes`) | `0x8f967a426009368ab6759f162d1fe4728c90e313` |
+| Saved songs and sessions (`MasterTapes`) | `0x8f967a426009368ab6759f162d1fe4728c90e313` |
+| Music shares demo, record 1: shares | `0x51789fcd2b0730476211f9be0c64e243d1f2ff8f` |
+| Music shares demo, record 1: royalties (`RoyaltySplit`) | `0x842a27037f4263e862290a540b2dff8fccc99f8e` |
+| Music shares demo, record 2: shares | `0xf26d24dd2443c5914bad5461c65ebe0c133ac2b6` |
+| Music shares demo, record 2: royalties (`RoyaltySplit`) | `0x14fd236a716f1cdba57e295e7c8dede9e6a6cbfc` |
 | Prices (`PriceFeedConsumer`) | `0x4bAd7c7257016f0b94144775f53C5BdF97219ED0` |
 | Identity check (`IdentityGate`) | `0xf2c311b13C671F16c2d8C0c94a546c2e58798b81` |
 | Test USDC (`ERC20TokenRemote`) | `0x0271468f8c1a09c88f517c13eeee38d6be7aedc5` |
@@ -163,7 +167,7 @@ On Avalanche Fuji C-Chain:
 | Identity hub | `0x56C59acD10e6A34f9C82a9F6d94fd0BcE9f254E7` |
 | Price publisher | `0x55c18e16995D2590d514aE9C4982C975c7F3173b` |
 
-The source of every zChain contract in the first table is checked on the explorer.
+You can read the checked source of the contracts named in the first table on the explorer.
 
 {% hint style="info" %}
 Nothing in this paper is investment advice or an offer of securities.

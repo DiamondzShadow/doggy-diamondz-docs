@@ -277,7 +277,7 @@ The Pack is a kennel where a dog can change clothes. Its 94 traits cover outfits
 
 - **Every trait is its own NFT.** Owners can put it on their dog, take it off, sell it, or trade it for someone else's. Twelve of the 94 are earned rather than sold by us.
 - **Prices:** $50 in USDC for a pack (a new dog and five traits), $5 for a single trait.
-- **Resale royalty:** 5%.
+- **Reselling a trait or trading in the kennel's own market:** a 0.5% market fee, and a 5% royalty on trait sales.
 - **Dogs that can dress:** Doggy Diamondz dogs on Base.
 - **What he wears travels with him.** Sell a dressed dog and the clothes go too.
 - **The buyer gets the outfit they saw.** Each deal on The Pack's market records what the dog is wearing, and stops if it changed.
@@ -347,6 +347,7 @@ A partner key turns the API into a deposit button. It returns a single transacti
 | Selling on NFT Doggy Place | 1%; none when the seller is paid in SDM | Sale order |
 | Opening a Pack | $50 for a dog and five traits; $5 for a single trait | Mint voucher; minimum price on the traits contract |
 | Reselling a Pack trait | 5% royalty | Traits contract |
+| Selling in The Pack's own market | 0.5% | PackMarket contract |
 | Locking tokens on Lockz | 0.017 ETH plus 0.5% of the tokens locked | Lockz factory (token share capped at 2% in code) |
 | Locking a liquidity position on Lockz | 0.017 ETH | Lockz factory |
 
