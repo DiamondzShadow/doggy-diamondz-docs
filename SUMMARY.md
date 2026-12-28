@@ -20,6 +20,10 @@
 * [Vault whitepaper](vault/whitepaper.md)
 * [Vault technical paper](vault/technical-paper.md)
 
+## zChain
+
+* [zChain whitepaper](zchain/whitepaper.md)
+
 ## Reference
 
 * [SDM token sheet](sdm-token.md)

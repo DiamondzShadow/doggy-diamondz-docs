@@ -127,6 +127,15 @@ Bags from the first release (December 11, 2026) stay valid; their pack sales are
 | NFT Doggy Place fee splitter | Base | `0x9C24aAB2CfaD1a24775010d30c16c1615eFe7968` |
 | NFT Doggy Place fee splitter | Robinhood Chain | `0x3eD850a5335E44bEffc1f859770e2ab2601339e1` |
 
+The Pack on Base:
+
+| Contract | Address |
+|---|---|
+| PackTraits | `0x94BF53EfCc933372887088B484F8141C25B1eF8C` |
+| Closet | `0x563b3B5F64887F8870059D00e516Fa966f71aaD8` |
+| PackMarket | `0xbed62D898aE7f542F53933a0c7195D779F5CC5e2` |
+| Guard | `0x27b42D2b7E2213cC3BF24578Fd976F9094dAE129` |
+
 The Pack on zChain testnet (chain ID 878317), where addresses can be replaced:
 
 | Contract | Address |
@@ -135,6 +144,8 @@ The Pack on zChain testnet (chain ID 878317), where addresses can be replaced:
 | Closet | `0x4E684D7E19382901c23745F36dda995ACD1E4e75` |
 | PackMarket | `0x49bB20669eFd2e83Cc9bdDaD8A65461D1E111e7B` |
 | OutfitZone | `0xe4ddfdb59867daa7ac64b56ebc6dac7dff655c58` |
+
+zChain's own contracts are listed in the [zChain whitepaper](zchain/whitepaper.md#id-10.-check-it-yourself).
 
 ## Lockz
 

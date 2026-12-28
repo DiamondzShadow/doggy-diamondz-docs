@@ -285,9 +285,9 @@ Source and tests for both: [`Shadow-Doggy-Diamondz/doggy-diamondz-nfts`](https:/
 
 - **Minting** takes an EIP-712 voucher from the API signer, valid for 30 minutes at most, that names the minter, fit, token, price and deadline. The API issues one only when the fit is free on all three chains and the wallet has earned any earned pieces in it. Payment goes straight to the Safe.
 - **The Safe can** change the signer, treasury, payment tokens, minimum prices, supply cap and metadata address, pause minting, and block a fit. It can't move or change the ownership of a minted dog.
-- **`DogMarket`** (Base and Robinhood Chain) sells dogs for USDC or USDG while they stay in the seller's wallet. The fee is fixed when a dog is listed and capped at 2%.
+- **`DogMarket`** (Base and Robinhood Chain) sells dogs for USDC or USDG while they stay in the seller's wallet. New sales are listed on NFT Doggy Place, on Seaport 1.6. The fee is fixed when a dog is listed and capped at 2%.
 
-### 12.2 The Pack (zChain testnet)
+### 12.2 The Pack (Base, with a practice copy on zChain testnet)
 
 - **`PackTraits`:** each trait is its own ERC-721 token with a fixed type, slot and name, minted with a single-use voucher.
 - **`Closet`:** holds what a dog is wearing. Traits stay with the dog when he changes hands. Dressing takes the API's signature, so no dressed dog copies another dog's original look; undressing takes only the owner. Neither works while the dog is listed on a market the closet watches, or while any address holds an approval for that one dog.
