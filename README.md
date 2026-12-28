@@ -113,7 +113,7 @@ A kennel where clothes and gear are NFTs too. Open now on Base.
 {% column %}
 ### NFT Doggy Place
 
-List, buy and make offers on any NFT across four chains.
+List, buy and make offers on any NFT across five chains.
 
 <a href="https://nftdoggy.diamondz.one" class="button secondary">Open the market</a>
 {% endcolumn %}
