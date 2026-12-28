@@ -35,6 +35,7 @@ layout:
 <tr><td><strong>Litepaper</strong></td><td>The idea in five minutes.</td><td><a href=".gitbook/assets/card-litepaper.png">card-litepaper.png</a></td><td><a href="litepaper.md">litepaper.md</a></td></tr>
 <tr><td><strong>Whitepaper</strong></td><td>How the baskets are built, and why.</td><td><a href=".gitbook/assets/card-whitepaper.png">card-whitepaper.png</a></td><td><a href="whitepaper.md">whitepaper.md</a></td></tr>
 <tr><td><strong>Technical paper</strong></td><td>Contracts, keepers, auctions and the API.</td><td><a href=".gitbook/assets/card-technical.png">card-technical.png</a></td><td><a href="technical-paper.md">technical-paper.md</a></td></tr>
+<tr><td><strong>zChain whitepaper</strong></td><td>Our Avalanche L1 for film, music and games.</td><td><a href=".gitbook/assets/card-zchain.png">card-zchain.png</a></td><td><a href="zchain/whitepaper.md">zchain/whitepaper.md</a></td></tr>
 <tr><td><strong>Contract addresses</strong></td><td>Every contract, written out in full.</td><td><a href=".gitbook/assets/card-addresses.png">card-addresses.png</a></td><td><a href="contract-addresses.md">contract-addresses.md</a></td></tr>
 </tbody></table>
 
@@ -104,7 +105,7 @@ Pick a look nobody else has and mint him for $5. Sell him whenever you like.
 {% column %}
 ### The Pack
 
-A kennel where clothes and gear are NFTs too. Open now on testnet, with test money.
+A kennel where clothes and gear are NFTs too. Open now on Base.
 
 <a href="https://pack.diamondz.one" class="button secondary">Try the kennel</a>
 {% endcolumn %}

@@ -259,16 +259,16 @@ The Doggy Diamondz dogs are one-of-one profile pictures, live on Arbitrum, Base 
 - **Drop 1 is 1,000 dogs:** up to 500 on Arbitrum, 300 on Base and 200 on Robinhood Chain. Each chain's Safe can raise its cap to open a later drop.
 - **Some pieces are earned.** The diamond grill, crown, lanyard and laser eyes go only to wallets that did the thing they stand for, such as holding a basket or locking SDM.
 - **A dog keeps the look he was minted with.**
-- **Selling.** Owners sell at [dex.diamondz.one/pfp/market](https://dex.diamondz.one/pfp/market). On Base and Robinhood Chain the dog stays in the seller's wallet until somebody buys him, and the fee is 0.5%.
+- **Selling.** Owners sell on [NFT Doggy Place](https://nftdoggy.diamondz.one), described next. The dog stays in the seller's wallet until somebody buys him.
 
 ### NFT Doggy Place
 
-[NFT Doggy Place](https://nftdoggy.diamondz.one) is our open marketplace for any NFT on Arbitrum, Base, Robinhood Chain and Ethereum. It runs on Seaport 1.6, so trades settle on-chain between buyer and seller. The fee is 1%. On Arbitrum, Base and Robinhood Chain it goes to a splitter contract that divides it three ways: treasury, a Doggy Diamondz Vault basket, and SDM liquidity.
+[NFT Doggy Place](https://nftdoggy.diamondz.one) is our open marketplace for any NFT on Arbitrum, Base, Robinhood Chain and Ethereum. It runs on Seaport 1.6, so trades settle on-chain between buyer and seller. The fee is 1%, and sellers paid in SDM pay no fee to us. On Arbitrum, Base and Robinhood Chain the 1% goes to a splitter contract that divides it three ways: treasury, a Doggy Diamondz Vault basket, and SDM liquidity. On Ethereum it goes to the treasury.
 
 ### The Pack
 
 {% hint style="info" %}
-The Pack runs on zChain testnet with test money. Its contracts, prices and supply can change before it opens on a public chain.
+The Pack is open on Base with real money. A practice copy runs on zChain testnet, where addresses can be replaced.
 {% endhint %}
 
 The Pack is a kennel where a dog can change clothes. Its 94 traits cover outfits, hair, mouths, chains, ears, eyes, hats, moods, masks, gloves and things to hold.
@@ -276,12 +276,14 @@ The Pack is a kennel where a dog can change clothes. Its 94 traits cover outfits
 ![Dogs holding a katana, bats, an axe, a trident, a frying pan, a staff, a fish and a bone](.gitbook/assets/pack-weapons.jpg)
 
 - **Every trait is its own NFT.** Owners can put it on their dog, take it off, sell it, or trade it for someone else's. Twelve of the 94 are earned rather than sold by us.
-- **Test prices:** $50 for a pack (a new dog and five traits), $5 for a single trait.
+- **Prices:** $50 in USDC for a pack (a new dog and five traits), $5 for a single trait.
+- **Reselling a trait or trading in the kennel's own market:** a 0.5% market fee, and a 5% royalty on trait sales.
+- **Dogs that can dress:** Doggy Diamondz dogs on Base.
 - **What he wears travels with him.** Sell a dressed dog and the clothes go too.
 - **The buyer gets the outfit they saw.** Each deal on The Pack's market records what the dog is wearing, and stops if it changed.
 - **His original look is kept for good,** whatever else he has on.
 
-Try it at [pack.diamondz.one](https://pack.diamondz.one). The contracts and pictures are on [GitHub](https://github.com/Shadow-Doggy-Diamondz/doggy-diamondz-nfts).
+Open the kennel at [pack.diamondz.one/kennel](https://pack.diamondz.one/kennel). The contracts and pictures are on [GitHub](https://github.com/Shadow-Doggy-Diamondz/doggy-diamondz-nfts).
 
 ## 11. Lockz
 
@@ -342,8 +344,10 @@ A partner key turns the API into a deposit button. It returns a single transacti
 | Buying a bag from a collection | The collection's premium: 10–25% for basket recipes, 5–10% for bond-only collections | Collection factory |
 | Burning a bag | Free | |
 | Minting a dog | $5, or $2.50 worth of SDM | Mint voucher; minimum price on the dog contract |
-| Selling a dog on Base or Robinhood Chain | 0.5%, paid by the seller | DogMarket contract (capped at 2% in code) |
-| Selling on NFT Doggy Place | 1% | Sale order |
+| Selling on NFT Doggy Place | 1%; none when the seller is paid in SDM | Sale order |
+| Opening a Pack | $50 for a dog and five traits; $5 for a single trait | Mint voucher; minimum price on the traits contract |
+| Reselling a Pack trait | 5% royalty | Traits contract |
+| Selling in The Pack's own market | 0.5% | PackMarket contract |
 | Locking tokens on Lockz | 0.017 ETH plus 0.5% of the tokens locked | Lockz factory (token share capped at 2% in code) |
 | Locking a liquidity position on Lockz | 0.017 ETH | Lockz factory |
 
