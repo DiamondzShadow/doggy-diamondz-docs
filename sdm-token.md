@@ -21,7 +21,7 @@ Everything on this page was read from the blockchain on January 2, 2027. Pool ba
 
 ## Contracts
 
-The source code is verified on all five chains. Ethereum and Avalanche link to Sourcify.
+The source code is verified on all five chains. Ethereum (exact match) and Avalanche (match) link to Sourcify.
 
 | Chain | Supply | Contract |
 |---|---|---|
@@ -37,7 +37,7 @@ Base, Ethereum, Avalanche and Robinhood Chain run Chainlink's standard `BurnMint
 
 | | SDM |
 |---|---|
-| Max supply (set in the Arbitrum contract) | 5,000,000,000 |
+| Max supply (each chain's contract has the same cap) | 5,000,000,000 |
 | Out of supply after a bridge test | 1 |
 | **Total supply** | **4,999,999,999** |
 
@@ -57,11 +57,11 @@ Arbiscan shows other SDM burns on Arbitrum. Those are CCIP transfers too, and th
 |---|---|---|
 | Locked | 4,722,000,000.00 | 94.44% |
 | Treasury Safes | 49,143,142.83 | 0.98% |
-| Project wallets, staking contracts and chain bridge | 2,606,694.97 | 0.05% |
-| Trading pools and all other holders | 226,250,161.20 | 4.53% |
+| Project wallets, staking contracts, SDM bond and chain bridge | 3,856,694.97 | 0.08% |
+| Trading pools and all other holders | 225,000,161.20 | 4.50% |
 | **Total** | **4,999,999,999.00** | **100%** |
 
-Almost all of the SDM in trading pools is the project's own liquidity, locked until December 11, 2027.
+Almost all of the SDM in trading pools is the project's own liquidity, locked until December 11, 2027. One Safe signer's personal holding of 279 SDM is counted with all other holders.
 
 ## Token locks
 
@@ -104,6 +104,7 @@ The Arbitrum, Base and Robinhood Chain pools opened on December 10, 2026. Avalan
 | Staking contract | 100,000.00 | `0x0a90BE085712a195261739d0fE0394Cd4956c5A0` |
 | NFT staking contract | 29,400.00 | `0x43F1bd244a8000f4D6638991CC92905B2e27E1AB` |
 | SDM staking contract | 20,016.15 | `0xe469F7FD7207D48aCC4372DDc5c950a325266cc9` |
+| SDM bond, ended December 30, 2026, none sold | 1,250,000.00 | `0xf5E6B438128fde95749664e63598B30235298687` |
 | DiamondzChain bridge contract | 10,000.13 | `0x8B0A713F8F739473bdbb77fdcb41a63C56e58fB9` |
 
 ## Links

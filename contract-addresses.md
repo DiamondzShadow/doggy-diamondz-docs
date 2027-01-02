@@ -19,7 +19,7 @@ SDM is Diamondz Shadow Game + Movies. It has 18 decimals.
 
 | | SDM |
 |---|---|
-| Max supply (set in the Arbitrum contract) | 5,000,000,000 |
+| Max supply (each chain's contract has the same cap) | 5,000,000,000 |
 | Total supply, all chains | 4,999,999,999 |
 
 | Chain | Supply on January 2, 2027 | Address |
