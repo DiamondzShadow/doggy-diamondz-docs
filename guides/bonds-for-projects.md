@@ -9,7 +9,7 @@ A Doggy Diamondz bond lets a project sell some of its own token to buyers who wa
 
 Tokens that graduated from [Doggy Diamondz Launch](https://dex.diamondz.one/launch) open a bond themselves, with no one to wait on: the creator picks the terms at [dex.diamondz.one/bonds/open](https://dex.diamondz.one/bonds/open), signs them, and the project's Safe opens the bond.
 
-The first bond is live: the **SDM bond** on Arbitrum, at [dex.diamondz.one/bonds/42161/0xf5E6B438128fde95749664e63598B30235298687](https://dex.diamondz.one/bonds/42161/0xf5E6B438128fde95749664e63598B30235298687).
+The first bond was the **SDM bond** on Arbitrum, which ended on December 30, 2026: [dex.diamondz.one/bonds/42161/0xf5E6B438128fde95749664e63598B30235298687](https://dex.diamondz.one/bonds/42161/0xf5E6B438128fde95749664e63598B30235298687).
 
 ## What a project gets
 

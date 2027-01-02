@@ -19,13 +19,15 @@ SDM is Diamondz Shadow Game + Movies. It has 18 decimals.
 
 | | SDM |
 |---|---|
-| Max supply (set in the Arbitrum contract) | 5,000,000,000 |
+| Max supply (each chain's contract has the same cap) | 5,000,000,000 |
 | Total supply, all chains | 4,999,999,999 |
 
-| Chain | Supply on December 15, 2026 | Address |
+| Chain | Supply on January 2, 2027 | Address |
 |---|---|---|
-| Arbitrum | 4,924,999,798 | `0x602b869eEf1C9F0487F31776bad8Af3C4A173394` |
+| Arbitrum | 4,824,999,598 | `0x602b869eEf1C9F0487F31776bad8Af3C4A173394` |
 | Base | 50,000,101 | `0x64F5a84b57C8BEa114e4a9afB6BD23001A3702f0` |
+| Ethereum | 50,000,100 | `0x620d4cb5238383E48578839F55f77107075093f0` |
+| Avalanche | 50,000,100 | `0xf2c311b13C671F16c2d8C0c94a546c2e58798b81` |
 | Robinhood Chain | 25,000,100 | `0x764A7cfe40984180c55554D9A1Cfb341D1BD0CF3` |
 
 SDM is connected across chains by Chainlink CCIP, which burns it on one chain and mints the same amount on the other, so the supply on each chain changes with every transfer. Sending from our Bridge page opens on mainnet after testing.
@@ -162,6 +164,12 @@ zChain's own contracts are listed in the [zChain whitepaper](zchain/whitepaper.m
 | Lockz factory | Robinhood Chain | `0x93422F7443213F5551EB09475F50a1138c565891` |
 | Token lock template | Robinhood Chain | `0x7Be4016a97344197314963Ce94885B91eB3A27Fb` |
 | Position lock template | Robinhood Chain | `0x6aE9346F2Cb848d23532F860D3cDabe1E77B1964` |
+| Lockz factory | Ethereum | `0x0FB14BA4D504d87422BdF0DAd1e00743d995a7fe` |
+| Token lock template | Ethereum | `0x317E4196cD7db5924ce13B2E15c10899935D8c6c` |
+| Position lock template | Ethereum | `0x108c065aC39C956683Ea59a75aabAF184d20506D` |
+| Lockz factory | Avalanche | `0xB435440Cc5830ecF3B1180c0662db2aCe6e5407F` |
+| Token lock template | Avalanche | `0x2daf70e26dF6515e0e446753e82eFd4B988F4f85` |
+| Position lock template | Avalanche | `0x6B5271f212618E0ed954055AbD40eFAf24682515` |
 
 ### SDM locks
 
@@ -175,6 +183,8 @@ Every SDM lock releases to the chain's Safe.
 | 822,000,000 SDM | Arbitrum | Released continuously from December 11, 2027 to December 11, 2029 | `0xD76A224b079C7f8FAb15A1B05dD34d019FDA1564` |
 | SDM launch pool (Uniswap v4) | Arbitrum | December 11, 2027 | `0x8413FD3a00aE6855CD1E8eCB4CC5b84598f709b5` |
 | SDM launch pool (Aerodrome) | Base | December 11, 2027 | `0x9EBa698C74678d597f2A14efcf10813df42303b6` |
+| SDM pool (Uniswap v4) | Ethereum | December 11, 2027 | `0x4d2bcdE21A0745126a47a5a3105f60202d4Eb99a` |
+| SDM pool (Uniswap v4) | Avalanche | December 11, 2027 | `0x63186704AFE298B01F8FC03a68eA5Ff480b3c6E3` |
 | SDM launch pool (Uniswap v4) | Robinhood Chain | December 11, 2027 | `0xA4fA36a5a4BB037a2065Da539426039105827EDe` |
 
 ## Team Desk

@@ -162,7 +162,7 @@ Doggy Diamondz Dex is where tokens and baskets meet.
 - **Buy with card** for people without crypto yet.
 - **Baskets** sit beside tokens in the markets list, with their keeper status.
 - **Scam Mercenary.** Every 15 minutes it scans Robinhood Chain, Arbitrum and Base for copycat tokens that borrow a real token's name, fake trading volume, and tokens that can be bought but not sold. Flags appear on the token before you trade.
-- **SDM's own page** at [dex.diamondz.one/sdm](https://dex.diamondz.one/sdm) reads SDM's price straight from its launch pools on Arbitrum, Base and Robinhood Chain, so the number matches the pool you would trade in, and links to the place to buy it on each chain.
+- **SDM's own page** at [dex.diamondz.one/sdm](https://dex.diamondz.one/sdm) reads SDM's price straight from its pools on Arbitrum, Base, Ethereum, Avalanche and Robinhood Chain, so the number matches the pool you would trade in, and links to the place to buy it on each chain.
 
 ## 8. Launch
 
@@ -292,9 +292,9 @@ Doggy Diamondz Lockz ([lockz.diamondz.one](https://lockz.diamondz.one)) locks to
 - **Token locks:** a time lock, or vesting with a cliff and a linear release after it.
 - **Liquidity locks:** Uniswap v4 positions on Arbitrum, Base and Robinhood Chain, Uniswap v3 positions on Arbitrum and Base, and Aerodrome positions on Base. The pool fees a locked position earns can still be collected by its owner.
 - **One contract per lock.** No lock shares a contract with another, so one lock can't drain another, and nobody, including us, has any admin power over locked funds. The contracts can't be upgraded.
-- **Verify any lock.** The site shows every lock with its unlock date and time (UTC and local) and a countdown to the second, and checks with the factory that the lock is one it made.
+- **Verify any lock.** The site shows every lock on Arbitrum, Base and Robinhood Chain with its unlock date and time (UTC and local) and a countdown to the second, and checks with the factory that the lock is one it made.
 
-Lockz runs on Arbitrum, Base and Robinhood Chain. Our own SDM is locked there: 1.722 billion SDM in four locks, released between June 2027 and December 2029, and the three SDM launch pools until December 11, 2027. The contracts are open source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-lockz-contracts).
+Lockz runs on Arbitrum, Base and Robinhood Chain, and our own pool locks use it on Ethereum and Avalanche too. Our SDM is locked in it: 1.722 billion SDM in four locks, released between June 2027 and December 2029, and our SDM pool on each of its five chains until December 11, 2027. The Ethereum and Avalanche pool locks are on those chains' explorers, with addresses in [Contract addresses](contract-addresses.md#sdm-locks). The contracts are open source on [GitHub](https://github.com/DiamondzShadow/doggy-diamondz-lockz-contracts).
 
 ## 12. Team Desk
 
